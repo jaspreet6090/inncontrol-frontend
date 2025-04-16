@@ -1,0 +1,39 @@
+"use client";
+import { cn } from "@/lib/utils";
+import { navLinks } from "../../../constants/config";
+import { LuPanelRightOpen, LuPanelRightClose } from "react-icons/lu";
+import { Button } from "../ui/button";
+import { useState } from "react";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
+
+export default function Aside() {
+  const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
+  return (
+    <aside
+      className={cn(
+        "  min-h-[calc(var(--screen-dvh)-var(--header-height))] border-r sticky top-[var(--header-height)] hidden lg:block transition-all  duration-300 ease-in-out bg-background p-2",
+        isOpen ? "w-56" : "w-20"
+      )}
+    >
+      <div className="flex justify-end">
+        <Button aria-label="Toggle sidebar" title="Toggle sidebar" variant={"ghost"} size={"icon"} className="[&>svg]:size-6!" onClick={() => setIsOpen(!isOpen)}>
+          {isOpen ? <LuPanelRightClose /> : <LuPanelRightOpen />}
+        </Button>
+      </div>
+      <div aria-label="Sidebar" className="mt-4 grid grid-cols-1 gap-4">
+        {navLinks.map((link) => (
+          <Button asChild key={link.href} size={"lg"} className="[&>svg]:size-6!" variant={pathname.includes(link.href) ? "default" : "outline"}>
+            <Link href={link.href} className={cn("flex items-center gap-4",
+              isOpen ? "justify-start" : "justify-center"
+            )}>
+              {link.icon}
+              {isOpen && <span >{link.label}</span>}
+            </Link>
+          </Button>
+        ))}
+      </div>
+    </aside>
+  );
+}

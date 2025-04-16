@@ -18,7 +18,7 @@ export default function Page() {
     const SignIn= useSignIn();
     const {signin, setSignin } = useAuthStore();
     return (
-        <main className="flex sm:min-h-[70vh] items-center justify-center p-4">
+        <main className="flex  min-h-[calc(var(--screen-dvh)-var(--header-height))] items-center justify-center p-4">
             <Card className="w-full max-w-sm lg:max-w-md ">
                 <CardHeader>
                     <CardTitle className="text-2xl lg:text-3xl">Sign In</CardTitle>

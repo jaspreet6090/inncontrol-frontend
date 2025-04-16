@@ -34,15 +34,15 @@ export default function VerifyOTP() {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen px-4 bg-gray-50">
-      <div className="bg-white rounded-2xl p-8 max-w-lg w-full text-center shadow-md">
-        <h1 className="text-2xl font-bold mb-4 text-gray-800">
+    <div className="flex items-center justify-center min-h-[calc(var(--screen-dvh)-var(--header-height))] px-4 ">
+      <div className="bg-background  rounded-2xl p-8 max-w-2xl w-full text-center shadow-md">
+        <h1 className="text-2xl font-bold mb-4 ">
           Verify Your Account
         </h1>
-        <p className="text-gray-600 mb-2">
+        <p className=" mb-2">
           We’ve sent a one-time password (OTP) to your {signup.email}.
         </p>
-        <p className="text-gray-600 mb-4">
+        <p className=" mb-4">
           Please enter the code below to verify your account.
         </p>
 
@@ -70,7 +70,7 @@ export default function VerifyOTP() {
                     value={digit}
                     onChange={(e) => handleChange(i, e.target.value)}
                     onKeyDown={(e) => handleKeyDown(e, i)}
-                    className="w-12 h-12 text-center text-lg border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-12 h-12 text-center text-lg border rounded-md focus:outline-none"
                   />
                 ))}
               </div>
@@ -81,7 +81,7 @@ export default function VerifyOTP() {
           </CardContent>
         </Card>
 
-        <p className="text-sm text-gray-500">
+        <p className="text-sm ">
           Didn’t get the email? Check your spam folder or
           <span className="text-blue-600 cursor-pointer ml-1 hover:underline">
             resend OTP
@@ -89,7 +89,7 @@ export default function VerifyOTP() {
           .
         </p>
 
-        <div className="border-t mt-6 pt-4 text-sm text-gray-700">
+        <div className="border-t mt-6 pt-4 text-sm text-muted-foreground">
           <p>
             If you’ve already verified your email, you can go to the Sign In
             page.

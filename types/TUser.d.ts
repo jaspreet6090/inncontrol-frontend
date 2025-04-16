@@ -15,6 +15,7 @@
 
  type TUser = {
   _id: string;
+  profileImgUrl?: string;
   googleId?: string;
   phoneNumber?: string;
   name?: string;

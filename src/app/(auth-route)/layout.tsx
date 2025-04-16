@@ -13,7 +13,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
   return (
     <>
     <Header/>
-    <main className="min-h-[calc(theme(height.screen-dvh)-theme(height.header))] container py-12">
+    <main className="min-h-[calc(var(--screen-dvh)-var(--header-height))] container py-12">
       {currentUser.isLoading ? (
         <Loader />
       ) : currentUser.data ? (
