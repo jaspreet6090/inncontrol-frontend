@@ -15,16 +15,18 @@ import { useTheme } from "next-themes";
 import { Button } from "../ui/button";
 import {
   LuChevronDown,
+  LuLogOut,
   LuMenu,
   LuMoon,
   LuSun,
 } from "react-icons/lu";
 import { Sheet, SheetClose, SheetContent, SheetTrigger } from "../ui/sheet";
-import { useCurrentUser } from "@/hooks/use-get-current-user";
 
 import { useLogout } from "@/app/(auth-route)/_hooks/use-logout";
 import { usePathname } from "next/navigation";
 import { navLinks } from "../../../constants/config";
+import { useGetCurrentUser } from "@/hooks/use-get-current-user";
+import Logout from "./logout";
 
 const themes = [
   {
@@ -43,15 +45,18 @@ const themes = [
 
 export default function Header({ fullView = true }: { fullView?: boolean }) {
   const [view, setView] = useState<"small" | "large" | "none">("none");
+  const [popoverOpen, setPopoverOpen] = useState(false);
   const [isClient, setIsClient] = useState(false);
   const { theme, setTheme } = useTheme();
-  const currentUser = useCurrentUser();
+  const currentUser = useGetCurrentUser();
   const pathname = usePathname();
   const logout = useLogout();
 
   useEffect(() => {
     setIsClient(true);
   }, []);
+
+  console.log(currentUser.data);
 
   useEffect(() => {
     const handleResize = () => {
@@ -129,37 +134,49 @@ export default function Header({ fullView = true }: { fullView?: boolean }) {
           )}
 
           {currentUser.data && view !== "small" && (
-            <Popover>
+            <Popover open={popoverOpen} onOpenChange={(e)=> setPopoverOpen(e)} >
               <PopoverTrigger asChild>
-                <div className="flex items-center ">
-                  <div className="size-10 rounded-full relative border">
-                    <Image
-                      src={
-                        currentUser.data.profileImgUrl
-                          ? currentUser.data.profileImgUrl
-                          : "/avatar.png"
-                      }
-                      alt="avatar"
-                      fill
-                      className=" object-cover rounded-full "
-                    />
-                  </div>
-                  <LuChevronDown className="size-6" />
-                </div>
-              </PopoverTrigger>
-              <PopoverContent
-                className="grid w-44 grid-cols-1 gap-4 p-4 "
-                align="end"
-              >
-                <p>
+                <Button size="sm"
+                  variant="link"
+                  className=" justify-between gap-1 pr-0 lg:flex hover:no-underline ">
+                 
+                  <Image
+                    src={currentUser.data.profileImgUrl || "/avatar.png"}
+                    alt=""
+                    width={28}
+                    height={28}
+                    className="size-7 rounded-full object-cover object-center"
+                  />
+                    
+                 
+                  <p className="text-sm ">
                   {currentUser.data.name
                     ? currentUser.data.name
                     : currentUser.data.email}
                 </p>
+                  <LuChevronDown className={`size-4 duration-300 ${popoverOpen && "rotate-180"}`}  />
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent
+                className="grid w-44 grid-cols-1 gap-4   " 
+                align="end"
+              >
+                 <Link href={`/profile`} className="flex gap-2 items-center border-b pb-2 ">
+                 <Image
+                    src={currentUser.data.profileImgUrl || "/avatar.png"}
+                    alt=""
+                    width={28}
+                    height={28}
+                    className="size-7 rounded-full object-cover object-center"
+                  />
+                <p className="text-sm">
+                  {currentUser.data.name
+                    ? currentUser.data.name
+                    : currentUser.data.email}
+                </p>
+                 </Link>
                 <PopoverClose asChild>
-                  <Button variant={"outline"} onClick={logout}>
-                    Logout
-                  </Button>
+                  <Logout/>
                 </PopoverClose>
               </PopoverContent>
             </Popover>

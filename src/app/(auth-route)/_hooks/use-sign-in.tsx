@@ -28,7 +28,7 @@ export const useSignIn = () => {
       toast.dismiss();
       toast.success("Account logged in successfully");
       // Save user and token in Zustand
-      useAuthStore.getState().setAuth(data.user, data.token);
+      useAuthStore.getState().setToken(data.token);
       router.push("/dashboard");
     },
     onError: (error, _, id) => {

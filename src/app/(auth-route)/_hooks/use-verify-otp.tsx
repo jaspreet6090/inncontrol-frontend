@@ -14,7 +14,6 @@ const validator = z.object({
 });
 export const useVerifyOtp = () => {
     const email = useAuthStore((state) => state.signup.email); // Get email from Zustand store
-    const setAuth = useAuthStore((state) => state.setAuth); // Access setAuth from Zustand
     const router = useRouter();
   
     return useMutation({
@@ -22,7 +21,7 @@ export const useVerifyOtp = () => {
         const data = await validator.parseAsync(params);
         // Send OTP and email for verification
         return request<{ user: TUser; token: string }>({
-          url: "auth/verify",
+          url: "auth/signup/verify",
           method: "POST",
           data: { email, otp: data.otp.join("") },
         });
@@ -31,12 +30,9 @@ export const useVerifyOtp = () => {
       onSuccess: (data) => {
         toast.dismiss(); // Dismiss loading toast
         toast.success("Account verified successfully!");
-        console.log(data);
-        // Save user and token in Zustand
-        setAuth(data.user, data.token);
-        
-        console.log(useAuthStore.getState( ).user);
-        // Redirect to the next page (e.g., dashboard or home)
+        // Save  token in Zustand
+        useAuthStore.getState().setToken(data.token);
+       
         router.push("/dashboard"); // Update this to your desired path
       },
       onError: (error, _, id) => {

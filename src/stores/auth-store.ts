@@ -13,8 +13,7 @@ type SigninState = {
 };
 type AuthState = {
   token: string | null;
-  user: TUser | null;
-  setAuth: (user: TUser, token: string) => void;
+  setToken: (token: string) => void;
   logout: () => void;
   signup: SignupState;
   setSignup: (signup: SignupState) => void;
@@ -29,11 +28,10 @@ export const useAuthStore = create<AuthState>()(
   persist(
     (set) => ({
       token: null,
-      user: null,
-      setAuth: (user, token) => set({ user, token }),
+      setToken: (token) => set({ token }),
 
       logout: () => {
-        set({ token: null, user: null })
+        set({ token: null })
         // also clear localStorage if needed manually:
         localStorage.removeItem("auth-storage"); 
       },
@@ -65,12 +63,6 @@ export const useAuthStore = create<AuthState>()(
       name: "auth-storage",
       storage: createJSONStorage(() => localStorage), // Fix: Wrap localStorage with createJSONStorage
       partialize: (state) => ({
-        user: {
-          _id: state.user?._id,
-          email: state.user?.email,
-          role: state.user?.role,
-          name: state.user?.name,
-        },
         token: state.token,
       }),
     }

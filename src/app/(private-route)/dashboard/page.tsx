@@ -3,10 +3,11 @@
 import { useLogout } from "@/app/(auth-route)/_hooks/use-logout";
 import Loader from "@/components/global/loader";
 import { Button } from "@/components/ui/button";
-import { useCurrentUser } from "@/hooks/use-get-current-user";
+import { useGetCurrentUser } from "@/hooks/use-get-current-user";
+// import { useCurrentUser } from "@/hooks/use-get-current-user";
 
 export default function Dashboard() {
-  const currentUser = useCurrentUser();
+  const currentUser = useGetCurrentUser();
   const logout = useLogout();
 
   return (

@@ -3,12 +3,12 @@
 import Footer from "@/components/global/footer";
 import Header from "@/components/global/header";
 import Loader from "@/components/global/loader";
-import { useCurrentUser } from "@/hooks/use-get-current-user";
+import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
-  const currentUser = useCurrentUser();
+  const currentUser = useGetCurrentUser();
 
   return (
     <>
