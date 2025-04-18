@@ -1,21 +1,23 @@
 "use client";
 
+import AnimationLoader from "@/components/global/animation-loader";
 import { Button } from "@/components/ui/button";
 import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 import { LucidePlusCircle } from "lucide-react";
+import Link from "next/link";
 import Image from "next/image";
 import { BsFillHouseHeartFill } from "react-icons/bs";
+import { AddPropertySheet } from "../../properties/_components/add-property-sheet";
+import { LuChartBar } from "react-icons/lu";
 
 export default function Main() {
   const currentUser = useGetCurrentUser();
   return (
     <main className=" container pb-16 pt-8">
-
-
-    {/* User Detail Banner */}
+      {/* User Detail Banner */}
       <div className="bg-background border shadow  rounded-lg grid lg:grid-cols-2 ">
-        <div className="p-4 flex flex-col justify-between">
-          <div className="flex items-center gap-4">
+        <div className="p-4 lg:p-8 flex flex-col justify-between">
+          <div className="flex justify-center lg:justify-start   items-center gap-4">
             <Image
               src={currentUser.data?.profileImgUrl || "/avatar.png"}
               width={100}
@@ -27,7 +29,7 @@ export default function Main() {
 
             <div className="flex flex-col gap-2">
               <h2>Hello, {currentUser.data?.name}</h2>
-              <div className="text-lg flex items-center gap-2">
+              <div className="text-lg flex flex-wrap items-center gap-2">
                 Welcome back to{" "}
                 <span className="flex items-center gap-2 font-semibold">
                   Inncontrol <BsFillHouseHeartFill />
@@ -36,24 +38,29 @@ export default function Main() {
             </div>
           </div>
 
-          <div className="mt-4">
+          <div className="mt-4 mx-auto xl:mx-0">
             {currentUser.data?.propertyId ? (
               <div className="flex items-center gap-4 border px-4  py-2 w-fit rounded-lg">
                 <p className=" font-semibold">
                   You have added a property, View it now
                 </p>
-                <Button> View Property</Button>
+                <Button asChild>
+                  <Link href={`/properties/${currentUser.data?.propertyId}`} className="block">
+                    View Property
+                  </Link>
+                </Button>
               </div>
             ) : (
               <div className="flex items-center gap-4 border px-4  py-2 w-fit rounded-lg">
                 <p className=" font-semibold">
                   You have not added any properties, Add one now
                 </p>
-                <Button>
-                  {" "}
-                  <LucidePlusCircle />
-                  Add Property
-                </Button>
+                <AddPropertySheet>
+                  <Button>
+                    <LucidePlusCircle />
+                    Add Property
+                  </Button>
+                </AddPropertySheet>
               </div>
             )}
           </div>
@@ -70,10 +77,55 @@ export default function Main() {
           />
         </div>
       </div>
-       {/* End - User Detail Banner  */}
+      {/* End - User Detail Banner  */}
 
+      {/* Check for propeties if there are no properties show a create now with lottie animation else jo anallysis */}
+      {!currentUser.data?.propertyId ? (
+        <div className="bg-background shadow border rounded-lg mt-8  p-4 lg:p-8 ">
+          <AnimationLoader className="h-96 " />
 
-       {/* Check for propeties if there are no properties show a create now with lottie animation else jo anallysis */}
+          <div className="flex flex-col items-center">
+            <p className="text-xl lg:text-2xl font-semibold">
+              You have not added any properties
+            </p>
+            <AddPropertySheet>
+              <Button size={"lg"} className="mt-4 h-12 text-lg [&>svg]:size-6!">
+                {" "}
+                <LucidePlusCircle /> Add Property
+              </Button>
+            </AddPropertySheet>
+          </div>
+        </div>
+      ) : (
+       <>
+        <div className="bg-background shadow border rounded-lg mt-8  p-4 lg:p-8 ">
+          <h2>Dashboard</h2>
+
+         <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8">
+         {
+            new Array(10).fill(0).map((_, index) => (
+              <div className="border shadow rounded-lg px-4 py-6 bg-background flex flex-col items-center gap-4" key={index}>
+                <p className="text-2xl lg:text-3xl dark:text-blue-500 text-blue-700 font-bold">400</p>
+                <p className="flex items-center gap-2 text-lg sm:text-xl font-semibold"><LuChartBar className="size-6"/>Sales</p>
+              </div>
+            ))
+          }
+         </div>
+        </div>
+        
+        <div className="mt-8 bg-background shadow border rounded-lg p-4 lg:p-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div className="border h-96">
+              Garph-1
+            </div>
+            <div className="border h-96">
+              Garph-2
+            </div>
+          </div>
+        </div>
+        
+        </>
+      )}
     </main>
   );
 }

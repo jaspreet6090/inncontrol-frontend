@@ -1,9 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 // import useGetCurrentUser from "@/hooks/use-get-current-user";
-import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
+import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import { useGetCurrentUser } from "@/hooks/use-get-current-user";
+import { useAuthStore } from "@/stores/auth-store";
 
 const TanstackProvider = ({ children }: { children: React.ReactNode }) => {
   const [queryClient] = useState(() => {
@@ -36,7 +38,7 @@ const TanstackProvider = ({ children }: { children: React.ReactNode }) => {
 export default TanstackProvider;
 
 const Init = () => {
-  // useGetCurrentUser();
+  useGetCurrentUser();
 
   return null;
 };

@@ -158,7 +158,7 @@ export default function Header({ fullView = true }: { fullView?: boolean }) {
                 </Button>
               </PopoverTrigger>
               <PopoverContent
-                className="grid w-44 grid-cols-1 gap-4   " 
+                className="grid w-44 grid-cols-1    " 
                 align="end"
               >
                  <Link href={`/profile`} className="flex gap-2 items-center border-b pb-2 ">
@@ -175,8 +175,8 @@ export default function Header({ fullView = true }: { fullView?: boolean }) {
                     : currentUser.data.email}
                 </p>
                  </Link>
-                <PopoverClose asChild>
-                  <Logout/>
+                <PopoverClose asChild className="mt-2">
+                  <Logout className="h-10"/>
                 </PopoverClose>
               </PopoverContent>
             </Popover>
