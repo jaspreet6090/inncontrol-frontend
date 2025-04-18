@@ -13,7 +13,7 @@ import { useAuthStore } from "@/stores/auth-store";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 
-const Logout = <T extends string>({ className }: { className?: T }) => {
+const Logout = <T extends string>({ className , ...props}: { className?: T , open?: boolean,varient ? : number}) => {
   const logout = useLogout(); // ✅ get the logout function
 
   return (
@@ -21,14 +21,23 @@ const Logout = <T extends string>({ className }: { className?: T }) => {
       <DialogTrigger asChild>
         <Button
           className={cn(
-            "flex w-full items-center justify-center gap-2 rounded pr-6 text-sm font-normal [&_svg]:size-5",
+            "flex w-full  items-center justify-center gap-2 rounded pr-6 text-sm font-normal [&_svg]:size-6!",
             className,
           )}
           size="sm"
           variant="ghost"
         >
           <LuLogOut />
-          <span>Logout</span>
+          {
+            props.varient === 1 ? (
+              props.open && (
+                <span>Logout</span>
+             
+              )
+            ):(
+              <span>Logout</span>
+            )
+          }
         </Button>
       </DialogTrigger>
 

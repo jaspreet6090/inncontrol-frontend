@@ -14,10 +14,11 @@ export const useGetCurrentUser = () => {
     queryFn: async (): Promise<TUser> => {
       const res = await request<ApiResponse<TUser>>({
         url: "/auth/user/current",
+        
       });
       return res.data;
     },
     enabled: !!token,
-    staleTime: 1000 * 60 * 5,
+    
   });
 };

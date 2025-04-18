@@ -16,6 +16,8 @@ const validator = z
     message: "Passwords do not match",
     path: ["confirmpassword"],
   });
+
+
 export const useSignUp = () => {
     const router = useRouter();
   return useMutation({
