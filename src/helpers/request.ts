@@ -1,5 +1,7 @@
-import { useAuthStore } from "@/stores/auth-store";
+"use client";
+import { getToken } from "@/lib/local-storage";
 import axios, { AxiosRequestConfig, AxiosResponse, AxiosError } from "axios";
+import { getCookie } from "cookies-next/client";
 
 const client = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_BASE,
@@ -7,8 +9,9 @@ const client = axios.create({
 });
 
 // ✅ Set the token dynamically through an interceptor
-client.interceptors.request.use((config)=> {
-    const token = useAuthStore.getState().token;
+client.interceptors.request.use(
+  (config) => {
+    const token = getCookie("token");
 
     if (token && config.headers) {
       config.headers["Authorization"] = `Bearer ${token}`;
@@ -20,6 +23,7 @@ client.interceptors.request.use((config)=> {
     return Promise.reject(error);
   }
 );
+
 const request = async <T>(config: AxiosRequestConfig): Promise<T> => {
   try {
     const response: AxiosResponse<T> = await client(config);

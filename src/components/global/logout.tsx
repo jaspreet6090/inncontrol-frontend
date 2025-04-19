@@ -9,12 +9,20 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { LuLogOut } from "react-icons/lu";
 import { useRouter } from "next/navigation";
-import { useAuthStore } from "@/stores/auth-store";
+import { useAuthStore } from "@/app/(auth-route)/_hooks/auth-store";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
+import { useLogout } from "@/app/(auth-route)/_hooks/use-logout";
 
-const Logout = <T extends string>({ className , ...props}: { className?: T , open?: boolean,varient ? : number}) => {
-  const logout = useLogout(); // ✅ get the logout function
+const Logout = <T extends string>({
+  className,
+  ...props
+}: {
+  className?: T;
+  open?: boolean;
+  varient?: number;
+}) => {
+  const logout = useLogout();
 
   return (
     <Dialog>
@@ -22,22 +30,17 @@ const Logout = <T extends string>({ className , ...props}: { className?: T , ope
         <Button
           className={cn(
             "flex w-full  items-center justify-center gap-2 rounded pr-6 text-sm font-normal [&_svg]:size-6!",
-            className,
+            className
           )}
           size="sm"
           variant="ghost"
         >
           <LuLogOut />
-          {
-            props.varient === 1 ? (
-              props.open && (
-                <span>Logout</span>
-             
-              )
-            ):(
-              <span>Logout</span>
-            )
-          }
+          {props.varient === 1 ? (
+            props.open && <span>Logout</span>
+          ) : (
+            <span>Logout</span>
+          )}
         </Button>
       </DialogTrigger>
 
@@ -63,22 +66,3 @@ const Logout = <T extends string>({ className , ...props}: { className?: T , ope
 };
 
 export default Logout;
-
-
-
- const useLogout = () => {
-  const router = useRouter();
-  const queryClient = useQueryClient();
-
-  return () => {
-    if (!useAuthStore.getState().token) {
-      toast.error("You are not logged in");
-      return;
-    }
-
-    useAuthStore.getState().logout();
-    queryClient.clear(); // ✅ Clear React Query cache
-    toast.success("Logged out successfully");
-    router.push("/sign-in");
-  };
-};

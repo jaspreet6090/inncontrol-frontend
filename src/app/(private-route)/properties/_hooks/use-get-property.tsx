@@ -15,7 +15,7 @@ export default function useGetProperty(propertId: string) {
             return response as {
                 property: TProperty
                 hasProperty: boolean
-                floors: TFloor
+                floors: TFloor[]
             }
         },
     });

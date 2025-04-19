@@ -1,14 +1,7 @@
-import { useAuthStore } from "@/stores/auth-store";
 import { useQuery } from "@tanstack/react-query";
 import request from "@/helpers/request";
 
-
-
-
-
 export const useGetCurrentUser = () => {
-  const token = useAuthStore((state) => state.token);
-
   return useQuery({
     queryKey: ["current-user"],
     queryFn: async (): Promise<TUser> => {
@@ -17,7 +10,5 @@ export const useGetCurrentUser = () => {
       });
       return res.data;
     },
-    enabled: !!token,
-    
   });
 };

@@ -1,11 +1,12 @@
 "use client";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import request from "@/helpers/request";
 import z from "zod";
 import { toast } from "sonner";
 import parseError from "@/helpers/parse-error";
 import { useRouter } from "next/navigation";
-import { useAuthStore } from "@/stores/auth-store";
+import { useAuthStore } from "@/app/(auth-route)/_hooks/auth-store";
+import { setCookie } from "cookies-next/client";
 
 const validator = z.object({
   email: z.string().email(),
@@ -14,6 +15,9 @@ const validator = z.object({
 
 export const useSignIn = () => {
   const router = useRouter();
+  const queryClient = useQueryClient();
+  const store = useAuthStore();
+
   return useMutation({
     mutationFn: async (params: z.infer<typeof validator>) => {
       const data = await validator.parseAsync(params);
@@ -27,11 +31,14 @@ export const useSignIn = () => {
     onSuccess: (data) => {
       toast.dismiss();
       toast.success("Account logged in successfully");
-      // Save user and token in Zustand
-      useAuthStore.getState().setToken(data.token);
+
+      store.resetSignin();
+      setCookie("token", data.token);
+      queryClient.invalidateQueries({ queryKey: ["current-user"] });
       router.push("/dashboard");
     },
     onError: (error, _, id) => {
+      store.resetSignin();
       toast.error(parseError(error), { id });
     },
   });

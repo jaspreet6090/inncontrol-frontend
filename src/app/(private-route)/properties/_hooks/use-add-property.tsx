@@ -8,24 +8,26 @@ import { usePropertyStore } from "./use-property-store";
 import { toast } from "sonner";
 
 const validator = z.object({
-    name: z.string().min(3),
-    location: z.string().min(3),
-    totalFloors: z.number().refine(val => floorOptions.includes(val), {
-      message: `Total floors must be one of: ${floorOptions.join(', ')}`
-    }),
-    type: z.enum(propertyType as [string, ...string[]]),
-  });
+  name: z.string().min(3),
+  location: z.string().min(3),
+  totalFloors: z.number().refine((val) => floorOptions.includes(val), {
+    message: `Total floors must be one of: ${floorOptions.join(", ")}`,
+  }),
+  type: z.enum(propertyType as [string, ...string[]]),
+});
 
-export default function useAddProperty() {
-    const queryClient = useQueryClient();
+export default function useAddProperty(setOpen: React.Dispatch<React.SetStateAction<boolean>>) {
+  const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async () => {
-      const data = await validator.parseAsync(usePropertyStore.getState().property);
+      const data = await validator.parseAsync(
+        usePropertyStore.getState().property
+      );
 
       const response = await request<TProperty>({
         url: "add/property",
         method: "POST",
-        data ,
+        data,
       });
       return response;
     },
@@ -34,10 +36,17 @@ export default function useAddProperty() {
       toast.dismiss();
       toast.success("Property added successfully");
       queryClient.invalidateQueries({ queryKey: ["current-user"] });
-      usePropertyStore.getState().setProperty({} as TProperty);
+      
+      usePropertyStore.getState().setProperty({
+        name: "",
+        location: "",
+        totalFloors: 0,
+        type: undefined,
+      } as TProperty);
+
+      setOpen(false);
     },
-    onError: (error, _, id) => {
-      toast.error(parseError(error), { id });
-    },
+     onError: (error, _, id) => toast.error(parseError(error), { id }),
+    
   });
 }

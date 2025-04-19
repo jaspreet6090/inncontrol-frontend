@@ -1,7 +1,7 @@
 "use client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { useAuthStore } from "../../../stores/auth-store";
+import { useAuthStore } from "../_hooks/auth-store";
 import { useRef } from "react";
 import { Input } from "@/components/ui/input";
 import { useVerifyOtp } from "../_hooks/use-verify-otp";
@@ -12,6 +12,7 @@ export default function VerifyOTP() {
 
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
+  console.log(useAuthStore.getState().signup.email);
   const handleChange = (index: number, value: string) => {
     if (/^\d?$/.test(value)) {
       setOtpDigit(index, value);
@@ -36,9 +37,7 @@ export default function VerifyOTP() {
   return (
     <div className="flex items-center justify-center min-h-[calc(var(--screen-dvh)-var(--header-height))] px-4 ">
       <div className="bg-background  rounded-2xl p-8 max-w-2xl w-full text-center shadow-md">
-        <h1 className="text-2xl font-bold mb-4 ">
-          Verify Your Account
-        </h1>
+        <h1 className="text-2xl font-bold mb-4 ">Verify Your Account</h1>
         <p className=" mb-2">
           We’ve sent a one-time password (OTP) to your {signup.email}.
         </p>

@@ -1,10 +1,11 @@
 "use client";
-import { useMutation} from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import request from "@/helpers/request";
 import z from "zod";
 import { toast } from "sonner";
 import parseError from "@/helpers/parse-error";
 import { useRouter } from "next/navigation";
+import { useAuthStore } from "@/app/(auth-route)/_hooks/auth-store";
 
 const validator = z
   .object({
@@ -17,9 +18,9 @@ const validator = z
     path: ["confirmpassword"],
   });
 
-
 export const useSignUp = () => {
-    const router = useRouter();
+  const router = useRouter();
+  const store = useAuthStore();
   return useMutation({
     mutationFn: async (params: z.infer<typeof validator>) => {
       const data = await validator.parseAsync(params);
@@ -32,10 +33,14 @@ export const useSignUp = () => {
     onMutate: () => toast.loading("Please wait"),
     onSuccess: () => {
       toast.dismiss();
-      toast.success("Account created successfully");
+      toast.success("Account created successfully" ,{
+        description: "Redirecting to verify your account..."
+      });
+     
       router.push("/verify-otp");
     },
     onError: (error, _, id) => {
+      store.resetSignup();
       toast.error(parseError(error), { id });
     },
   });

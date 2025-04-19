@@ -9,9 +9,13 @@ import Image from "next/image";
 import { BsFillHouseHeartFill } from "react-icons/bs";
 import { AddPropertySheet } from "../../properties/_components/add-property-sheet";
 import { LuChartBar } from "react-icons/lu";
+import Loader from "@/components/global/loader";
 
 export default function Main() {
   const currentUser = useGetCurrentUser();
+
+  if (currentUser.isLoading) return <Loader />;
+
   return (
     <main className=" container pb-16 pt-8">
       {/* User Detail Banner */}
@@ -24,7 +28,7 @@ export default function Main() {
               height={100}
               quality={100}
               alt="avatar"
-              className="size-36 rounded-full object-cover"
+              className="size-36 rounded-full object-cover border"
             />
 
             <div className="flex flex-col gap-2">
@@ -45,7 +49,10 @@ export default function Main() {
                   You have added a property, View it now
                 </p>
                 <Button asChild>
-                  <Link href={`/properties/${currentUser.data?.propertyId}`} className="block">
+                  <Link
+                    href={`/properties/${currentUser.data?.propertyId}`}
+                    className="block"
+                  >
                     View Property
                   </Link>
                 </Button>
@@ -97,33 +104,34 @@ export default function Main() {
           </div>
         </div>
       ) : (
-       <>
-        <div className="bg-background shadow border rounded-lg mt-8  p-4 lg:p-8 ">
-          <h2>Dashboard</h2>
+        <>
+          <div className="bg-background shadow border rounded-lg mt-8  p-4 lg:p-8 ">
+            <h2>Dashboard</h2>
 
-         <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8">
-         {
-            new Array(10).fill(0).map((_, index) => (
-              <div className="border shadow rounded-lg px-4 py-6 bg-background flex flex-col items-center gap-4" key={index}>
-                <p className="text-2xl lg:text-3xl dark:text-blue-500 text-blue-700 font-bold">400</p>
-                <p className="flex items-center gap-2 text-lg sm:text-xl font-semibold"><LuChartBar className="size-6"/>Sales</p>
-              </div>
-            ))
-          }
-         </div>
-        </div>
-        
-        <div className="mt-8 bg-background shadow border rounded-lg p-4 lg:p-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <div className="border h-96">
-              Garph-1
-            </div>
-            <div className="border h-96">
-              Garph-2
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8">
+              {new Array(10).fill(0).map((_, index) => (
+                <div
+                  className="border shadow rounded-lg px-4 py-6 bg-background flex flex-col items-center gap-4"
+                  key={index}
+                >
+                  <p className="text-2xl lg:text-3xl dark:text-blue-500 text-blue-700 font-bold">
+                    400
+                  </p>
+                  <p className="flex items-center gap-2 text-lg sm:text-xl font-semibold">
+                    <LuChartBar className="size-6" />
+                    Sales
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
-        </div>
-        
+
+          <div className="mt-8 bg-background shadow border rounded-lg p-4 lg:p-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div className="border h-96">Garph-1</div>
+              <div className="border h-96">Garph-2</div>
+            </div>
+          </div>
         </>
       )}
     </main>

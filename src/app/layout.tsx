@@ -4,6 +4,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/providers/theme-provider";
 import TanstackProvider from "@/providers/tanstack-provider";
 import { Toaster } from "@/components/ui/sonner";
+import Header from "@/components/global/header";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -28,7 +29,8 @@ export default function RootLayout({
           enableSystem
             disableTransitionOnChange
         >
-        <TanstackProvider>{children}</TanstackProvider>
+        <TanstackProvider>
+        {children}</TanstackProvider>
         </ThemeProvider>
        <Toaster
        position="top-right"

@@ -6,6 +6,7 @@ import {
   SheetClose,
   SheetTrigger,
   SheetContent,
+  SheetTitle,
 } from "@/components/ui/sheet";
 import { useState } from "react";
 import { usePropertyStore } from "../_hooks/use-property-store";
@@ -19,23 +20,30 @@ import {
 } from "@/components/ui/select";
 import { floorOptions, propertyType } from "@/constants/config";
 import useAddProperty from "../_hooks/use-add-property";
-import { parse } from "path";
 
 export function AddPropertySheet({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const store = usePropertyStore();
-  const addProperty = useAddProperty();
+  const addProperty = useAddProperty(setOpen);
+
+  console.log(store.property);
   return (
-    <Sheet open={open} onOpenChange={(e) => setOpen(e)}>
+    <Sheet open={open} onOpenChange={(e) => {setOpen(e);
+    }}>
       <SheetTrigger asChild>{children}</SheetTrigger>
       <SheetContent className="p-4 lg:p-8">
+        <SheetTitle  asChild>
         <h2>Add Property</h2>
+        </SheetTitle>
         <form
           className="flex flex-col gap-6 mt-8"
           onSubmit={(e) => {
             e.preventDefault();
+            if(!store.property.name || !store.property.type || !store.property.totalFloors) return
+
+            if(addProperty.isPending) return
             addProperty.mutate();
-            setOpen(false);
+            
           }}
         >
           <div>
@@ -43,9 +51,10 @@ export function AddPropertySheet({ children }: { children: React.ReactNode }) {
               Property Name
             </Label>
             <Input
+              required
               id="name"
               placeholder="Enter Property Name"
-              value={store.property.name}
+              value={store.property.name ?? ""}
               onChange={(e) =>
                 store.setProperty({ ...store.property, name: e.target.value })
               }
@@ -56,6 +65,7 @@ export function AddPropertySheet({ children }: { children: React.ReactNode }) {
               Property Type
             </Label>
             <Select
+            
               onValueChange={(e) =>
                 store.setProperty({ ...store.property, type: e })
               }
@@ -83,6 +93,7 @@ export function AddPropertySheet({ children }: { children: React.ReactNode }) {
               Total No. of Floors
             </Label>
             <Select
+            
               onValueChange={(e) =>
                 store.setProperty({
                   ...store.property,
@@ -113,9 +124,10 @@ export function AddPropertySheet({ children }: { children: React.ReactNode }) {
               Property Location
             </Label>
             <Input
+            
               id="location"
               placeholder="Enter Property Location"
-              value={store.property.location}
+              value={store.property.location ?? ""}
               onChange={(e) =>
                 store.setProperty({
                   ...store.property,
@@ -132,7 +144,7 @@ export function AddPropertySheet({ children }: { children: React.ReactNode }) {
               </Button>
             </SheetClose>
             <SheetClose asChild>
-              <Button size={"lg"} type="submit" className="w-full">
+              <Button size={"lg"} type="submit" className="w-full" disabled={!store.property.name || !store.property.type || !store.property.totalFloors || !store.property.location || addProperty.isPending}>
                 Save
               </Button>
             </SheetClose>

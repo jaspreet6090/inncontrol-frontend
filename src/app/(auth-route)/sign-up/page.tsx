@@ -11,15 +11,14 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Link from "next/link";
-import { useAuthStore } from "@/stores/auth-store";
+import { useAuthStore } from "@/app/(auth-route)/_hooks/auth-store";
 import { useSignUp } from "../_hooks/use-sign-up";
-
 
 export default function SignUp() {
   const store = useAuthStore();
   const signUp = useSignUp();
-  
-console.log(store.signup);
+
+  console.log(store.signup);
   return (
     <main className="flex min-h-[calc(var(--screen-dvh)-var(--header-height))] items-center justify-center p-4">
       <Card className="w-full max-w-sm lg:max-w-md ">
