@@ -25,7 +25,7 @@ const validator = z.object({
   }
 })
 
-export default function useAddRoom() {
+export default function useAddRoom(setOpen : React.Dispatch<React.SetStateAction<boolean>>) {
     const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (data: TRoom) => {
@@ -43,7 +43,9 @@ export default function useAddRoom() {
 
       toast.dismiss();
       toast.success("Room added successfully");
-      queryClient.invalidateQueries({ queryKey: ["floor", data.room.floorId] });
+      queryClient.invalidateQueries({ queryKey: ["floor", data.room.floorId] },);
+      queryClient.invalidateQueries({ queryKey: ["rooms", data.room.floorId] },);
+      setOpen(false);
     },
 
     onError: (error, _, id) => {

@@ -14,7 +14,7 @@ import { useRoomStore } from "../_hooks/room-store";
 import ReactSelect from "@/components/ui/react-select";
 import { Badge } from "@/components/ui/badge";
 import { amenitiesList } from "@/constants/amenties";
-import React from "react";
+import React, { useEffect } from "react";
 import { X } from "lucide-react";
 
 export default function AddRoomDialog({
@@ -28,12 +28,21 @@ export default function AddRoomDialog({
   disabled?: boolean;
   floorId: string;
 }) {
-  const addRoom = useAddRoom();
+  const [open, setOpen] = React.useState(false);
+  const addRoom = useAddRoom(setOpen);
   const store = useRoomStore();
 
   if (disabled) return <>{children}</>;
+
+  useEffect(() => {
+    store.setRoom({
+      ...store.room,
+      floorId: floorId,
+      propertyId: propertId,
+    })
+  }, [floorId, propertId])
   return (
-    <Sheet>
+    <Sheet open={open} onOpenChange={(open) => setOpen(open)}>
       <SheetTrigger asChild>{children}</SheetTrigger>
 
       <SheetContent className="p-4 lg:p-8">
@@ -44,12 +53,6 @@ export default function AddRoomDialog({
           onSubmit={(e) => {
             e.preventDefault();
             if (addRoom.isPending) return;
-            store.setRoom({
-              ...store.room,
-              floorId: floorId,
-              propertyId: propertId,
-            });
-
             addRoom.mutate(store.room);
           }}
         >

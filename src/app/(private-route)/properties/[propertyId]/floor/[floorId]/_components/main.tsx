@@ -17,6 +17,7 @@ import { amenitiesList } from "@/constants/amenties";
 import React from "react";
 
 export default function Main({ floorId }: { floorId: string }) {
+  const [rentType, setRentType] = React.useState<string>("All");
   const { data, isLoading } = useGetFloor(floorId);
   const { data: rooms, isLoading: roomsLoading } = useGetRooms(floorId);
 
@@ -64,10 +65,42 @@ export default function Main({ floorId }: { floorId: string }) {
       </div>
 
       <div className="mt-8 bg-background p-4 lg:p-8 rounded-lg border">
-        <h2>Rooms</h2>
+       <div className="flex items-center justify-between">
+       <h2>Rooms</h2>
+       <div className="space-x-2">
+        {[{key: "Shared",value: rooms.filter((room) => room.rentType === "shared").length},
+        {key: "Private",value: rooms.filter((room) => room.rentType === "private").length}
+        ].map((item)=>{
+          return (
+            <Badge  variant={"outline"} key={item.key} className="text-sm">
+            <span>{item.key} : </span>
+            <span>{item.value}</span>
+          </Badge>
+          )
+        })}
+       </div>
+       </div>
+        <div className="mt-4 flex items-center gap-2">
+          {/* Tabs to switch between beds all, available, occupied */}
+          {["All", "Shared", "Private"].map((tab) => (
+            <Badge
+              key={tab}
+              variant={tab === rentType ? "default" : "outline"}
+              className="text-base h-10 px-4 cursor-pointer"
+              onClick={() => setRentType(tab)}
+            >
+              {tab}
+            </Badge>
+          ))}
+        </div>
+
         {rooms.length > 0 ? (
           <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 items-start">
-            {rooms.map((room) => (
+            {rooms.filter((room)=>{
+              if(rentType === "All") return true;
+              if(rentType === "Shared" && room.rentType === "shared") return true;
+              if(rentType === "Private" && room.rentType === "private") return true;
+            }).map((room) => (
               <Link
                 key={room._id}
                 href={`/properties/${data.propertyId}/floor/${floorId}/room/${room._id}`}
