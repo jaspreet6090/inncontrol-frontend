@@ -3,5 +3,5 @@ type TFloor = {
     propertyId: string
     floorNumber: number
     totalRooms: number
-
+    createdAt: string
 }

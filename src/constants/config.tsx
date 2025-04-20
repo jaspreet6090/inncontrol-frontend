@@ -7,3 +7,8 @@ export  const navLinks = [
     {label: "Finances", href: "/finances", icon : <LuBadgeDollarSign />},
     {label: "Analytics", href: "/analytics", icon : <LuChartNoAxesCombined />},
   ]
+
+
+  export const floorOptions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+  export const propertyType = ["Hostel","Pg","Flat"]

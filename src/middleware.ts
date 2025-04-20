@@ -9,7 +9,7 @@ const authOnlyPaths = ["/sign-in", "/sign-up", "/verify-otp"];
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const token = request.cookies.get("token") || "";
-  console.log("TOken" + token.toString());
+  console.log("Token" + token.toString());
 
   console.log(`Middleware running on ${pathname}, token exists: ${!!token}`); // Add debugging
 

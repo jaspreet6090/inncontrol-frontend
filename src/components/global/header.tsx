@@ -24,7 +24,7 @@ import { Sheet, SheetClose, SheetContent, SheetTrigger } from "../ui/sheet";
 
 import { useLogout } from "@/app/(auth-route)/_hooks/use-logout";
 import { usePathname } from "next/navigation";
-import { navLinks } from "../../../constants/config";
+import { navLinks } from "@/constants/config";
 import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 import Logout from "./logout";
 

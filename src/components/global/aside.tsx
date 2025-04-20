@@ -1,6 +1,6 @@
 "use client";
 import { cn } from "@/lib/utils";
-import { navLinks } from "../../../constants/config";
+import { navLinks } from "@/constants/config";
 import { LuPanelRightOpen, LuPanelRightClose, LuLogOut } from "react-icons/lu";
 import { Button } from "../ui/button";
 import { useState } from "react";

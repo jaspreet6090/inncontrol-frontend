@@ -1,0 +1,185 @@
+"use client";
+import Loader from "@/components/global/loader";
+import useGetFloor from "../_hooks/use-get-floor";
+import { notFound } from "next/navigation";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import { ArrowLeft, PlusCircleIcon } from "lucide-react";
+import Divider from "@/components/ui/divider";
+import AddRoomDialog from "./add-room-sheet";
+import useGetRooms from "../room/[roomId]/_hooks/use-get-room";
+import Image from "next/image";
+import { Badge } from "@/components/ui/badge";
+import { FaBed } from "react-icons/fa";
+import { BsThreeDotsVertical } from "react-icons/bs";
+import AnimationLoader from "@/components/global/animation-loader";
+import { amenitiesList } from "@/constants/amenties";
+import React from "react";
+
+export default function Main({ floorId }: { floorId: string }) {
+  const { data, isLoading } = useGetFloor(floorId);
+  const { data: rooms, isLoading: roomsLoading } = useGetRooms(floorId);
+
+  if (isLoading || roomsLoading) return <Loader />;
+
+  if (!data || !rooms) return notFound();
+
+  return (
+    <main className="container pb-16 pt-8">
+      {/* Floor Detail */}
+      <div className="bg-background p-4 lg:p-8 rounded-lg grid lg:grid-cols-2 items-start">
+        <div className="flex items-start gap-2">
+          <Button variant="ghost" size={"icon"} asChild>
+            <Link href={`/properties/${data.propertyId}`}>
+              <ArrowLeft />
+            </Link>
+          </Button>
+          <div className="">
+            <h2>Floor {data.floorNumber}</h2>
+          </div>
+          {/* <Badge variant={"outline"}>{data?.property.type}</Badge> */}
+        </div>
+
+        <Divider />
+
+        <div className="text-lg py-1">
+          <span>Total Rooms : </span>
+          <span className="font-semibold">{data.totalRooms}</span>
+        </div>
+
+        <div className="ml-auto">
+          <AddRoomDialog
+            propertId={data.propertyId}
+            floorId={data._id}
+            disabled={data?.totalRooms === 10}
+          >
+            <Button
+              disabled={data.totalRooms === 10}
+              className=" text-base [&>svg]:size-5!"
+            >
+              <PlusCircleIcon /> Add Room
+            </Button>
+          </AddRoomDialog>
+        </div>
+      </div>
+
+      <div className="mt-8 bg-background p-4 lg:p-8 rounded-lg border">
+        <h2>Rooms</h2>
+        {rooms.length > 0 ? (
+          <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 items-start">
+            {rooms.map((room) => (
+              <Link
+                key={room._id}
+                href={`/properties/${data.propertyId}/floor/${floorId}/room/${room._id}`}
+                className="border shadow hover:scale-105 duration-300 rounded-md p-4 relative "
+              >
+                <Image
+                  src={"/placeholders/property.png"}
+                  width={1000}
+                  height={1000}
+                  alt={String(room._id)}
+                  className="object-cover h-36 w-full rounded-md border"
+                />
+
+                <Button
+                  title="More Options"
+                  // variant={"ghost"}
+                  size={"icon"}
+                  className="absolute top-2 right-2"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    alert("Under Development");
+                  }}
+                >
+                  <BsThreeDotsVertical />
+                </Button>
+
+                <div className={`space-y-2 mt-2 `}>
+                  <div className="flex items-center gap-2 border-b py-2">
+                    <span>Room Number :</span>
+                    <span className="font-semibold">{room.roomNumber}</span>
+                    <div className="ml-auto">
+                      {room.totalBeds > 0 ? (
+                        <Badge>Available</Badge>
+                      ) : (
+                        <Badge variant={"secondary"}>Full</Badge>
+                      )}
+                    </div>
+                  </div>
+
+                  {[
+                    {
+                      key: "Room Type",
+                      value: room.rentType
+                        ? room.rentType[0].toUpperCase() +
+                          room.rentType.slice(1)
+                        : "",
+                    },
+                    { key: "Total Beds", value: room.totalBeds },
+                    { key: "Available Beds", value: room.availableBeds },
+                    {
+                      key: `${room.rentType === "shared" ? "Shared Rent Per Bed" : "Private Room Rent"}`,
+                      value:
+                        room.rentType === "shared"
+                          ? room.sharedRentPerBed
+                          : room.privateRoomRent,
+                    },
+                  ].map((item) => (
+                    <div
+                      key={item.key}
+                      className="flex items-center gap-2 border-b pb-2"
+                    >
+                      <span>{item.key}:</span>
+                      <span className="font-semibold">{item.value}</span>
+                      {item.key.includes("Beds") && <FaBed />}
+                    </div>
+                  ))}
+                </div>
+
+                <div className="pt-2">
+                  <span>Amenities</span>
+                  <div className="mt-2 flex flex-wrap gap-1 items-center">
+                    {room.amenities.map((amenityId) => {
+                      const amenity = amenitiesList.find(
+                        (a) => a._id === amenityId
+                      );
+                      if (!amenity) return null;
+
+                      return (
+                        <Badge
+                          key={amenityId}
+                          variant="outline"
+                          className="flex items-center gap-2"
+                        >
+                          {React.createElement(amenity.icon)}
+                          {amenity.name}
+                        </Badge>
+                      );
+                    })}
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        ) : (
+          <div className="flex flex-col items-center">
+            <AnimationLoader className="mx-auto h-72" />
+            <h2 className="text-center mt-4">No Rooms Found</h2>
+            <AddRoomDialog
+              propertId={data.propertyId}
+              floorId={data._id}
+              disabled={data?.totalRooms === 10}
+            >
+              <Button
+                disabled={data.totalRooms === 10}
+                className=" text-base [&>svg]:size-5! mt-4 "
+              >
+                <PlusCircleIcon /> Add Room
+              </Button>
+            </AddRoomDialog>
+          </div>
+        )}
+      </div>
+    </main>
+  );
+}

@@ -21,22 +21,18 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
+        suppressHydrationWarning
         className={`${inter.className} inter antialiased`}
       >
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
           enableSystem
-            disableTransitionOnChange
+          disableTransitionOnChange
         >
-        <TanstackProvider>
-        {children}</TanstackProvider>
+          <TanstackProvider>{children}</TanstackProvider>
         </ThemeProvider>
-       <Toaster
-       position="top-right"
-       richColors
-       
-       />
+        <Toaster position="top-center" richColors />
       </body>
     </html>
   );

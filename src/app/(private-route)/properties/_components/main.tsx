@@ -64,16 +64,16 @@ export default function Main() {
             {/* Single Property */}
             <Link
               href={`/properties/${property?._id}`}
-              className="border rounded-lg hover:shadow-xl duration-300  "
+              className="border rounded-lg hover:scale-105 duration-300 p-4 "
             >
               <Image
                 src={"/placeholders/property.png"}
-                width={300}
-                height={300}
+                width={1000}
+                height={1000}
                 alt="placeholder"
-                className="object-cover w-full max-h-64 rounded-t-lg"
+                className="object-cover w-full h-64 rounded-lg border"
               />
-              <div className="p-4 grid sm:grid-cols-2 gap-2 ">
+              <div className="mt-4 grid sm:grid-cols-2 gap-2 ">
                 {[
                   { key: "Name", value: property?.name },
                   { key: "Location", value: property?.location },

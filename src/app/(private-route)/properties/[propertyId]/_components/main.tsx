@@ -7,6 +7,7 @@ import Divider from "@/components/ui/divider";
 import { Badge } from "@/components/ui/badge";
 import AddFloorDialog from "./add-floor-dialog";
 import Loader from "@/components/global/loader";
+import Image from "next/image";
 
 export default function Main({ propertyId }: { propertyId: string }) {
   const { data, isLoading } = useGetProperty(propertyId);
@@ -72,13 +73,23 @@ export default function Main({ propertyId }: { propertyId: string }) {
       <div className="mt-8 bg-background p-4 lg:p-8 rounded-lg">
         <h2>Floors</h2>
 
-        <div className="">
+        <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4  gap-8">
           {data?.floors.map((floor) => (
-            <div className="">
-              {floor.floorNumber}
-              -------
-              {floor.totalRooms}
-            </div>
+            <Link key={floor._id} href={`/properties/${propertyId}/floor/${floor._id}`} className="block border rounded-md p-4 shadow hover:scale-105  duration-300">
+             <Image src={"/placeholders/property.png"} width={1000} height={1000} alt={String(floor._id) } className="w-full h-36 object-cover rounded-md  border" />
+
+             <div className="mt-4 space-y-2">
+              {[{key: 'Floor Number', value: floor.floorNumber},
+              {key: 'Total Rooms', value: floor.totalRooms},
+              {key: 'Created On', value: new Date(floor.createdAt).toDateString()},
+            ].map(({key, value}) => (
+                <div key={key} className={` p-1 text-sm ${key === "Created On" ? "text-muted-foreground " : "border-b"}`}>
+                  <span>{key} :</span> <span className="font-semibold">{value}</span>
+                </div>
+              ))}
+
+             </div>
+            </Link>
           ))}
         </div>
       </div>

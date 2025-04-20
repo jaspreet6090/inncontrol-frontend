@@ -1,0 +1,160 @@
+[{
+  "_id": {
+    "$oid": "680145b90b71e8ab5d9f2c1e"
+  },
+  "name": "Air Conditioner",
+  "icon": "ac_unit",
+  "description": "Room is equipped with air conditioning"
+},
+{
+  "_id": {
+    "$oid": "680145b90b71e8ab5d9f2c24"
+  },
+  "name": "Common Bathroom",
+  "icon": "shower",
+  "description": "Shared bathroom access"
+},
+{
+  "_id": {
+    "$oid": "680145b90b71e8ab5d9f2c1f"
+  },
+  "name": "Geyser",
+  "icon": "hot_tub",
+  "description": "Hot water geyser available in bathroom"
+},
+{
+  "_id": {
+    "$oid": "680145b90b71e8ab5d9f2c27"
+  },
+  "name": "Heater",
+  "icon": "heat_pump",
+  "description": "Room heater for winters"
+},
+{
+  "_id": {
+    "$oid": "680145b90b71e8ab5d9f2c28"
+  },
+  "name": "Fridge",
+  "icon": "kitchen",
+  "description": "Mini or shared fridge available"
+},
+{
+  "_id": {
+    "$oid": "680145b90b71e8ab5d9f2c2c"
+  },
+  "name": "CCTV Surveillance",
+  "icon": "videocam",
+  "description": "Security cameras in common areas"
+},
+{
+  "_id": {
+    "$oid": "680145b90b71e8ab5d9f2c26"
+  },
+  "name": "Cooler",
+  "icon": "device_thermostat",
+  "description": "Air cooler for summer months"
+},
+{
+  "_id": {
+    "$oid": "680145b90b71e8ab5d9f2c29"
+  },
+  "name": "Microwave",
+  "icon": "microwave",
+  "description": "Microwave oven for light cooking"
+},
+{
+  "_id": {
+    "$oid": "680145b90b71e8ab5d9f2c2b"
+  },
+  "name": "Balcony",
+  "icon": "balcony",
+  "description": "Room has attached balcony"
+},
+{
+  "_id": {
+    "$oid": "680145b90b71e8ab5d9f2c2e"
+  },
+  "name": "Power Backup",
+  "icon": "battery_charging_full",
+  "description": "Uninterrupted power supply with backup"
+},
+{
+  "_id": {
+    "$oid": "680145b90b71e8ab5d9f2c20"
+  },
+  "name": "TV",
+  "icon": "tv",
+  "description": "Television with cable or streaming service"
+},
+{
+  "_id": {
+    "$oid": "680145b90b71e8ab5d9f2c22"
+  },
+  "name": "Cupboard",
+  "icon": "wardrobe",
+  "description": "Personal wardrobe for storage"
+},
+{
+  "_id": {
+    "$oid": "680145b90b71e8ab5d9f2c2a"
+  },
+  "name": "Induction",
+  "icon": "kitchen",
+  "description": "Induction cooktop provided"
+},
+{
+  "_id": {
+    "$oid": "680145b90b71e8ab5d9f2c23"
+  },
+  "name": "Attached Bathroom",
+  "icon": "bathroom",
+  "description": "Private bathroom attached to the room"
+},
+{
+  "_id": {
+    "$oid": "680145b90b71e8ab5d9f2c21"
+  },
+  "name": "Study Table",
+  "icon": "desk",
+  "description": "Personal study table and chair"
+},
+{
+  "_id": {
+    "$oid": "680145b90b71e8ab5d9f2c1d"
+  },
+  "name": "WiFi",
+  "icon": "wifi",
+  "description": "High-speed wireless internet access"
+},
+{
+  "_id": {
+    "$oid": "680145b90b71e8ab5d9f2c25"
+  },
+  "name": "Fan",
+  "icon": "toys_fan",
+  "description": "Ceiling fan installed"
+},
+{
+  "_id": {
+    "$oid": "680145b90b71e8ab5d9f2c2d"
+  },
+  "name": "24x7 Water",
+  "icon": "water_drop",
+  "description": "Round-the-clock water supply"
+},
+{
+  "_id": {
+    "$oid": "680145b90b71e8ab5d9f2c2f"
+  },
+  "name": "Housekeeping",
+  "icon": "cleaning_services",
+  "description": "Regular room cleaning services"
+},
+{
+  "_id": {
+    "$oid": "680145b90b71e8ab5d9f2c30"
+  },
+  "name": "Laundry",
+  "icon": "local_laundry_service",
+  "description": "Laundry facilities available"
+}]
