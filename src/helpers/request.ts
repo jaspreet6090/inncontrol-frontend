@@ -1,5 +1,4 @@
 "use client";
-import { getToken } from "@/lib/local-storage";
 import axios, { AxiosRequestConfig, AxiosResponse, AxiosError } from "axios";
 import { getCookie } from "cookies-next/client";
 

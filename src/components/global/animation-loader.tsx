@@ -1,21 +1,14 @@
 "use client";
-import Lottie from "lottie-react";
+import dynamic from "next/dynamic";
 import noDataAnimation from "@/constants/no-data-animation.json";
 import { cn } from "@/lib/utils";
-import { useEffect, useState } from "react";
 
-const AnimationLoader = ({className}: {className?: string}) => {
-  const [isClient, setIsClient] = useState(false);
+const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
 
-  useEffect(() => {
-    setIsClient(true);
-  },[])
-
-  if (!isClient) return null; 
-
+const AnimationLoader = ({ className }: { className?: string }) => {
   return (
     <div className={cn("flex items-center justify-center")}>
-      <Lottie animationData={noDataAnimation} loop={true} className={className} />
+      <Lottie animationData={noDataAnimation} loop className={className} />
     </div>
   );
 };

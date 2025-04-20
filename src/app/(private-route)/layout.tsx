@@ -2,10 +2,7 @@
 
 import Footer from "@/components/global/footer";
 import Header from "@/components/global/header";
-import Loader from "@/components/global/loader";
 import Aside from "@/components/global/aside";
-import { useRouter } from "next/navigation";
-import { useEffect } from "react";
 import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 
 const Layout = ({ children }: { children: React.ReactNode }) => {

@@ -15,7 +15,6 @@ import { useTheme } from "next-themes";
 import { Button } from "../ui/button";
 import {
   LuChevronDown,
-  LuLogOut,
   LuMenu,
   LuMoon,
   LuSun,

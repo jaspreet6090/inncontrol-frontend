@@ -2,7 +2,6 @@
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
-import { getToken } from "@/lib/local-storage";
 import { deleteCookie, getCookie } from "cookies-next/client";
 
 export const useLogout = () => {

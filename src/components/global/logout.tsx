@@ -8,10 +8,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { LuLogOut } from "react-icons/lu";
-import { useRouter } from "next/navigation";
-import { useAuthStore } from "@/app/(auth-route)/_hooks/auth-store";
-import { toast } from "sonner";
-import { useQueryClient } from "@tanstack/react-query";
 import { useLogout } from "@/app/(auth-route)/_hooks/use-logout";
 
 const Logout = <T extends string>({

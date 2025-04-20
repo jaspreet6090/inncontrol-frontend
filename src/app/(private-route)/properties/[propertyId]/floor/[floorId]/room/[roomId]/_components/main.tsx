@@ -8,7 +8,6 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Dot } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Span } from "next/dist/trace";
 import Divider from "@/components/ui/divider";
 import React from "react";
 import { amenitiesList } from "@/constants/amenties";

@@ -1,4 +1,3 @@
-import { Metadata } from "next";
 import Main from "./_components/main";
 type Props = {
     params : Promise<{propertyId: string}>

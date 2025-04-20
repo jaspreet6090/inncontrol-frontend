@@ -5,25 +5,16 @@ import {
   Sheet,
   SheetClose,
   SheetContent,
-  SheetHeader,
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useRoomStore } from "../_hooks/room-store";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import ReactSelect from "@/components/ui/react-select";
 import { Badge } from "@/components/ui/badge";
 import { amenitiesList } from "@/constants/amenties";
 import React from "react";
-import { IconType } from "react-icons/lib";
 import { X } from "lucide-react";
 
 export default function AddRoomDialog({

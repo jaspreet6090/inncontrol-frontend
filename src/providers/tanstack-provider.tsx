@@ -1,11 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-// import useGetCurrentUser from "@/hooks/use-get-current-user";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { useGetCurrentUser } from "@/hooks/use-get-current-user";
-import { useAuthStore } from "@/app/(auth-route)/_hooks/auth-store";
 
 const TanstackProvider = ({ children }: { children: React.ReactNode }) => {
   const [queryClient] = useState(() => {

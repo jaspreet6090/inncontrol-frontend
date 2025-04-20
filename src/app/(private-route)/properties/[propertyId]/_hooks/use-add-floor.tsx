@@ -18,7 +18,7 @@ export default function useAddFloor() {
       return response;
     },
     onMutate: () => toast.loading("Please wait"),
-    onSuccess: (data) => {
+    onSuccess: () => {
       toast.dismiss();
       toast.success("Floor added successfully");
       queryClient.invalidateQueries({ queryKey: ["property"] });
