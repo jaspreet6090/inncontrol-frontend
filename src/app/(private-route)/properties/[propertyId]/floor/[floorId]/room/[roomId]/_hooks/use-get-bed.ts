@@ -6,10 +6,10 @@ export default function useGetBeds(roomId: string) {
   return useQuery({
     queryKey: ["beds", roomId],
     queryFn: async () => {
-      const response = await request<TBed[]>({
+      const response = await request<ApiResponse<TBed[]>>({
         url: `/get-beds/${roomId}`,
       });
-      return response;
+      return response.data;
     },
   });
 }

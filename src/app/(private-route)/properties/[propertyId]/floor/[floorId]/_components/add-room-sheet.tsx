@@ -32,17 +32,21 @@ export default function AddRoomDialog({
   const addRoom = useAddRoom(setOpen);
   const store = useRoomStore();
 
-  if (disabled) return <>{children}</>;
+ 
 
   useEffect(() => {
+    if(!floorId || !propertId) return;
     store.setRoom({
       ...store.room,
       floorId: floorId,
       propertyId: propertId,
     })
   }, [floorId, propertId])
+
+  if (disabled) return <>{children}</>;
+  
   return (
-    <Sheet open={open} onOpenChange={(open) => setOpen(open)}>
+    <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>{children}</SheetTrigger>
 
       <SheetContent className="p-4 lg:p-8">

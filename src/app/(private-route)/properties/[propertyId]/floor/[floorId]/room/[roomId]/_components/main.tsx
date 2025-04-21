@@ -42,7 +42,7 @@ export default function Main({
         <div className="flex items-start gap-2">
           <Button variant="ghost" size={"icon"} asChild>
             <Link
-              href={`/properties/${roomDetails.propertyId}/floor/${roomDetails.floorId}/room`}
+              href={`/properties/${roomDetails.propertyId}/floor/${roomDetails.floorId}`}
             >
               <ArrowLeft />
             </Link>
@@ -132,7 +132,7 @@ export default function Main({
                   return bed.rentStatus === "occupied";
                 }
               })
-              .map((bed) => {
+              ?.map((bed) => {
                 return (
                   <div
                     key={bed._id}
@@ -177,9 +177,22 @@ export default function Main({
                         )}
                       </div>
                     ))}
-                    <AssignTenantsSheet>
-                      <Button className="mt-2 w-full" >Assign Tenants</Button>
-                    </AssignTenantsSheet>
+                    {bed.rentStatus === "occupied" ? (
+                      <Button asChild className="w-full mt-2 font-semibold" variant={"outline"}>
+                        <Link
+                          href={`/guests`}
+                        >
+                          View Tenant
+                        </Link>
+                      </Button>
+                    ) : (
+                      <AssignTenantsSheet
+                        roomId={roomDetails._id ?? ""}
+                        bedId={bed._id ?? ""}
+                      >
+                        <Button className="mt-2 w-full">Assign Tenants</Button>
+                      </AssignTenantsSheet>
+                    )}
                   </div>
                 );
               })}
