@@ -44,9 +44,8 @@ export default function ReactSelect({
   className,
   ...rest
 }: CustomReactSelectProps) {
-  const { theme } = useTheme();
-
-  const isDarkMode = theme === "dark";
+  const { resolvedTheme } = useTheme(); // Automatically resolves to light/dark based on system or user preference
+  const isDarkMode = resolvedTheme === "dark";
 
   return (
     <div className={className}>

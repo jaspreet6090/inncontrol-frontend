@@ -53,9 +53,9 @@ export default function Main({
             <p className="text-muted-foreground font-semibold">
               Rent :{" "}
               {roomDetails.rentType === "shared" ? (
-                <span>{roomDetails.sharedRentPerBed} per bed</span>
+                <span>₹ {roomDetails.sharedRentPerBed} per bed</span>
               ) : (
-                <span>{roomDetails.privateRoomRent}</span>
+                <span>₹ {roomDetails.privateRoomRent}</span>
               )}
             </p>
           </div>
@@ -136,7 +136,7 @@ export default function Main({
                 return (
                   <div
                     key={bed._id}
-                    className="bg-background border shadow rounded-md p-4 hover:scale-105 duration-300"
+                    className=" bg-background border shadow rounded-md p-4 hover:scale-105 duration-300"
                   >
                     <Image
                       src={"/placeholders/property.png"}
@@ -154,10 +154,10 @@ export default function Main({
                             ? "Occupied"
                             : "Available",
                       },
-                      {
-                        key: "Seater Type",
-                        value: bed.seaterType ?? "Not Defined",
-                      },
+                      // {
+                      //   key: "Seater Type",
+                      //   value: bed.seaterType ?? "Not Defined",
+                      // },
                     ].map(({ key, value }, index) => (
                       <div
                         key={key}
@@ -175,14 +175,33 @@ export default function Main({
                         ) : (
                           <span className="font-semibold">{value}</span>
                         )}
+
+                        {index === 0 &&
+                        bed.rentStatus === "occupied" &&
+                        bed.assignedTenant?.pendingFee ? (
+                          bed.assignedTenant.pendingFee > 0 && (
+                            <div className="ml-auto border rounded bg-foreground/80 text-secondary p-1 text-xs">
+                              Due :{" "}
+                              <span className="font-semibold">
+                                ₹ {bed.assignedTenant.pendingFee}
+                              </span>
+                            </div>
+                          )
+                        ) : (
+                          index === 0 &&  <div className="ml-auto border rounded bg-foreground/80 text-secondary p-1 text-xs">
+                            <span className="font-semibold">Paid </span>
+                          </div>
+                        )}
                       </div>
                     ))}
                     {bed.rentStatus === "occupied" ? (
-                      <Button asChild className="w-full mt-2 font-semibold" variant={"outline"}>
-                        <Link
-                          href={`/guests`}
-                        >
-                          View Tenant
+                      <Button
+                        asChild
+                        className="w-full mt-2 font-semibold"
+                        variant={"outline"}
+                      >
+                        <Link href={`/guests/${bed.assignedTenant?.userId}`}>
+                          Assigned to <Badge>{bed.assignedTenant?.name}</Badge>
                         </Link>
                       </Button>
                     ) : (

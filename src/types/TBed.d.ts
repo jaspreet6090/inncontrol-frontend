@@ -7,5 +7,14 @@ interface TBed {
   roomId: string; // ObjectId string
   bedNumber: string;
   rentStatus: TBEdRentStatus;
+  assignedTenant?: {
+    _id: string;
+    name: string;
+    userId: string;
+    profileImgUrl: string;
+    pendingFee: number;
+
+  };
+  
   seaterType?: TSeaterType;
 }

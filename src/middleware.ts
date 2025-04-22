@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 // Define which paths are protected and which are auth-only
-const protectedPaths = ["/dashboard", "/properties", "/guests", "/profile"];
+const protectedPaths = ["/dashboard", "/properties", "/guests", "/profile","/analytics","/finances"];
 const authOnlyPaths = ["/sign-in", "/sign-up", "/verify-otp"];
 
 export function middleware(request: NextRequest) {
@@ -34,6 +34,9 @@ export const config = {
     "/dashboard",
     "/profile",
     "/properties/:path*", // nested route support
+    "/guests",
+    "/analytics",
+    "/finances",
     "/sign-in",
     "/sign-up",
     "/verify-otp",

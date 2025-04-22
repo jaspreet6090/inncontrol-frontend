@@ -81,7 +81,7 @@ export default function Header({ fullView = true }: { fullView?: boolean }) {
           fullView ? "container" : "px-4 sm:px-6 lg:px-8"
         )}
       >
-        <Link href={"/sign-in"} className="shrink-0 mr-auto ">
+        <Link href={"/"} className="shrink-0 mr-auto ">
           <Image
             src="/logo.jpg"
             alt="logo"
