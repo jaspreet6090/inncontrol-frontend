@@ -50,7 +50,14 @@ export default function useAddRoom(
       toast.success("Room added successfully");
       queryClient.refetchQueries({ queryKey: ["floor", data.room.floorId] });
       queryClient.refetchQueries({ queryKey: ["rooms", data.room.floorId] });
-      useRoomStore.setState((state) => ({ ...state, room: {} as TRoom }));
+      useRoomStore.setState((state) => ({
+        ...state,
+        room: {
+          rentType: "shared",
+          floorId: data.room.floorId,
+          propertyId: data.room.propertyId,
+        } as TRoom,
+      }));
       setOpen(false);
     },
 
