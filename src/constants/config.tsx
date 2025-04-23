@@ -3,8 +3,8 @@ import { LuBadgeDollarSign, LuChartNoAxesCombined, LuHouse, LuLayoutDashboard, L
 export  const navLinks = [
     {label : "Dashboard", href : "/dashboard" , icon : <LuLayoutDashboard />},
     {label: "Properties", href: "/properties", icon : <LuHouse />},
-    {label: "Guests", href: "/guests", icon : <LuUsers />},
-    {label: "Finances", href: "/finances", icon : <LuBadgeDollarSign />},
+    {label: "Guest", href: "/guest", icon : <LuUsers />},
+    {label: "Finance", href: "/finance", icon : <LuBadgeDollarSign />},
     {label: "Analytics", href: "/analytics", icon : <LuChartNoAxesCombined />},
   ]
 
