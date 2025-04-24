@@ -1,0 +1,50 @@
+import { PieChart, Pie, Legend, Tooltip, Cell } from "recharts";
+
+export default function OccupancyPieChart({
+  OccupiedBeds,
+  TotalBeds,
+}: {
+  OccupiedBeds: number;
+  TotalBeds: number;
+}) {
+  const occupancyRate = ((OccupiedBeds / TotalBeds) * 100).toFixed(1);
+  const vacantRate = (100 - parseFloat(occupancyRate)).toFixed(1);
+
+  const data = [
+    { name: "Occupied", value: OccupiedBeds },
+    { name: "Vacant", value: TotalBeds - OccupiedBeds },
+  ];
+
+  const COLORS = ["#34D399", "#F87171"]; // green & red
+
+  return (
+    <div className="bg-background rounded-lg border p-6 w-full flex items-center  gap-4 ">
+      <PieChart width={300} height={300}>
+        <Pie
+          dataKey="value"
+          nameKey="name"
+          data={data}
+          cx="50%"
+          cy="50%"
+          outerRadius={120}
+          label
+        >
+          {data.map((_, index) => (
+            <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+          ))}
+        </Pie>
+        <Tooltip />
+        <Legend />
+      </PieChart>
+
+      <div className=" space-y-2 text-center text-lg">
+        <div className="text-green-600 font-bold border rounded p-2">
+          Occupancy  {occupancyRate}%
+        </div>
+        <div className="text-red-500  font-bold border rounded p-2">
+          Vacancy: {vacantRate}%
+        </div>
+      </div>
+    </div>
+  );
+}

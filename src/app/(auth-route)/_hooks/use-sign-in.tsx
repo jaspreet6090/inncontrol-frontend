@@ -33,7 +33,10 @@ export const useSignIn = () => {
       toast.success("Account logged in successfully");
 
       store.resetSignin();
-      setCookie("token", data.token);
+      setCookie("token", data.token, {
+        expires: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), //7 days,
+      
+      });
       queryClient.invalidateQueries({ queryKey: ["current-user"] });
       router.push("/dashboard");
     },
