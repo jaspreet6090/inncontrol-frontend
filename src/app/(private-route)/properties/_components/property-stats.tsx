@@ -6,13 +6,14 @@ import { notFound } from "next/navigation";
 import AnimatedCounter from "@/components/global/animated-counter";
 import OccupancyRoomTable from "./room-occupancy-table";
 import OccupancyPieChart from "./occupany-pie-chart";
+import AnimationLoader from "@/components/global/animation-loader";
 
 export default function PropertyStats() {
   const { data, isLoading } = useGetPropertyOccupancy();
 
   if (isLoading) return <Loader />;
 
-  if (!isLoading &&  !data) return notFound();
+  if (!isLoading &&  !data) return <AnimationLoader/>;
 
   return data && (
     <>
