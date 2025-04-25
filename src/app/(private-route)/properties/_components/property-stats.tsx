@@ -5,16 +5,16 @@ import useGetPropertyOccupancy from "../_hooks/use-get-property-occupancy";
 import AnimatedCounter from "@/components/global/animated-counter";
 import OccupancyRoomTable from "./room-occupancy-table";
 import OccupancyPieChart from "./occupany-pie-chart";
-import AnimationLoader from "@/components/global/animation-loader";
+import NoData from "@/components/global/no-data";
 
 export default function PropertyStats() {
   const { data, isLoading } = useGetPropertyOccupancy();
 
   if (isLoading) return <Loader />;
 
-  if (!isLoading &&  !data) return <AnimationLoader/>;
+  if (!data) return <NoData />;
 
-  return data && (
+  return (
     <>
       <div className="mt-4 bg-background shadow border p-4 lg:p-8 rounded-lg">
         <h2>Property Stats</h2>
