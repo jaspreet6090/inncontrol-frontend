@@ -12,9 +12,9 @@ export default function PropertyStats() {
 
   if (isLoading) return <Loader />;
 
-  if (!data) return notFound();
+  if (!isLoading &&  !data) return notFound();
 
-  return (
+  return data && (
     <>
       <div className="mt-4 bg-background shadow border p-4 lg:p-8 rounded-lg">
         <h2>Property Stats</h2>
