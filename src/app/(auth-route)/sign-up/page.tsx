@@ -37,6 +37,17 @@ export default function SignUp() {
           >
             <div className="grid w-full items-center gap-4">
               <div className="flex flex-col space-y-1.5">
+                <Label htmlFor="name">Name</Label>
+                <Input
+                  id="name"
+                  type="name"
+                  value={store.signup.name}
+                  onChange={(e) =>
+                    store.setSignup({ ...store.signup, name: e.target.value })
+                  }
+                />
+              </div>
+              <div className="flex flex-col space-y-1.5">
                 <Label htmlFor="email">Email</Label>
                 <Input
                   id="email"

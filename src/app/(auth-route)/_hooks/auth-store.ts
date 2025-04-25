@@ -1,6 +1,7 @@
 import { create } from "zustand";
 
 type SignupState = {
+  name: string;
   email: string;
   password: string;
   confirmpassword: string;
@@ -28,6 +29,7 @@ type AuthState = {
 export const useAuthStore = create<AuthState>()(
   (set) => ({
   signup: {
+    name: "",
     email: "",
     password: "",
     confirmpassword: "",
@@ -36,6 +38,7 @@ export const useAuthStore = create<AuthState>()(
   resetSignup: () =>
     set({
       signup: {
+        name: "",
         email: "",
         password: "",
         confirmpassword: "",

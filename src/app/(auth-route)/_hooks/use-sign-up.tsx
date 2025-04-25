@@ -9,6 +9,7 @@ import { useAuthStore } from "@/app/(auth-route)/_hooks/auth-store";
 
 const validator = z
   .object({
+    name: z.string().min(3),
     email: z.string().email(),
     password: z.string().min(8),
     confirmpassword: z.string().min(8),
