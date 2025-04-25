@@ -60,6 +60,7 @@ export default function Main({
           <Badge variant={"outline"}>
             {roomDetails.rentType === "shared" ? "Shared" : "Private"}
           </Badge>
+          
         </div>
 
         <Divider />
