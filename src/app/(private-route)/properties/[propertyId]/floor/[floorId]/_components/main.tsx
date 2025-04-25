@@ -1,7 +1,7 @@
 "use client";
 import Loader from "@/components/global/loader";
 import useGetFloor from "../_hooks/use-get-floor";
-import { notFound } from "next/navigation";
+import { notFound, useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { ArrowLeft, PlusCircleIcon } from "lucide-react";
@@ -21,6 +21,8 @@ export default function Main({ floorId }: { floorId: string }) {
   const { data, isLoading } = useGetFloor(floorId);
   const { data: rooms, isLoading: roomsLoading } = useGetRooms(floorId);
 
+  const router = useRouter();
+
   if (isLoading || roomsLoading) return <Loader />;
 
   if (!data || !rooms) return notFound();
@@ -30,10 +32,8 @@ export default function Main({ floorId }: { floorId: string }) {
       {/* Floor Detail */}
       <div className="bg-background p-4 lg:p-8 rounded-lg grid lg:grid-cols-2 items-start">
         <div className="flex items-start gap-2">
-          <Button variant="ghost" size={"icon"} asChild>
-            <Link href={`/properties/${data.propertyId}`}>
-              <ArrowLeft />
-            </Link>
+        <Button variant="ghost" size={"icon"} onClick={() => router.back()}>
+            <ArrowLeft />
           </Button>
           <div className="">
             <h2>Floor {data.floorNumber}</h2>

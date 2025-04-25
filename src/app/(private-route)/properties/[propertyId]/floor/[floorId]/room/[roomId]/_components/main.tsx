@@ -3,7 +3,7 @@
 import Loader from "@/components/global/loader";
 import useGetBeds from "../_hooks/use-get-bed";
 import useGetRooms from "../_hooks/use-get-room";
-import { notFound } from "next/navigation";
+import { notFound, useRouter } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Dot } from "lucide-react";
@@ -26,6 +26,7 @@ export default function Main({
 
   const { data: roomData, isLoading: roomLoading } = useGetRooms(floorId);
   const { data: bedsData, isLoading: bedsLoading } = useGetBeds(roomId);
+  const router = useRouter();
 
   if (roomLoading || bedsLoading) return <Loader />;
 
@@ -40,12 +41,8 @@ export default function Main({
       {/* Room Details */}
       <div className="bg-background p-4 lg:p-8 border shadow rounded-lg">
         <div className="flex items-start gap-2">
-          <Button variant="ghost" size={"icon"} asChild>
-            <Link
-              href={`/properties/${roomDetails.propertyId}/floor/${roomDetails.floorId}`}
-            >
-              <ArrowLeft />
-            </Link>
+        <Button variant="ghost" size={"icon"} onClick={() => router.back()}>
+            <ArrowLeft />
           </Button>
 
           <div className="">
