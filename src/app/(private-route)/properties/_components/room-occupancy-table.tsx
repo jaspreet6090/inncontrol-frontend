@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo, useState, useCallback } from "react";
 import {
   ColumnDef,
   flexRender,
@@ -25,62 +26,138 @@ import {
 } from "@/components/ui/select";
 
 import Loader from "@/components/global/loader";
-import { useState } from "react";
 import useGetRoomwiseOccupancy from "../_hooks/use-get-roomwise-occupancy";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import Link from "next/link";
 
 type Room = {
-  _id: string;
+  roomId: string;
   roomNumber: string;
   totalBeds: number;
   availableBeds: number;
   occupiedBeds: number;
+  floorId: string;
+  floorName: string;
 };
 
-const columns: ColumnDef<Room>[] = [
-  { accessorKey: "roomNumber", header: "Room Number" },
-  { accessorKey: "totalBeds", header: "Total Beds" },
-  { accessorKey: "availableBeds", header: "Available Beds" },
-  { accessorKey: "occupiedBeds", header: "Occupied Beds" },
-];
-
-export default function OccupancyRoomTablePage() {
-  const [selectedRoomId, setSelectedRoomId] = useState<string | undefined>();
+export default function OccupancyRoomTablePage({ propertyId }: { propertyId: string }) {
+  const [selectedFloorId, setSelectedFloorId] = useState<string | undefined>(undefined); // Default to undefined for "all floors"
   const [page, setPage] = useState(1);
 
+  // Fetch data with the current filters
   const { data: roomData, isLoading } = useGetRoomwiseOccupancy(
-    selectedRoomId,
+    selectedFloorId,
     page
   );
 
-  console.log(roomData);
+  
+
+  // Memoize the columns definition to prevent unnecessary re-renders
+  const columns = useMemo<ColumnDef<Room>[]>(
+    () => [
+      {
+        accessorKey: "floorName",
+        header: "Floor Name",
+        cell: (info) => (
+          <Link 
+            href={`properties/${propertyId}/floor/${info.row.original.floorId}`} 
+            className="text-blue-600 font-semibold hover:underline"
+          >
+            {info.getValue() as string}
+          </Link>
+        ),
+      },
+      {
+        accessorKey: "roomNumber",
+        header: "Room Number",
+        cell: (info) => (
+          <Link 
+            href={`properties/${propertyId}/floor/${info.row.original.floorId}/room/${info.row.original.roomId}`} 
+            className="text-blue-600 font-semibold hover:underline"
+          >
+            {info.getValue() as string}
+          </Link>
+        ),
+      },
+      { 
+        accessorKey: "totalBeds", 
+        header: "Total Beds",
+        cell: (info) => (
+          <Badge className="text-white bg-blue-600 font-semibold">
+            {info.getValue() as number} Beds
+          </Badge>
+        )
+      },
+      { 
+        accessorKey: "availableBeds", 
+        header: "Available Beds",
+        cell: (info) => (
+          <Badge className="text-white bg-green-600 font-semibold">
+            {info.getValue() as number} Beds
+          </Badge>
+        )
+      },
+      { 
+        accessorKey: "occupiedBeds", 
+        header: "Occupied Beds",
+        cell: (info) => (
+          <Badge className="text-white bg-amber-600 font-semibold">
+            {info.getValue() as number} Beds
+          </Badge>
+        )
+      },
+    ],
+    [propertyId]
+  );
+
+  // Memoize the table data
+  const tableData = useMemo(() => roomData?.data.rooms || [], [roomData?.data.rooms]);
+
+  // Create the table instance with memoized values
   const table = useReactTable({
-    data: roomData?.data || [],
+    data: tableData,
     columns,
     getCoreRowModel: getCoreRowModel(),
   });
 
-  const roomList = roomData?.data ?? [];
+  // Memoize the floor options
+  const floorOptions = useMemo(() => {
+    return roomData?.data.floors || [];
+  }, [roomData?.data.floors]);
+
+  // Handler for filter changes
+  const handleFloorChange = useCallback((value: string) => {
+    setSelectedFloorId(value === "all" ? undefined : value);
+    setPage(1); // Reset page on filter change
+  }, []);
+
+  // Handler for pagination
+  const goToPreviousPage = useCallback(() => {
+    setPage((prev) => Math.max(prev - 1, 1));
+  }, []);
+
+  const goToNextPage = useCallback(() => {
+    setPage((prev) => prev + 1);
+  }, []);
 
   return (
-    <div className="space-y-4">
-      {/* Room Selector */}
+    <div className="space-y-4 ">
+      <h2>Room Occupancy Table</h2>
+      {/* Floor Selector */}
       <div className="w-full md:w-64">
         <Select
-          onValueChange={(value) => {
-            setSelectedRoomId(value === "all" ? undefined : value);
-            setPage(1); // reset page on filter change
-          }}
+          onValueChange={handleFloorChange}
+          defaultValue="all"
         >
           <SelectTrigger>
-            <SelectValue placeholder="Select Room Number" />
+            <SelectValue placeholder="Select Floor Number" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">All Rooms</SelectItem>
-            {roomList.map((room) => (
-              <SelectItem key={room._id} value={room._id}>
-                Room {room.roomNumber}
+            <SelectItem value="all">All Floors</SelectItem>
+            {floorOptions.map((floor) => (
+              <SelectItem key={floor._id} value={floor._id}>
+                Floor {floor.floorNumber}
               </SelectItem>
             ))}
           </SelectContent>
@@ -93,17 +170,13 @@ export default function OccupancyRoomTablePage() {
           <div className="p-6 flex justify-center">
             <Loader />
           </div>
-        ) : roomData?.data?.length === 0 ? (
-          <div className="p-6 text-center text-muted-foreground">
-            No data found.
-          </div>
         ) : (
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
                 <TableRow key={headerGroup.id}>
                   {headerGroup.headers.map((header) => (
-                    <TableHead key={header.id}>
+                    <TableHead key={header.id} className="font-bold">
                       {flexRender(
                         header.column.columnDef.header,
                         header.getContext()
@@ -114,18 +187,29 @@ export default function OccupancyRoomTablePage() {
               ))}
             </TableHeader>
             <TableBody>
-              {table.getRowModel().rows.map((row) => (
-                <TableRow key={row.original._id}>
-                  {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id}>
-                      {flexRender(
-                        cell.column.columnDef.cell,
-                        cell.getContext()
-                      )}
-                    </TableCell>
-                  ))}
+              {tableData.length > 0 ? (
+                table.getRowModel().rows.map((row, i) => (
+                  <TableRow 
+                    key={row.original.roomId} 
+                    className={`${i % 2 === 0 ? "bg-muted/50" : ""} hover:bg-primary/10`}
+                  >
+                    {row.getVisibleCells().map((cell) => (
+                      <TableCell key={cell.id}>
+                        {flexRender(
+                          cell.column.columnDef.cell,
+                          cell.getContext()
+                        )}
+                      </TableCell>
+                    ))}
+                  </TableRow>
+                ))
+              ) : (
+                <TableRow>
+                  <TableCell colSpan={columns.length} className="h-24 text-center text-muted-foreground">
+                    No data found.
+                  </TableCell>
                 </TableRow>
-              ))}
+              )}
             </TableBody>
           </Table>
         )}
@@ -134,17 +218,17 @@ export default function OccupancyRoomTablePage() {
       {/* Pagination */}
       <div className="flex justify-between items-center pt-2">
         <Button
-          onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
-          disabled={roomData?.currentPage === 1}
+          onClick={goToPreviousPage}
+          disabled={!roomData || roomData.currentPage === 1}
         >
           Previous
         </Button>
-        <Badge variant={"secondary"} className="text-sm">
+        <Badge variant="secondary" className="text-sm">
           Page {roomData?.currentPage ?? 1}/{roomData?.totalPages ?? 1}
         </Badge>
         <Button
-          onClick={() => setPage((prev) => prev + 1)}
-          disabled={roomData?.currentPage === roomData?.totalPages}
+          onClick={goToNextPage}
+          disabled={!roomData || roomData.currentPage === roomData.totalPages}
         >
           Next
         </Button>

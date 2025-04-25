@@ -14,7 +14,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
       <div className="flex items-start ">
         {currentUser.data && <Aside />}
         <div className="flex-1">
-          <main className="min-h-[calc(var(--screen-dvh)-var(--header-height))] ">
+          <main className="min-h-[calc(var(--screen-dvh)-var(--header-height))] mb-24">
             {children}
           </main>
           <Footer />

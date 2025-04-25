@@ -5,28 +5,38 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 interface Response {
   data: {
-    totalBeds: number;
-    roomNumber: string;
-    occupiedBeds: number;
-    _id: string;
-    availableBeds: number;
-  }[];
+    rooms: {
+      
+      roomId: string;
+      roomNumber: string;
+      totalBeds: number;
+      availableBeds: number;
+      occupiedBeds: number;
+      floorId: string;
+      floorName: string;
+    }[];
+    floors: {
+      _id: string;
+      floorNumber: number;
+    }[];
+  };
+  
   currentPage: number;
   totalPages: number;
   totalRooms: number;
 }
 export default function useGetRoomwiseOccupancy(
-  roomId?: string,
+  floorId?: string,
   page: number = 1
 ) {
   const currentUser = useGetCurrentUser();
   return useQuery({
-    queryKey: ["roomwise-occupancy", roomId, page],
+    queryKey: ["roomwise-occupancy", floorId, page],
     queryFn: async () => {
       const response = await request<Response>({
         url: "property/room-wise-occupancy",
         params: {
-          roomId,
+          floorId,
           page,
           propertyId: currentUser.data?.propertyId,
         },
