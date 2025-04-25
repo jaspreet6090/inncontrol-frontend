@@ -2,7 +2,6 @@
 
 import Loader from "@/components/global/loader";
 import useGetPropertyOccupancy from "../_hooks/use-get-property-occupancy";
-import { notFound } from "next/navigation";
 import AnimatedCounter from "@/components/global/animated-counter";
 import OccupancyRoomTable from "./room-occupancy-table";
 import OccupancyPieChart from "./occupany-pie-chart";
