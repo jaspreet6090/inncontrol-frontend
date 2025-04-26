@@ -1,4 +1,4 @@
-type Expense = {
+type TExpense = {
   _id: string;
   category: {
     _id: string;
