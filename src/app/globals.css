@@ -127,6 +127,9 @@
   h2 {
     @apply  text-lg font-bold tracking-tight lg:text-2xl;
   }
+  .section-style{
+   @apply bg-background p-4 lg:p-8 rounded-lg border shadow
+  }
 }
 
 
