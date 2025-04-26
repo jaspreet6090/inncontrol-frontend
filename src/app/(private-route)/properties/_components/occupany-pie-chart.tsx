@@ -18,8 +18,8 @@ export default function OccupancyPieChart({
   const COLORS = ["#34D399", "#F87171"]; // green & red
 
   return (
-    <div className="bg-background rounded-lg border p-6 w-full flex items-center  gap-4 ">
-      <PieChart width={300} height={300}>
+    <div className="bg-background rounded-lg border p-6 w-full flex flex-col lg:flex-row items-center  gap-4 ">
+      <PieChart width={250} height={300}>
         <Pie
           dataKey="value"
           nameKey="name"
@@ -30,14 +30,14 @@ export default function OccupancyPieChart({
           label
         >
           {data.map((_, index) => (
-            <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+            <Cell key={`cell-${index}`}  fill={COLORS[index % COLORS.length]} />
           ))}
         </Pie>
         <Tooltip />
-        <Legend />
+        <Legend  className="text-sm lg:text-base"/>
       </PieChart>
 
-      <div className=" space-y-2 text-center text-lg">
+      <div className=" space-y-2 text-center sm:text-lg">
         <div className="text-green-600 font-bold border rounded p-2">
           Occupancy  {occupancyRate}%
         </div>

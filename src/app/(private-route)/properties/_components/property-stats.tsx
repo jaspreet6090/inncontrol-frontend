@@ -19,7 +19,7 @@ export default function PropertyStats() {
       <div className="mt-4 bg-background shadow border p-4 lg:p-8 rounded-lg">
         <h2>Property Stats</h2>
         <div className="grid lg:grid-cols-2 gap-8 mt-6 ">
-          <div className="px-4 grid sm:grid-cols-2  items-center  gap-6 border rounded-lg">
+          <div className="p-4 grid sm:grid-cols-2  items-center  gap-6 border rounded-lg">
             {[
               { key: "Total Rooms", value: data.totalRooms },
               { key: "Total Beds", value: data.totalBeds },

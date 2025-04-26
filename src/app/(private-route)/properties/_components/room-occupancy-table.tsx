@@ -30,6 +30,7 @@ import useGetRoomwiseOccupancy from "../_hooks/use-get-roomwise-occupancy";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 
 type Room = {
   roomId: string;
@@ -41,8 +42,14 @@ type Room = {
   floorName: string;
 };
 
-export default function OccupancyRoomTablePage({ propertyId }: { propertyId: string }) {
-  const [selectedFloorId, setSelectedFloorId] = useState<string | undefined>(undefined); // Default to undefined for "all floors"
+export default function OccupancyRoomTablePage({
+  propertyId,
+}: {
+  propertyId: string;
+}) {
+  const [selectedFloorId, setSelectedFloorId] = useState<string | undefined>(
+    undefined
+  ); // Default to undefined for "all floors"
   const [page, setPage] = useState(1);
 
   // Fetch data with the current filters
@@ -51,8 +58,6 @@ export default function OccupancyRoomTablePage({ propertyId }: { propertyId: str
     page
   );
 
-  
-
   // Memoize the columns definition to prevent unnecessary re-renders
   const columns = useMemo<ColumnDef<Room>[]>(
     () => [
@@ -60,8 +65,8 @@ export default function OccupancyRoomTablePage({ propertyId }: { propertyId: str
         accessorKey: "floorName",
         header: "Floor Name",
         cell: (info) => (
-          <Link 
-            href={`properties/${propertyId}/floor/${info.row.original.floorId}`} 
+          <Link
+            href={`properties/${propertyId}/floor/${info.row.original.floorId}`}
             className="text-blue-600 font-semibold hover:underline"
           >
             {info.getValue() as string}
@@ -72,47 +77,50 @@ export default function OccupancyRoomTablePage({ propertyId }: { propertyId: str
         accessorKey: "roomNumber",
         header: "Room Number",
         cell: (info) => (
-          <Link 
-            href={`properties/${propertyId}/floor/${info.row.original.floorId}/room/${info.row.original.roomId}`} 
+          <Link
+            href={`properties/${propertyId}/floor/${info.row.original.floorId}/room/${info.row.original.roomId}`}
             className="text-blue-600 font-semibold hover:underline"
           >
             {info.getValue() as string}
           </Link>
         ),
       },
-      { 
-        accessorKey: "totalBeds", 
+      {
+        accessorKey: "totalBeds",
         header: "Total Beds",
         cell: (info) => (
           <Badge className="text-white bg-blue-600 font-semibold">
             {info.getValue() as number} Beds
           </Badge>
-        )
+        ),
       },
-      { 
-        accessorKey: "availableBeds", 
+      {
+        accessorKey: "availableBeds",
         header: "Available Beds",
         cell: (info) => (
           <Badge className="text-white bg-green-600 font-semibold">
             {info.getValue() as number} Beds
           </Badge>
-        )
+        ),
       },
-      { 
-        accessorKey: "occupiedBeds", 
+      {
+        accessorKey: "occupiedBeds",
         header: "Occupied Beds",
         cell: (info) => (
           <Badge className="text-white bg-amber-600 font-semibold">
             {info.getValue() as number} Beds
           </Badge>
-        )
+        ),
       },
     ],
     [propertyId]
   );
 
   // Memoize the table data
-  const tableData = useMemo(() => roomData?.data.rooms || [], [roomData?.data.rooms]);
+  const tableData = useMemo(
+    () => roomData?.data.rooms || [],
+    [roomData?.data.rooms]
+  );
 
   // Create the table instance with memoized values
   const table = useReactTable({
@@ -146,10 +154,7 @@ export default function OccupancyRoomTablePage({ propertyId }: { propertyId: str
       <h2>Room Occupancy Table</h2>
       {/* Floor Selector */}
       <div className="w-full md:w-64">
-        <Select
-          onValueChange={handleFloorChange}
-          defaultValue="all"
-        >
+        <Select onValueChange={handleFloorChange} defaultValue="all">
           <SelectTrigger>
             <SelectValue placeholder="Select Floor Number" />
           </SelectTrigger>
@@ -165,18 +170,23 @@ export default function OccupancyRoomTablePage({ propertyId }: { propertyId: str
       </div>
 
       {/* Table */}
-      <div className="rounded-md border">
+      <div className="rounded-md border w-[82vw] sm:w-full">
         {isLoading ? (
           <div className="p-6 flex justify-center">
             <Loader />
           </div>
         ) : (
-          <Table>
-            <TableHeader>
+          <Table className="">
+            <TableHeader className="">
               {table.getHeaderGroups().map((headerGroup) => (
                 <TableRow key={headerGroup.id}>
                   {headerGroup.headers.map((header) => (
-                    <TableHead key={header.id} className="font-bold">
+                    <TableHead
+                      key={header.id}
+                      className={cn(
+                        "font-bold bg-neutral-100 dark:bg-neutral-900 border-b-2 border-primary "
+                      )}
+                    >
                       {flexRender(
                         header.column.columnDef.header,
                         header.getContext()
@@ -189,8 +199,8 @@ export default function OccupancyRoomTablePage({ propertyId }: { propertyId: str
             <TableBody>
               {tableData.length > 0 ? (
                 table.getRowModel().rows.map((row, i) => (
-                  <TableRow 
-                    key={row.original.roomId} 
+                  <TableRow
+                    key={row.original.roomId}
                     className={`${i % 2 === 0 ? "bg-muted/50" : ""} hover:bg-primary/10`}
                   >
                     {row.getVisibleCells().map((cell) => (
@@ -205,7 +215,10 @@ export default function OccupancyRoomTablePage({ propertyId }: { propertyId: str
                 ))
               ) : (
                 <TableRow>
-                  <TableCell colSpan={columns.length} className="h-24 text-center text-muted-foreground">
+                  <TableCell
+                    colSpan={columns.length}
+                    className="h-24 text-center text-muted-foreground"
+                  >
                     No data found.
                   </TableCell>
                 </TableRow>
