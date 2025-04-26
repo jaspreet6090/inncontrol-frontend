@@ -8,7 +8,7 @@ export default function Main() {
                 <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
                         {
                             new Array(5).fill(0).map((_, index) => (
-                                <div className="h-[200px] border rounded-md shadow hover:scale-105 duration-300">
+                                <div key={index} className="h-[200px] border rounded-md shadow hover:scale-105 duration-300">
                                     {index}
                                 </div>
                             ))
