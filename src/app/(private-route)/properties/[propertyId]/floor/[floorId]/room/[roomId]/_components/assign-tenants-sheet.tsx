@@ -6,7 +6,7 @@ import {
 } from "@/components/ui/sheet";
 import { useLazyGetUserByEmail } from "@/hooks/use-get-user-by-email";
 import { useState } from "react";
-import { useAddTenantStore } from "../_hooks/add-tenant-store";
+import { TenantStore, useAddTenantStore } from "../_hooks/add-tenant-store";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
@@ -14,6 +14,8 @@ import { TooltipDemo } from "@/components/ui/tooltip";
 import ReactSelect from "@/components/ui/react-select";
 import { useAssignBed } from "../_hooks/use-assign-bed";
 import { useAddUser } from "@/hooks/use-add-user";
+import RequiredStar from "@/components/ui/required-star";
+import { DatePicker } from "@/components/ui/date-picker";
 
 export default function AssignTenantsSheet({
   children,
@@ -32,7 +34,7 @@ export default function AssignTenantsSheet({
   const { mutate: fetchUsersByEmail, isPending } =
     useLazyGetUserByEmail(setStep);
   const addUser = useAddUser(setStep);
-  const assignBed = useAssignBed({roomId,setOpen});
+  const assignBed = useAssignBed({ roomId, setOpen });
 
   const handleSearch = () => {
     fetchUsersByEmail(store.tenant.email ?? "");
@@ -41,7 +43,7 @@ export default function AssignTenantsSheet({
   const addUserFn = (e: React.FormEvent) => {
     e.preventDefault();
     if (addUser.isPending) return;
-     addUser.mutate({
+    addUser.mutate({
       name: store.tenant.name ?? "",
       email: store.tenant.email ?? "",
     });
@@ -51,11 +53,13 @@ export default function AssignTenantsSheet({
     e.preventDefault();
     if (!store.tenant.email) return;
     if (assignBed.isPending) return;
-   assignBed.mutate({
+    assignBed.mutate({
       userId: store.tenant.userId ?? "",
       bedId: bedId ?? "",
-      paidFee: store.tenant.paidFee ?? 0,
-      paymentMode: store.tenant.paymentMode ?? "Cash",
+      paidAmount: store.tenant.paidAmount ?? 0,
+      paymentMethod: store.tenant.paymentMethod ?? "Cash",
+      discountAmount: store.tenant.discountAmount ?? 0,
+      joinDate: store.tenant.joinDate ?? new Date(),
     });
   };
 
@@ -77,7 +81,9 @@ export default function AssignTenantsSheet({
           >
             <div className="grid w-full items-center gap-4">
               <div className="flex flex-col space-y-1.5">
-                <Label htmlFor="email">Email</Label>
+                <Label htmlFor="email">
+                  Email <RequiredStar />
+                </Label>
                 <Input
                   id="email"
                   type="email"
@@ -91,19 +97,18 @@ export default function AssignTenantsSheet({
                 />
               </div>
             </div>
-            <Button type="submit" className="mt-4 w-full">Search</Button>
+            <Button type="submit" className="mt-4 w-full">
+              Search
+            </Button>
           </form>
         )}
 
         {step === "user-found" && (
-          <form
-            onSubmit={assignBedFn}
-            className="space-y-4"
-          >
+          <form onSubmit={assignBedFn} className="space-y-4">
             <div>
               <Label className="mb-1.5">
-                <TooltipDemo text="Tenant name cannot be changed" /> Tenant
-                Name{" "}
+                <TooltipDemo text="Tenant name cannot be changed" /> Tenant Name{" "}
+                <RequiredStar />
               </Label>
               <Input
                 className="cursor-not-allowed"
@@ -119,7 +124,7 @@ export default function AssignTenantsSheet({
             <div>
               <Label className="mb-1.5">
                 <TooltipDemo text="Tenant email cannot be changed" /> Tenant
-                Email{" "}
+                Email <RequiredStar />
               </Label>
               <Input
                 className="cursor-not-allowed"
@@ -133,27 +138,49 @@ export default function AssignTenantsSheet({
             </div>
 
             <div>
-              <Label className="mb-1.5">Paid Amount</Label>
+              <Label className="mb-1.5">
+                Paid Amount <RequiredStar />
+              </Label>
               <Input
                 type="number"
-                value={store.tenant.paidFee ?? ""}
+                placeholder="0"
+                value={store.tenant.paidAmount ?? ""}
                 onChange={(e) =>
                   store.setTenant({
                     ...store.tenant,
-                    paidFee: parseInt(e.target.value),
+                    paidAmount: parseInt(e.target.value),
+                  })
+                }
+              />
+            </div>
+            <div>
+              <Label className="mb-1.5">
+                <TooltipDemo text="Discount amount is optional" /> Discount
+                Amount
+              </Label>
+              <Input
+                type="number"
+                placeholder="0"
+                value={store.tenant.discountAmount ?? ""}
+                onChange={(e) =>
+                  store.setTenant({
+                    ...store.tenant,
+                    discountAmount: parseInt(e.target.value),
                   })
                 }
               />
             </div>
 
             <>
-              <Label className="mb-1.5">Payment Method</Label>
+              <Label className="mb-1.5">
+                Payment Method <RequiredStar />
+              </Label>
               <ReactSelect
                 value={
-                  store.tenant.paymentMode
+                  store.tenant.paymentMethod
                     ? {
-                        value: store.tenant.paymentMode,
-                        label: store.tenant.paymentMode,
+                        value: store.tenant.paymentMethod,
+                        label: store.tenant.paymentMethod,
                       }
                     : null
                 }
@@ -161,15 +188,30 @@ export default function AssignTenantsSheet({
                   if (selectedValue && "value" in selectedValue) {
                     store.setTenant({
                       ...store.tenant,
-                      paymentMode:
-                        selectedValue.value as TTenant["paymentMode"],
+                      paymentMethod:
+                        selectedValue.value as TenantStore["paymentMethod"],
                     });
                   }
                 }}
-                options={["Cash", "Online"].map((mode) => ({
+                options={["Cash", "Online", "UPI"].map((mode) => ({
                   value: mode,
                   label: mode,
                 }))}
+              />
+            </>
+
+            <>
+              <Label className="mb-1.5">
+                Joining Date <RequiredStar />
+              </Label>
+              <DatePicker
+                initialDate={store.tenant.joinDate}
+                onDateChange={(selectedDate) => {
+                  store.setTenant({
+                    ...store.tenant,
+                    joinDate: selectedDate, // ✅ No TS error now
+                  });
+                }}
               />
             </>
 
@@ -177,7 +219,7 @@ export default function AssignTenantsSheet({
               <Button
                 variant={"outline"}
                 onClick={() => {
-                  store.setTenant({});
+                  store.setTenant({} as TenantStore);
                   setStep("search");
                 }}
               >
@@ -194,9 +236,10 @@ export default function AssignTenantsSheet({
             <p>User not found, please add a new user</p>
 
             <div className="space-y-4">
-            
               <div>
-                <Label className="mb-1.5">Tenant Name</Label>
+                <Label className="mb-1.5">
+                  Tenant Name <RequiredStar />
+                </Label>
                 <Input
                   value={store.tenant.name ?? ""}
                   onChange={(e) =>
@@ -206,7 +249,9 @@ export default function AssignTenantsSheet({
               </div>
 
               <div>
-                <Label className="mb-1.5">Tenant Email</Label>
+                <Label className="mb-1.5">
+                  Tenant Email <RequiredStar />
+                </Label>
                 <Input
                   value={store.tenant.email ?? ""}
                   onChange={(e) =>
@@ -219,21 +264,25 @@ export default function AssignTenantsSheet({
                 <Button
                   variant={"outline"}
                   onClick={() => {
-                    store.setTenant({});
+                    store.setTenant({} as TenantStore);
                     setStep("search");
                   }}
                 >
                   Back
                 </Button>
 
-                <Button onClick={(e)=>{
-                  if (isPending) return;
-                  if(!store.tenant.userId){
-                    addUserFn(e);
-                  }else{
-                    assignBedFn(e);
-                  }
-                }}>Save</Button>
+                <Button
+                  onClick={(e) => {
+                    if (isPending) return;
+                    if (!store.tenant.userId) {
+                      addUserFn(e);
+                    } else {
+                      assignBedFn(e);
+                    }
+                  }}
+                >
+                  Save
+                </Button>
               </div>
             </div>
           </div>

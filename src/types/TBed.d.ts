@@ -1,7 +1,7 @@
 type TBedRentStatus = "available" | "occupied";
 type TSeaterType = "shared" | "private";
 
-interface TBed {
+type TBed = {
   _id?: string; // optional if not yet saved to DB
   floorId: string; // ObjectId string
   roomId: string; // ObjectId string
@@ -12,9 +12,10 @@ interface TBed {
     name: string;
     userId: string;
     profileImgUrl: string;
-    pendingFee: number;
-
+    totalAmount: number;
+    paidAmount: number;
+    pendingAmount: number;
   };
-  
+
   seaterType?: TSeaterType;
 }

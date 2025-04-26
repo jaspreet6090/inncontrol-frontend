@@ -165,7 +165,7 @@ export default function Main({
                         {key === "Rent Status" ? (
                           <Badge
                             variant={
-                              value === "Occupied" ? "default" : "outline"
+                              value === "Occupied" ? "destructive" : "default"
                             }
                           >
                             {value}
@@ -176,30 +176,30 @@ export default function Main({
 
                         {index === 0 &&
                         bed.rentStatus === "occupied" &&
-                        bed.assignedTenant?.pendingFee ? (
-                          bed.assignedTenant.pendingFee > 0 && (
-                            <div className="ml-auto border rounded bg-foreground/80 text-secondary p-1 text-xs">
+                        bed.assignedTenant?.pendingAmount ? (
+                          bed.assignedTenant.pendingAmount > 0 && (
+                            <Badge className="ml-auto bg-amber-600" >
                               Due :{" "}
                               <span className="font-semibold">
-                                ₹ {bed.assignedTenant.pendingFee}
+                                ₹ {bed.assignedTenant.pendingAmount}
                               </span>
-                            </div>
+                            </Badge>
                           )
                         ) : (
-                          index === 0 &&  <div className="ml-auto border rounded bg-foreground/80 text-secondary p-1 text-xs">
-                            <span className="font-semibold">Paid </span>
-                          </div>
+                          index === 0 && bed.rentStatus === "occupied" && bed.assignedTenant?.pendingAmount === 0 &&  <Badge className="ml-auto" >
+                             <span className="font-semibold">Paid </span>
+                          </Badge>
                         )}
                       </div>
                     ))}
                     {bed.rentStatus === "occupied" ? (
                       <Button
                         asChild
-                        className="w-full mt-2 font-semibold"
+                        className="w-full mt-2 font-semibold h-10"
                         variant={"outline"}
                       >
-                        <Link href={`/guests/${bed.assignedTenant?.userId}`}>
-                          Assigned to <Badge>{bed.assignedTenant?.name}</Badge>
+                        <Link href={`/guest/${bed.assignedTenant?.userId}`} >
+                          Assigned to <Badge><Image src={bed.assignedTenant?.profileImgUrl ?? ""} width={1000} height={1000} alt="placeholder" className="w-5 h-5 my-0.5 object-cover rounded-full" /> {bed.assignedTenant?.name}</Badge>
                         </Link>
                       </Button>
                     ) : (
@@ -207,7 +207,7 @@ export default function Main({
                         roomId={roomDetails._id ?? ""}
                         bedId={bed._id ?? ""}
                       >
-                        <Button className="mt-2 w-full">Assign Tenants</Button>
+                        <Button className="mt-2 w-full h-10">Assign Tenants</Button>
                       </AssignTenantsSheet>
                     )}
                   </div>

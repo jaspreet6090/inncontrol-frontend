@@ -4,20 +4,24 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import parseError from "@/helpers/parse-error";
 import { z } from "zod";
-import { useAddTenantStore } from "./add-tenant-store";
+import { TenantStore, useAddTenantStore } from "./add-tenant-store";
 
 interface TData  {
     userId: string;
     bedId: string;
-    paidFee: number;
-    paymentMode: "Cash" | "Online";
+    paidAmount: number;
+    paymentMethod: "Online" | "Cash" | "UPI";
+    discountAmount: number;
+    joinDate: Date
 }
 
 const validator = z.object({
     userId: z.string(),
     bedId: z.string(),
-    paidFee: z.coerce.number(),
-    paymentMode: z.enum(["Cash", "Online"]),
+    paidAmount: z.coerce.number(),
+    paymentMethod: z.enum(["Cash", "Online", "UPI"]),
+    discountAmount: z.coerce.number().optional(),
+    joinDate: z.date()
 });
 
 export const useAssignBed = ({roomId,setOpen}: {roomId: string, setOpen: React.Dispatch<React.SetStateAction<boolean>>}) => {
@@ -34,7 +38,7 @@ export const useAssignBed = ({roomId,setOpen}: {roomId: string, setOpen: React.D
         },
         onSuccess: () => {
             toast.success("Bed assigned successfully");
-            useAddTenantStore.getState().setTenant({} as TTenant);
+            useAddTenantStore.getState().setTenant({} as TenantStore);
             queryClient.refetchQueries({ queryKey: ["beds", roomId] });
             setOpen(false);
         },

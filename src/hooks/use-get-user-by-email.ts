@@ -2,7 +2,7 @@ import { useMutation } from "@tanstack/react-query";
 import request from "@/helpers/request";
 import parseError from "@/helpers/parse-error";
 import { toast } from "sonner";
-import { useAddTenantStore } from "@/app/(private-route)/properties/[propertyId]/floor/[floorId]/room/[roomId]/_hooks/add-tenant-store";
+import { TenantStore, useAddTenantStore } from "@/app/(private-route)/properties/[propertyId]/floor/[floorId]/room/[roomId]/_hooks/add-tenant-store";
 
 
 
@@ -29,7 +29,7 @@ export const useLazyGetUserByEmail = (
           name: res.data.name,
           email: res.data.email,
           userId: res.data._id
-        });
+        } as TenantStore);
         setStep("user-found");
       }else{
         toast.info("User not found", {

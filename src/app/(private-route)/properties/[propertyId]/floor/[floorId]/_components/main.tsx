@@ -15,6 +15,12 @@ import { BsThreeDotsVertical } from "react-icons/bs";
 import AnimationLoader from "@/components/global/animation-loader";
 import { amenitiesList } from "@/constants/amenties";
 import React from "react";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 export default function Main({ floorId }: { floorId: string }) {
   const [rentType, setRentType] = React.useState<string>("All");
@@ -32,7 +38,7 @@ export default function Main({ floorId }: { floorId: string }) {
       {/* Floor Detail */}
       <div className="bg-background p-4 lg:p-8 rounded-lg grid lg:grid-cols-2 items-start">
         <div className="flex items-start gap-2">
-        <Button variant="ghost" size={"icon"} onClick={() => router.back()}>
+          <Button variant="ghost" size={"icon"} onClick={() => router.back()}>
             <ArrowLeft />
           </Button>
           <div className="">
@@ -65,21 +71,30 @@ export default function Main({ floorId }: { floorId: string }) {
       </div>
 
       <div className="mt-8 bg-background p-4 lg:p-8 rounded-lg border">
-       <div className="flex items-center justify-between">
-       <h2>Rooms</h2>
-       <div className="space-x-2">
-        {[{key: "Shared",value: rooms.filter((room) => room.rentType === "shared").length},
-        {key: "Private",value: rooms.filter((room) => room.rentType === "private").length}
-        ].map((item)=>{
-          return (
-            <Badge  variant={"outline"} key={item.key} className="text-sm">
-            <span>{item.key} : </span>
-            <span>{item.value}</span>
-          </Badge>
-          )
-        })}
-       </div>
-       </div>
+        <div className="flex items-center justify-between">
+          <h2>Rooms</h2>
+          <div className="space-x-2">
+            {[
+              {
+                key: "Shared",
+                value: rooms.filter((room) => room.rentType === "shared")
+                  .length,
+              },
+              {
+                key: "Private",
+                value: rooms.filter((room) => room.rentType === "private")
+                  .length,
+              },
+            ].map((item) => {
+              return (
+                <Badge variant={"outline"} key={item.key} className="text-sm">
+                  <span>{item.key} : </span>
+                  <span>{item.value}</span>
+                </Badge>
+              );
+            })}
+          </div>
+        </div>
         <div className="mt-4 flex items-center gap-2">
           {/* Tabs to switch between beds all, available, occupied */}
           {["All", "Shared", "Private"].map((tab) => (
@@ -95,104 +110,137 @@ export default function Main({ floorId }: { floorId: string }) {
         </div>
 
         {rooms.length > 0 ? (
-          <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 items-start">
-            {rooms.filter((room)=>{
-              if(rentType === "All") return true;
-              if(rentType === "Shared" && room.rentType === "shared") return true;
-              if(rentType === "Private" && room.rentType === "private") return true;
-            }).map((room) => (
-              <Link
-                key={room._id}
-                href={`/properties/${data.propertyId}/floor/${floorId}/room/${room._id}`}
-                className="border shadow hover:scale-105 duration-300 rounded-md p-4 relative "
-              >
-                <Image
-                  src={"/placeholders/property.png"}
-                  width={1000}
-                  height={1000}
-                  alt={String(room._id)}
-                  className="object-cover h-36 w-full rounded-md border"
-                />
-
-                <Button
-                  title="More Options"
-                  // variant={"ghost"}
-                  size={"icon"}
-                  className="absolute top-2 right-2"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    alert("Under Development");
-                  }}
+          <div className="mt-6 grid sm:grid-cols-2  xl:grid-cols-3 gap-8 items-start">
+            {rooms
+              .filter((room) => {
+                if (rentType === "All") return true;
+                if (rentType === "Shared" && room.rentType === "shared")
+                  return true;
+                if (rentType === "Private" && room.rentType === "private")
+                  return true;
+              })
+              .map((room) => (
+                <Link
+                  key={room._id}
+                  href={`/properties/${data.propertyId}/floor/${floorId}/room/${room._id}`}
+                  className="border shadow hover:scale-105 duration-300 rounded-md p-4 relative "
                 >
-                  <BsThreeDotsVertical />
-                </Button>
+                  <Image
+                    src={"/placeholders/property.png"}
+                    width={1000}
+                    height={1000}
+                    alt={String(room._id)}
+                    className="object-cover h-36 w-full rounded-md border"
+                  />
 
-                <div className={`space-y-2 mt-2 `}>
-                  <div className="flex items-center gap-2 border-b py-2">
-                    <span>Room Number :</span>
-                    <span className="font-semibold">{room.roomNumber}</span>
-                    <div className="ml-auto">
-                      {room.totalBeds > 0 ? (
-                        <Badge>Available</Badge>
-                      ) : (
-                        <Badge variant={"secondary"}>Full</Badge>
+                  <Button
+                    title="More Options"
+                    // variant={"ghost"}
+                    size={"icon"}
+                    className="absolute top-2 right-2"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      alert("Under Development");
+                    }}
+                  >
+                    <BsThreeDotsVertical />
+                  </Button>
+
+                  <div className={`space-y-2 mt-2 `}>
+                    <div className="flex items-center gap-2 border-b py-2">
+                      <span>Room Number :</span>
+                      <span className="font-semibold">{room.roomNumber}</span>
+                      <div className="ml-auto">
+                        {room.availableBeds && room.availableBeds > 0  ? (
+                          <Badge>Available</Badge>
+                        ) : (
+                          <Badge className="bg-red-600">Full</Badge>
+                        )}
+                      </div>
+                    </div>
+
+                    {[
+                      {
+                        key: "Room Type",
+                        value: room.rentType
+                          ? room.rentType[0].toUpperCase() +
+                            room.rentType.slice(1)
+                          : "",
+                      },
+                      { key: "Total Beds", value: room.totalBeds },
+                      { key: "Available Beds", value: room.availableBeds },
+                      {
+                        key: `${room.rentType === "shared" ? "Shared Rent Per Bed" : "Private Room Rent"}`,
+                        value:
+                          room.rentType === "shared"
+                            ? room.sharedRentPerBed
+                            : room.privateRoomRent,
+                      },
+                    ].map((item) => (
+                      <div
+                        key={item.key}
+                        className="flex items-center gap-2 border-b pb-2"
+                      >
+                        <span>{item.key}:</span>
+                        <span className="font-semibold">{item.value}</span>
+                        {item.key.includes("Beds") && <FaBed />}
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="pt-2">
+                    <span>Amenities</span>
+                    <div className="mt-2 flex flex-wrap gap-1 items-center">
+                      {room.amenities.slice(0, 3).map((amenityId) => {
+                        const amenity = amenitiesList.find(
+                          (a) => a._id === amenityId
+                        );
+                        if (!amenity) return null;
+
+                        return (
+                          <Badge
+                            key={amenityId}
+                            variant="outline"
+                            className="flex items-center gap-1"
+                          >
+                            {React.createElement(amenity.icon)}
+                            {amenity.name}
+                          </Badge>
+                        );
+                      })}
+                      {room.amenities.length > 3 && (
+                        <TooltipProvider>
+                          <Tooltip>
+                          <TooltipTrigger>
+                            <Badge variant="outline">
+                              +{room.amenities.length - 3}
+                            </Badge>
+                          </TooltipTrigger>
+                          <TooltipContent className="space-y-1 w-56">
+                            {room.amenities.slice(3).map((amenityId) => {
+                              const amenity = amenitiesList.find(
+                                (a) => a._id === amenityId
+                              );
+                              if (!amenity) return null;
+                              return (
+                                <Badge
+                                  key={amenityId}
+                                  variant="outline"
+                                  className="flex items-center gap-2 invert border"
+                                >
+                                  {React.createElement(amenity.icon)}
+                                  {amenity.name}
+                                </Badge>
+                              );
+                            })}
+                          </TooltipContent>
+                          </Tooltip>
+                        </TooltipProvider>
                       )}
                     </div>
                   </div>
-
-                  {[
-                    {
-                      key: "Room Type",
-                      value: room.rentType
-                        ? room.rentType[0].toUpperCase() +
-                          room.rentType.slice(1)
-                        : "",
-                    },
-                    { key: "Total Beds", value: room.totalBeds },
-                    { key: "Available Beds", value: room.availableBeds },
-                    {
-                      key: `${room.rentType === "shared" ? "Shared Rent Per Bed" : "Private Room Rent"}`,
-                      value:
-                        room.rentType === "shared"
-                          ? room.sharedRentPerBed
-                          : room.privateRoomRent,
-                    },
-                  ].map((item) => (
-                    <div
-                      key={item.key}
-                      className="flex items-center gap-2 border-b pb-2"
-                    >
-                      <span>{item.key}:</span>
-                      <span className="font-semibold">{item.value}</span>
-                      {item.key.includes("Beds") && <FaBed />}
-                    </div>
-                  ))}
-                </div>
-
-                <div className="pt-2">
-                  <span>Amenities</span>
-                  <div className="mt-2 flex flex-wrap gap-1 items-center">
-                    {room.amenities.map((amenityId) => {
-                      const amenity = amenitiesList.find(
-                        (a) => a._id === amenityId
-                      );
-                      if (!amenity) return null;
-
-                      return (
-                        <Badge
-                          key={amenityId}
-                          variant="outline"
-                          className="flex items-center gap-2"
-                        >
-                          {React.createElement(amenity.icon)}
-                          {amenity.name}
-                        </Badge>
-                      );
-                    })}
-                  </div>
-                </div>
-              </Link>
-            ))}
+                </Link>
+              ))}
           </div>
         ) : (
           <div className="flex flex-col items-center">

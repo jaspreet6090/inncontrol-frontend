@@ -4,7 +4,7 @@ import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 import parseError from "@/helpers/parse-error";
 import { z } from "zod";
-import { useAddTenantStore } from "@/app/(private-route)/properties/[propertyId]/floor/[floorId]/room/[roomId]/_hooks/add-tenant-store";
+import { TenantStore, useAddTenantStore } from "@/app/(private-route)/properties/[propertyId]/floor/[floorId]/room/[roomId]/_hooks/add-tenant-store";
 
 interface TData {
   name: string;
@@ -37,10 +37,10 @@ export const useAddUser = (
       toast.success("User added successfully");
       if (data.success) {
         useAddTenantStore.getState().setTenant({
-          name: data.data.name,
+        name: data.data.name ,
           email: data.data.email,
           userId: data.data._id,
-        });
+        } as TenantStore);
         setStep("user-found");
       }
     },
