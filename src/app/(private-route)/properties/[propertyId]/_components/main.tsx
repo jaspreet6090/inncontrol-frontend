@@ -32,15 +32,14 @@ export default function Main({ propertyId }: { propertyId: string }) {
         </div>
 
         <Badge
-          className={`ml-auto px-4 py-1 w-fit font-semibold rounded text-sm ${
+          className={`ml-auto px-4 py-1 w-fit font-semibold rounded text-sm `}
+          variant={
             data?.property.status === "active"
-              ? "text-green-600 bg-green-200"
+              ? "available"
               : data?.property.status === "pending"
-                ? "text-amber-600 bg-amber-200"
-                : data?.property.status === "suspended"
-                  ? "text-rose-600 bg-rose-200"
-                  : "text-red-600 bg-red-200"
-          }`}
+              ? "occupied"
+              : "full"
+          }
         >
           <span>
             {data?.property.status.charAt(0).toUpperCase() +

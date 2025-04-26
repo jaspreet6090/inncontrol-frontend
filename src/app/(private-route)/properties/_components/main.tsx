@@ -105,9 +105,9 @@ export default function Main() {
                       <Badge
                         className={`px-2 py-1 font-semibold text-sm rounded  ${
                           property?.status === "active"
-                            ? "text-green-600 bg-green-200"
+                            ? "text-green-600 bg-green-100"
                             : property?.status === "pending"
-                              ? "text-amber-600 bg-amber-200"
+                              ? "text-amber-600 bg-amber-100"
                               : property?.status === "suspended"
                                 ? "text-rose-600 bg-rose-200"
                                 : "text-red-600 bg-red-200"

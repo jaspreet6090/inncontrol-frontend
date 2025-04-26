@@ -31,6 +31,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { MdBed } from "react-icons/md";
 
 type Room = {
   roomId: string;
@@ -89,27 +90,28 @@ export default function OccupancyRoomTablePage({
         accessorKey: "totalBeds",
         header: "Total Beds",
         cell: (info) => (
-          <Badge className="text-white bg-blue-600 font-semibold">
-            {info.getValue() as number} Beds
+          <Badge variant={"secondary"} className="font-bold">
+            {info.getValue() as number} <MdBed className="size-4!" />
           </Badge>
+        ),
+      },
+
+      {
+        accessorKey: "occupiedBeds",
+        header: "Occupied Beds",
+        cell: (info) => (
+          <Badge variant={"occupied"} className="font-bold">
+          {info.getValue() as number} <MdBed className="size-4!" />
+        </Badge>
         ),
       },
       {
         accessorKey: "availableBeds",
         header: "Available Beds",
         cell: (info) => (
-          <Badge className="text-white bg-green-600 font-semibold">
-            {info.getValue() as number} Beds
-          </Badge>
-        ),
-      },
-      {
-        accessorKey: "occupiedBeds",
-        header: "Occupied Beds",
-        cell: (info) => (
-          <Badge className="text-white bg-amber-600 font-semibold">
-            {info.getValue() as number} Beds
-          </Badge>
+          <Badge variant={"available"} className="font-bold">
+          {info.getValue() as number} <MdBed className="size-4!" />
+        </Badge>
         ),
       },
     ],

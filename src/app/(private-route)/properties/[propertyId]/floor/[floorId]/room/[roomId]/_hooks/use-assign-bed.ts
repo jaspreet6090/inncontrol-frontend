@@ -40,6 +40,7 @@ export const useAssignBed = ({roomId,setOpen}: {roomId: string, setOpen: React.D
             toast.success("Bed assigned successfully");
             useAddTenantStore.getState().setTenant({} as TenantStore);
             queryClient.refetchQueries({ queryKey: ["beds", roomId] });
+            queryClient.refetchQueries({ queryKey: ["rooms"] });
             setOpen(false);
         },
         onError: (error) => {

@@ -119,7 +119,7 @@ export default function Main({
             ))}
           </div>
 
-          <div className="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+          <div className="mt-4 grid sm:grid-cols-2 lg:grid-cols-3  gap-8">
             {bedsData
               .filter((bed) => {
                 if (seletedBedsStatus === "All") return true;
@@ -165,7 +165,7 @@ export default function Main({
                         {key === "Rent Status" ? (
                           <Badge
                             variant={
-                              value === "Occupied" ? "destructive" : "default"
+                              value === "Occupied" ? "occupied" : "available"
                             }
                           >
                             {value}
@@ -178,7 +178,7 @@ export default function Main({
                         bed.rentStatus === "occupied" &&
                         bed.assignedTenant?.pendingAmount ? (
                           bed.assignedTenant.pendingAmount > 0 && (
-                            <Badge className="ml-auto bg-amber-600" >
+                            <Badge variant={"default"}  className="ml-auto">
                               Due :{" "}
                               <span className="font-semibold">
                                 ₹ {bed.assignedTenant.pendingAmount}
@@ -199,7 +199,7 @@ export default function Main({
                         variant={"outline"}
                       >
                         <Link href={`/guest/${bed.assignedTenant?.userId}`} >
-                          Assigned to <Badge><Image src={bed.assignedTenant?.profileImgUrl ?? ""} width={1000} height={1000} alt="placeholder" className="w-5 h-5 my-0.5 object-cover rounded-full" /> {bed.assignedTenant?.name}</Badge>
+                          Assigned to <Badge><Image src={bed.assignedTenant?.profileImgUrl ?? ""} width={1000} height={1000} alt="placeholder" className="w-5 h-5 my-0.5 object-cover rounded-full " /> {bed.assignedTenant?.name}</Badge>
                         </Link>
                       </Button>
                     ) : (

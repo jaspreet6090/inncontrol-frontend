@@ -64,7 +64,10 @@ export default function AssignTenantsSheet({
   };
 
   return (
-    <Sheet open={open} onOpenChange={setOpen}>
+    <Sheet open={open} onOpenChange={(e)=>{
+      setOpen(e);
+      store.setTenant({} as TenantStore);
+    }}>
       <SheetTrigger asChild>{children}</SheetTrigger>
       <SheetContent className="p-4">
         <SheetTitle>Assign Tenants</SheetTitle>

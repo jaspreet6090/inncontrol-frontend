@@ -14,8 +14,8 @@ import { useRoomStore } from "../_hooks/room-store";
 import ReactSelect from "@/components/ui/react-select";
 import { Badge } from "@/components/ui/badge";
 import { amenitiesList } from "@/constants/amenties";
-import React, { useEffect } from "react";
 import { X } from "lucide-react";
+import { useState } from "react";
 
 export default function AddRoomDialog({
   children,
@@ -28,25 +28,20 @@ export default function AddRoomDialog({
   disabled?: boolean;
   floorId: string;
 }) {
-  const [open, setOpen] = React.useState(false);
-  const addRoom = useAddRoom(setOpen);
+  const [open, setOpen] = useState(false);
+  const addRoom = useAddRoom(setOpen, floorId, propertId);
   const store = useRoomStore();
 
- 
-
-  useEffect(() => {
-    if(!floorId || !propertId) return;
-    store.setRoom({
-      ...store.room,
-      floorId: floorId,
-      propertyId: propertId,
-    })
-  }, [floorId, propertId])
-
   if (disabled) return <>{children}</>;
-  
+
   return (
-    <Sheet open={open} onOpenChange={setOpen}>
+    <Sheet
+      open={open}
+      onOpenChange={(e) => {
+        setOpen(e);
+        store.reset();
+      }}
+    >
       <SheetTrigger asChild>{children}</SheetTrigger>
 
       <SheetContent className="p-4 lg:p-8">
@@ -57,12 +52,14 @@ export default function AddRoomDialog({
           onSubmit={(e) => {
             e.preventDefault();
             if (addRoom.isPending) return;
-            addRoom.mutate(store.room);
+
+            addRoom.mutate();
           }}
         >
           <div className="">
             <Label className="mb-1.5">Room Number</Label>
             <Input
+              type="number"
               placeholder="Enter Room Number"
               value={store.room.roomNumber ?? ""}
               onChange={(e) => {
@@ -221,10 +218,8 @@ const CustomMultiValue = (props: any) => {
   );
 };
 
-const CustomMultiValueRemove = (
-    props: any
-  ) => (
-    <div {...props.innerProps} className="pl-1 pr-0.5 cursor-pointer">
-      <X size={10} />
-    </div>
-  );
+const CustomMultiValueRemove = (props: any) => (
+  <div {...props.innerProps} className="pl-1 pr-0.5 cursor-pointer">
+    <X size={10} />
+  </div>
+);

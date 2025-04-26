@@ -7,8 +7,6 @@ import { useRoomStore } from "./room-store";
 
 const validator = z
   .object({
-    floorId: z.string(),
-    propertyId: z.string(),
     roomNumber: z.string(),
     totalBeds: z.number(),
     rentType: z.enum(["shared", "private"]),
@@ -29,17 +27,23 @@ const validator = z
   });
 
 export default function useAddRoom(
-  setOpen: React.Dispatch<React.SetStateAction<boolean>>
+  setOpen: React.Dispatch<React.SetStateAction<boolean>>,
+  floorId: string,
+  propertyId: string
 ) {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async (data: TRoom) => {
-      const validatedData = await validator.parseAsync(data);
+    mutationFn: async () => {
+      const validatedData = await validator.parseAsync(useRoomStore.getState().room);
 
       const res = await request<ApiResponse<{ room: TRoom; bed: TBed[] }>>({
         url: `/add/room`,
         method: "POST",
-        data: validatedData,
+        data: {
+          ...validatedData,
+          floorId,
+          propertyId,
+        },
       });
 
       return res.data;
@@ -50,14 +54,7 @@ export default function useAddRoom(
       toast.success("Room added successfully");
       queryClient.refetchQueries({ queryKey: ["floor", data.room.floorId] });
       queryClient.refetchQueries({ queryKey: ["rooms", data.room.floorId] });
-      useRoomStore.setState((state) => ({
-        ...state,
-        room: {
-          rentType: "shared",
-          floorId: data.room.floorId,
-          propertyId: data.room.propertyId,
-        } as TRoom,
-      }));
+      useRoomStore.getState().reset();
       setOpen(false);
     },
 

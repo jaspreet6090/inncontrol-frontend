@@ -50,7 +50,9 @@ export default function useAddExpense(
     onSuccess: () => {
       toast.dismiss();
       toast.success("Expense added successfully");
+      setOpen(false);
       useExpenseStore.getState().resetExpense();
+      
     },
 
     onError: (error, _, id) => toast.error(parseError(error), { id }),

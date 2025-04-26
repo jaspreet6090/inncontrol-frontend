@@ -10,7 +10,6 @@ import AddRoomDialog from "./add-room-sheet";
 import useGetRooms from "../room/[roomId]/_hooks/use-get-room";
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
-import { FaBed } from "react-icons/fa";
 import { BsThreeDotsVertical } from "react-icons/bs";
 import AnimationLoader from "@/components/global/animation-loader";
 import { amenitiesList } from "@/constants/amenties";
@@ -21,6 +20,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { MdBed } from "react-icons/md";
 
 export default function Main({ floorId }: { floorId: string }) {
   const [rentType, setRentType] = React.useState<string>("All");
@@ -152,9 +152,9 @@ export default function Main({ floorId }: { floorId: string }) {
                       <span className="font-semibold">{room.roomNumber}</span>
                       <div className="ml-auto">
                         {room.availableBeds && room.availableBeds > 0  ? (
-                          <Badge>Available</Badge>
+                          <Badge variant={"available"}>Available</Badge>
                         ) : (
-                          <Badge className="bg-red-600">Full</Badge>
+                          <Badge variant={"full"}>Full</Badge>
                         )}
                       </div>
                     </div>
@@ -183,7 +183,7 @@ export default function Main({ floorId }: { floorId: string }) {
                       >
                         <span>{item.key}:</span>
                         <span className="font-semibold">{item.value}</span>
-                        {item.key.includes("Beds") && <FaBed />}
+                        {item.key.includes("Beds") && <MdBed />}
                       </div>
                     ))}
                   </div>

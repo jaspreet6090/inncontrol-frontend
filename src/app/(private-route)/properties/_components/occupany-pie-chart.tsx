@@ -15,7 +15,7 @@ export default function OccupancyPieChart({
     { name: "Vacant", value: TotalBeds - OccupiedBeds },
   ];
 
-  const COLORS = ["#34D399", "#F87171"]; // green & red
+  const COLORS = ["#34D399", "#778da9"]; // green & red
 
   return (
     <div className="bg-background rounded-lg border p-6 w-full flex flex-col lg:flex-row items-center  gap-4 ">
@@ -41,7 +41,7 @@ export default function OccupancyPieChart({
         <div className="text-green-600 font-bold border rounded p-2">
           Occupancy  {occupancyRate}%
         </div>
-        <div className="text-red-500  font-bold border rounded p-2">
+        <div className="text-[#778da9]  font-bold border rounded p-2">
           Vacancy: {vacantRate}%
         </div>
       </div>
