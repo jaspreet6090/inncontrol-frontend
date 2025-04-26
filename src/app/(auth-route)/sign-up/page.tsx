@@ -30,6 +30,7 @@ export default function SignUp() {
           <form
             onSubmit={(e) => {
               e.preventDefault();
+              if (signUp.isPending) return;
               if (store.signup) {
                 signUp.mutate(store.signup);
               }

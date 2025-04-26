@@ -28,6 +28,7 @@ export default function Page() {
           <form
             onSubmit={(e) => {
               e.preventDefault();
+              if(SignIn.isPending) return
               if (signin) {
                 SignIn.mutate(signin);
               }

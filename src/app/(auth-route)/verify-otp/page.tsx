@@ -73,7 +73,7 @@ export default function VerifyOTP() {
                   />
                 ))}
               </div>
-              <Button type="submit" className="w-full mb-4">
+              <Button type="submit" className="w-full mb-4" disabled={verifyOtp.isPending}>
                 Verify OTP
               </Button>
             </form>
