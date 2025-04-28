@@ -1,9 +1,5 @@
+import Main from "./_components/main";
+
 export default function Guests() {
-    return (
-        <main className=" container pb-16 pt-8">
-      <div className="bg-background p-4 rounded-lg">
-        <h2 className="text-2xl font-bold mb-4">Guests</h2>
-      </div>
-    </main>
-    );
+  return <Main />;
 }
