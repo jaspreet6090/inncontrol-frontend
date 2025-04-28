@@ -21,10 +21,14 @@ export default function AssignTenantsSheet({
   children,
   roomId,
   bedId,
+  rentType,
+  rentPerBed,
 }: {
   children: React.ReactNode;
   roomId: string;
   bedId: string;
+  rentType: "shared" | "private";
+  rentPerBed: number;
 }) {
   const [step, setStep] = useState<"search" | "user-not-found" | "user-found">(
     "search"
@@ -60,14 +64,18 @@ export default function AssignTenantsSheet({
       paymentMethod: store.tenant.paymentMethod ?? "Cash",
       discountAmount: store.tenant.discountAmount ?? 0,
       joinDate: store.tenant.joinDate ?? new Date(),
+      securityAmount: store.tenant.securityAmount ?? 0,
     });
   };
 
   return (
-    <Sheet open={open} onOpenChange={(e)=>{
-      setOpen(e);
-      store.setTenant({} as TenantStore);
-    }}>
+    <Sheet
+      open={open}
+      onOpenChange={(e) => {
+        setOpen(e);
+        store.setTenant({} as TenantStore);
+      }}
+    >
       <SheetTrigger asChild>{children}</SheetTrigger>
       <SheetContent className="p-4">
         <SheetTitle>Assign Tenants</SheetTitle>
@@ -140,6 +148,8 @@ export default function AssignTenantsSheet({
               />
             </div>
 
+            <p className="font-semibold">Payment Details</p>
+            <div className="text-sm"><span>Total Amount : ₹{rentPerBed}</span> | <span>Rent Type : {rentType[0].toUpperCase() + rentType.slice(1)}</span></div>
             <div>
               <Label className="mb-1.5">
                 Paid Amount <RequiredStar />
@@ -169,6 +179,23 @@ export default function AssignTenantsSheet({
                   store.setTenant({
                     ...store.tenant,
                     discountAmount: parseInt(e.target.value),
+                  })
+                }
+              />
+            </div>
+            <div>
+              <Label className="mb-1.5">
+                <TooltipDemo text="Security amount is optional" /> Securiy
+                Amount
+              </Label>
+              <Input
+                type="number"
+                placeholder="0"
+                value={store.tenant.securityAmount ?? ""}
+                onChange={(e) =>
+                  store.setTenant({
+                    ...store.tenant,
+                    securityAmount: parseInt(e.target.value),
                   })
                 }
               />

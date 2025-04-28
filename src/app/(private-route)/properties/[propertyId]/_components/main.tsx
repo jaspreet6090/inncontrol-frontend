@@ -56,7 +56,7 @@ export default function Main({ propertyId }: { propertyId: string }) {
 
         <div className="ml-auto">
           <AddFloorDialog
-            propertId={propertyId}
+            propertyId={propertyId}
             disabled={data?.property.totalFloors === 10}
           >
             <Button
@@ -91,7 +91,7 @@ export default function Main({ propertyId }: { propertyId: string }) {
 
               <div className="mt-4 space-y-2">
                 {[
-                  { key: "Floor Number", value: floor.floorNumber },
+                  { key: "Floor Name", value: floor.floorName },
                   { key: "Total Rooms", value: floor.totalRooms },
                   {
                     key: "Created On",

@@ -41,7 +41,7 @@ export default function Main({
       {/* Room Details */}
       <div className="bg-background p-4 lg:p-8 border shadow rounded-lg">
         <div className="flex items-start gap-2">
-        <Button variant="ghost" size={"icon"} onClick={() => router.back()}>
+          <Button variant="ghost" size={"icon"} onClick={() => router.back()}>
             <ArrowLeft />
           </Button>
 
@@ -60,7 +60,6 @@ export default function Main({
           <Badge variant={"outline"}>
             {roomDetails.rentType === "shared" ? "Shared" : "Private"}
           </Badge>
-          
         </div>
 
         <Divider />
@@ -176,20 +175,22 @@ export default function Main({
 
                         {index === 0 &&
                         bed.rentStatus === "occupied" &&
-                        bed.assignedTenant?.pendingAmount ? (
-                          bed.assignedTenant.pendingAmount > 0 && (
-                            <Badge variant={"default"}  className="ml-auto">
-                              Due :{" "}
-                              <span className="font-semibold">
-                                ₹ {bed.assignedTenant.pendingAmount}
-                              </span>
-                            </Badge>
-                          )
-                        ) : (
-                          index === 0 && bed.rentStatus === "occupied" && bed.assignedTenant?.pendingAmount === 0 &&  <Badge className="ml-auto" >
-                             <span className="font-semibold">Paid </span>
-                          </Badge>
-                        )}
+                        bed.assignedTenant?.pendingAmount
+                          ? bed.assignedTenant.pendingAmount > 0 && (
+                              <Badge variant={"default"} className="ml-auto">
+                                Due :{" "}
+                                <span className="font-semibold">
+                                  ₹ {bed.assignedTenant.pendingAmount}
+                                </span>
+                              </Badge>
+                            )
+                          : index === 0 &&
+                            bed.rentStatus === "occupied" &&
+                            bed.assignedTenant?.pendingAmount === 0 && (
+                              <Badge className="ml-auto">
+                                <span className="font-semibold">Paid </span>
+                              </Badge>
+                            )}
                       </div>
                     ))}
                     {bed.rentStatus === "occupied" ? (
@@ -198,16 +199,34 @@ export default function Main({
                         className="w-full mt-2 font-semibold h-10"
                         variant={"outline"}
                       >
-                        <Link href={`/guest/${bed.assignedTenant?.userId}`} >
-                          Assigned to <Badge><Image src={bed.assignedTenant?.profileImgUrl ?? ""} width={1000} height={1000} alt="placeholder" className="w-5 h-5 my-0.5 object-cover rounded-full " /> {bed.assignedTenant?.name}</Badge>
+                        <Link href={`/guest/${bed.assignedTenant?.userId}`}>
+                          Assigned to{" "}
+                          <Badge>
+                            <Image
+                              src={bed.assignedTenant?.profileImgUrl ?? ""}
+                              width={1000}
+                              height={1000}
+                              alt="placeholder"
+                              className="w-5 h-5 my-0.5 object-cover rounded-full "
+                            />{" "}
+                            {bed.assignedTenant?.name}
+                          </Badge>
                         </Link>
                       </Button>
                     ) : (
                       <AssignTenantsSheet
+                        rentPerBed={
+                          roomDetails.rentType === "shared"
+                            ? roomDetails.sharedRentPerBed!
+                            : roomDetails.privateRoomRent!
+                        }
+                        rentType={roomDetails.rentType!}
                         roomId={roomDetails._id ?? ""}
                         bedId={bed._id ?? ""}
                       >
-                        <Button className="mt-2 w-full h-10">Assign Tenants</Button>
+                        <Button className="mt-2 w-full h-10">
+                          Assign Tenants
+                        </Button>
                       </AssignTenantsSheet>
                     )}
                   </div>

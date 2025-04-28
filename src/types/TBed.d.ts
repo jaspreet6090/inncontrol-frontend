@@ -13,6 +13,7 @@ type TBed = {
     userId: string;
     profileImgUrl: string;
     totalAmount: number;
+    securityAmount: number;
     paidAmount: number;
     pendingAmount: number;
   };

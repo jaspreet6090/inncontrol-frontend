@@ -6,12 +6,13 @@ import parseError from "@/helpers/parse-error";
 export default function useAddFloor() {
     const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async (propertId: string) => {
+    mutationFn: async ({ propertyId, floorName }: { propertyId: string, floorName: string }) => {
       const response = await request({
         url: "/add/floor",
         method: "POST",
         data: {
-          propertyId: propertId,
+          propertyId,
+          floorName,
           totalRooms: 0,
         },
       });

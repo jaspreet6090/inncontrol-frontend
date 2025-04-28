@@ -9,6 +9,7 @@ export interface TenantStore {
   paymentMethod: "Online" | "Cash" | "UPI";
   discountAmount: number;
   joinDate: Date;
+  securityAmount: number;
 }
 type AddTenantStore = {
   tenant: TenantStore;

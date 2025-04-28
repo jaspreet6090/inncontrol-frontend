@@ -24,12 +24,13 @@ interface DatePickerProps {
 
 export function DatePicker({
   initialDate,
-  maxDate,
+  maxDate = new Date(),
   onDateChange,
 }: DatePickerProps) {
-  const today = new Date();
-  const [date, setDate] = React.useState<Date>(initialDate || today);
-  const [open , setOpen] = React.useState(false);
+  const [date, setDate] = React.useState<Date | undefined>(
+    initialDate ?? undefined
+  );
+  const [open, setOpen] = React.useState(false);
 
   const handleSelect = (selectedDate: Date | undefined) => {
     console.log("selectedDate", selectedDate);
@@ -63,6 +64,7 @@ export function DatePicker({
       </PopoverTrigger>
       <PopoverContent className="w-auto p-0">
         <Calendar
+          
           mode="single"
           selected={date}
           onSelect={(d) => handleSelect(d)}
