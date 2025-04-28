@@ -216,7 +216,7 @@ export default function Main() {
 
   return (
     <main className="container pb-16 pt-8">
-      <div className="section-style mt-8 ">
+      <div className="section-style">
         <h2 className="text-2xl font-bold mb-4">Guests</h2>
         <div className="p-5 flex flex-col gap-6">
           {/* Search and Filters */}
