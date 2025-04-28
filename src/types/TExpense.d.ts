@@ -1,18 +1,12 @@
 type TExpense = {
   _id: string;
-  category: {
-    _id: string;
-    name: string;
-    icon: string;
-    description: string;
-  };
   amount: number;
-  date: string; // ISO date string
-  paidBy: string; // userId
-  paidTo: string; // name
+  date: string; // ISO 8601 date string
+  paidBy: string;
+  paidTo: string;
   description: string;
-  collectionMode: string; // e.g., "PhonePe", "Cash", etc.
-  billImage: string; // Image URL
-  createdAt: string;
-  updatedAt: string;
+  collectionMode: string;
+  billImage: string | null; // can be a string (URL or path) or null
+  categoryId: string;
+  categoryName: string;
 };

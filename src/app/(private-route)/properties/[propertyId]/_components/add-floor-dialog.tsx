@@ -24,11 +24,11 @@ export default function AddFloorDialog({
   propertyId: string;
   disabled?: boolean;
 }) {
+  const [floorName, setFloorName] = useState<string>("");
   const addFloor = useAddFloor();
 
   if (disabled) return <>{children}</>;
 
-  const [floorName, setFloorName] = useState("");
   return (
     <Dialog>
       <DialogTrigger asChild>{children}</DialogTrigger>
@@ -43,9 +43,18 @@ export default function AddFloorDialog({
 
         <div className="my-4">
           <Label htmlFor="floorName" className="mb-1.5">
-            Floor Name <span className="text-muted-foreground text-xs">(Minimum 3 characters)</span> <RequiredStar />
+            Floor Name{" "}
+            <span className="text-muted-foreground text-xs">
+              (Minimum 3 characters)
+            </span>{" "}
+            <RequiredStar />
           </Label>
-          <Input id="floorName" placeholder="Ground Floor" onChange={(e) => setFloorName(e.target.value)} value={floorName} />
+          <Input
+            id="floorName"
+            placeholder="Ground Floor"
+            onChange={(e) => setFloorName(e.target.value)}
+            value={floorName}
+          />
         </div>
         <div className="grid grid-cols-2 gap-4">
           <DialogClose asChild>
@@ -58,11 +67,12 @@ export default function AddFloorDialog({
             <Button
               disabled={addFloor.isPending || floorName.length < 3}
               className="w-full"
-              onClick={() => addFloor.mutate(
-                {
+              onClick={() =>
+                addFloor.mutate({
                   propertyId,
-                  floorName,}
-              )}
+                  floorName,
+                })
+              }
             >
               Confirm
             </Button>

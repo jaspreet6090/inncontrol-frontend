@@ -14,7 +14,7 @@ interface ExpenseStoreType {
   paidTo: string;
   description: string;
   collectionMode?: TCollectionMode;
-  customCategory?: string;
+  customCategoryName?: string;
 }
 interface ExpenseStore {
   expense: ExpenseStoreType;
