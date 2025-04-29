@@ -58,10 +58,10 @@ export default function Main({ floorId }: { floorId: string }) {
           <AddRoomDialog
             propertId={data.propertyId}
             floorId={data._id}
-            disabled={data?.totalRooms === 10}
+            disabled={data?.totalRooms === 20}
           >
             <Button
-              disabled={data.totalRooms === 10}
+              disabled={data.totalRooms === 20}
               className=" text-base [&>svg]:size-5!"
             >
               <PlusCircleIcon /> Add Room
@@ -151,7 +151,7 @@ export default function Main({ floorId }: { floorId: string }) {
                       <span>Room Number :</span>
                       <span className="font-semibold">{room.roomNumber}</span>
                       <div className="ml-auto">
-                        {room.availableBeds && room.availableBeds > 0  ? (
+                        {room.availableBeds && room.availableBeds > 0 ? (
                           <Badge variant={"available"}>Available</Badge>
                         ) : (
                           <Badge variant={"full"}>Full</Badge>
@@ -211,29 +211,29 @@ export default function Main({ floorId }: { floorId: string }) {
                       {room.amenities.length > 3 && (
                         <TooltipProvider>
                           <Tooltip>
-                          <TooltipTrigger>
-                            <Badge variant="outline">
-                              +{room.amenities.length - 3}
-                            </Badge>
-                          </TooltipTrigger>
-                          <TooltipContent className="space-y-1 w-56">
-                            {room.amenities.slice(3).map((amenityId) => {
-                              const amenity = amenitiesList.find(
-                                (a) => a._id === amenityId
-                              );
-                              if (!amenity) return null;
-                              return (
-                                <Badge
-                                  key={amenityId}
-                                  variant="outline"
-                                  className="flex items-center gap-2 invert border"
-                                >
-                                  {React.createElement(amenity.icon)}
-                                  {amenity.name}
-                                </Badge>
-                              );
-                            })}
-                          </TooltipContent>
+                            <TooltipTrigger>
+                              <Badge variant="outline">
+                                +{room.amenities.length - 3}
+                              </Badge>
+                            </TooltipTrigger>
+                            <TooltipContent className="space-y-1 w-56">
+                              {room.amenities.slice(3).map((amenityId) => {
+                                const amenity = amenitiesList.find(
+                                  (a) => a._id === amenityId
+                                );
+                                if (!amenity) return null;
+                                return (
+                                  <Badge
+                                    key={amenityId}
+                                    variant="outline"
+                                    className="flex items-center gap-2 invert border"
+                                  >
+                                    {React.createElement(amenity.icon)}
+                                    {amenity.name}
+                                  </Badge>
+                                );
+                              })}
+                            </TooltipContent>
                           </Tooltip>
                         </TooltipProvider>
                       )}
