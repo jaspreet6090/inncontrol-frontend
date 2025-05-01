@@ -10,7 +10,7 @@ import Loader from "@/components/global/loader";
 import { Badge } from "@/components/ui/badge";
 import { expenseCategory } from "@/constants/expense-category";
 import useGetCustomExpenseCategories from "../_hooks/use-get-custom-expense-categories";
-import { ArrowDown, ChevronDown } from "lucide-react";
+import { ArrowDown} from "lucide-react";
 
 export default function Main() {
   const { data: expenseMetrics, isLoading } = useGetExpenseMetrics();
