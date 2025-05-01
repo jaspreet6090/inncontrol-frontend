@@ -4,12 +4,7 @@ import request from "@/helpers/request";
 import { useQuery } from "@tanstack/react-query";
 
 
-interface TExpenseCategory {
-    _id: string;
-    name: string;
-    icon: string;
-    description?: string;
-}
+
 export default function useGetCustomExpenseCategories() {
   return useQuery({
     queryKey: ["custom-expense-categories"],

@@ -55,7 +55,10 @@ export default function ReactSelect({
         options={options}
         value={value}
         onChange={(newValue, actionMeta) =>
-          onChange(newValue as SingleValue<Option> | MultiValue<Option>, actionMeta)
+          onChange(
+            newValue as SingleValue<Option> | MultiValue<Option>,
+            actionMeta
+          )
         }
         isMulti={isMulti}
         isDisabled={isDisabled}
@@ -65,29 +68,52 @@ export default function ReactSelect({
         defaultValue={defaultValue as SingleValue<Option> | MultiValue<Option>}
         classNamePrefix="react-select"
         styles={{
-          control: (provided) => ({
+          control: (provided, state) => ({
             ...provided,
+            outline: "none",
+            boxShadow: state.isFocused ? "none" : provided.boxShadow,
+            borderRadius: "8px",
             fontSize: "14px",
-            background: isDarkMode ? "rgb(10 10 10)" : "#ffffff", // Dark mode background
-            color: isDarkMode ? "#ffffff" : "#000000", // Text color adjusts to theme
+            background: isDarkMode ? "#1C1C1C" : "#ffffff", // Dark mode background
+            color: isDarkMode ? "#ffffff" : "#1C1C1C", // Text color adjusts to theme
             borderColor: isDarkMode ? "#555" : "#ccc",
             "&:hover": {
               borderColor: isDarkMode ? "#777" : "#000", // Subtle border color change
             },
           }),
+          input: (provided) => ({
+            ...provided,
+            color: isDarkMode ? "#ffffff" : "#1C1C1C", // Ensure input text is visible
+          }),
           menu: (provided) => ({
             ...provided,
-            background: isDarkMode ? "#000000" : "#ffffff", // Dropdown background
+            borderRadius: "8px",
+            padding: "4px",
+
+            background: isDarkMode ? "#1C1C1C" : "#ffffff", // Dropdown background
           }),
           option: (provided, state) => ({
             ...provided,
             fontSize: "14px",
+            marginBottom: "4px",
+            borderRadius: "8px",
             backgroundColor: state.isSelected
-              ? (isDarkMode ? "#333" : "#000") // Selected option background
+              ? isDarkMode
+                ? "#333"
+                : "#000" // Selected option background
               : state.isFocused
-              ? (isDarkMode ? "#444444" : "#000") // Hovered option background
-              : (isDarkMode ? "#000000" : "#fff"), // Default background
-            color: state.isSelected || state.isFocused ? "#fff" : isDarkMode ? "#fff" : "#000", // Text color
+                ? isDarkMode
+                  ? "#444444"
+                  : "#000" // Hovered option background
+                : isDarkMode
+                  ? "#1C1C1C"
+                  : "#fff", // Default background
+            color:
+              state.isSelected || state.isFocused
+                ? "#fff"
+                : isDarkMode
+                  ? "#fff"
+                  : "#000", // Text color
             "&:hover": {
               backgroundColor: isDarkMode ? "#444" : "#000", // Slight contrast in hover state
               color: "#fff",

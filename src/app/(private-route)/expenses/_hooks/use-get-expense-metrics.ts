@@ -6,6 +6,9 @@ import { useQuery } from "@tanstack/react-query";
 interface Data {
   totalExpense: number;
   month: string;
+  lastMonthTotal: number;
+  percentChange: string;
+  trend: string;
   categories: {
     totalAmount: number;
     categoryName: string;

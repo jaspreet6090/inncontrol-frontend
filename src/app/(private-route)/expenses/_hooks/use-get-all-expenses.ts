@@ -7,15 +7,20 @@ interface ResponseType {
   totalExpenses: number;
   data: TExpense[];
 }
-export default function useGetAllExpenses(page: number,limit?: number) {
+export default function useGetAllExpenses(
+  page: number,
+  limit?: number,
+  categoryId?: string
+) {
   return useQuery({
-    queryKey: ["expense", page, limit],
+    queryKey: ["expenses", page, limit, categoryId],
     queryFn: async () => {
       const response = await request<ResponseType>({
         url: `expense/all`,
         params: {
           page,
           limit: limit || 10,
+          categoryId,
         },
       });
 

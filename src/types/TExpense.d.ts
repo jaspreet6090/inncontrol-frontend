@@ -10,3 +10,12 @@ type TExpense = {
   categoryId: string;
   categoryName: string;
 };
+
+
+
+type TExpenseCategory = {
+  _id: string;
+  name: string;
+  icon: string;
+  description?: string;
+}

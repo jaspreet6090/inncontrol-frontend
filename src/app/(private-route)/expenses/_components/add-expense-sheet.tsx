@@ -15,7 +15,6 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { expenseCategory } from "@/constants/expense-category";
 import {
   collectionMode,
   TCollectionMode,
@@ -24,31 +23,26 @@ import {
 import { Input } from "@/components/ui/input";
 import { DatePicker } from "@/components/ui/date-picker";
 import Image from "next/image";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
 import { useRef, useState } from "react";
 import useAddExpense from "../_hooks/use-add-expense";
 import RequiredStar from "@/components/ui/required-star";
-import useGetCustomExpenseCategories from "../_hooks/use-get-custom-expense-categories";
 import { XIcon } from "lucide-react";
 
 export default function AddExpenseSheet({
   children,
+  combineCategories,
 }: {
   children: React.ReactNode;
+  combineCategories: TExpenseCategory[];
 }) {
   const [open, setOpen] = useState(false);
   const store = useExpenseStore();
-  const { data: userDefinedCategories } = useGetCustomExpenseCategories();
   const addExpense = useAddExpense(setOpen);
-  
-const imageInputRef = useRef<HTMLInputElement>(null);
 
-  const combineCategories = [
-    expenseCategory[0],
-    ...(userDefinedCategories || []),
-    ...expenseCategory.slice(1),
-  ];
+  const imageInputRef = useRef<HTMLInputElement>(null);
+
+
   return (
     <Sheet
       open={open}
@@ -64,15 +58,15 @@ const imageInputRef = useRef<HTMLInputElement>(null);
           Are you sure you want to add a new expense?
         </SheetDescription>
 
-        <ScrollArea className="h-[calc(90vh)]   ">
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (addExpense.isPending) return;
-              addExpense.mutate();
-            }}
-            className="space-y-4 mt-4 px-1 mb-8"
-          >
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (addExpense.isPending) return;
+            addExpense.mutate();
+          }}
+          className=" flex flex-col h-full overflow-hidden"
+        >
+          <div className="space-y-4 flex-grow overflow-y-auto">
             <>
               <Label htmlFor="category" className="mb-1.5">
                 Select Category <RequiredStar />
@@ -295,17 +289,20 @@ const imageInputRef = useRef<HTMLInputElement>(null);
                 )}
               </div>
             </>
-
-            <div className="grid grid-cols-2 gap-2 ">
-              <SheetClose asChild>
-                <Button onClick={() => store.resetExpense()} variant="outline">
-                  Cancel
-                </Button>
-              </SheetClose>
-              <Button type="submit">Save</Button>
-            </div>
-          </form>
-        </ScrollArea>
+          </div>
+          <div className=" bg-background border-t grid grid-cols-2 gap-4 pt-4 lg:pt-8 ">
+            <SheetClose asChild>
+              <Button
+                onClick={() => store.resetExpense()}
+                variant="outline"
+                className=""
+              >
+                Cancel
+              </Button>
+            </SheetClose>
+            <Button type="submit">Save</Button>
+          </div>
+        </form>
       </SheetContent>
     </Sheet>
   );

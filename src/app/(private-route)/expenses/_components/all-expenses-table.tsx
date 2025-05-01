@@ -29,15 +29,52 @@ import {
   SelectValue,
   SelectItem,
 } from "@/components/ui/select";
+import ReactSelect from "@/components/ui/react-select";
+import { Label } from "@/components/ui/label";
+import { Trash2 } from "lucide-react";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+} from "@/components/ui/tooltip";
+import { TooltipTrigger } from "@radix-ui/react-tooltip";
+
+import useDeleteExpense from "../_hooks/use-delete-expense";
+import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
 
 // ----------------- MAIN COMPONENT -----------------
-export default function AllExpensesTable() {
+export default function AllExpensesTable({
+  combineCategories,
+}: {
+  combineCategories: TExpenseCategory[];
+}) {
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(10);
-  const { data: expensesData, isLoading } = useGetAllExpenses(page, limit);
+  const [categoryId, setCategoryId] = useState<string | undefined>("All");
+  const { data: expensesData, isLoading } = useGetAllExpenses(
+    page,
+    limit,
+    categoryId === "All" ? undefined : categoryId
+  );
+  const deleteExpense = useDeleteExpense();
+
+  const handleDeleteExpense = useCallback(
+    (expenseId: string) => {
+      if (deleteExpense.isPending) return;
+      deleteExpense.mutate(expenseId);
+    },
+    [deleteExpense]
+  );
 
   const columns = useMemo<ColumnDef<TExpense>[]>(
     () => [
+      {
+        accessorKey: "date",
+        header: "Date",
+        cell: (info) => (
+          <div>{new Date(info.getValue() as string).toLocaleDateString()}</div>
+        ),
+      },
       {
         accessorKey: "amount",
         header: "Amount",
@@ -68,10 +105,32 @@ export default function AllExpensesTable() {
         ),
       },
       {
-        accessorKey: "date",
-        header: "Date",
+        accessorKey: "",
+        header: "Actions",
         cell: (info) => (
-          <div>{new Date(info.getValue() as string).toLocaleDateString()}</div>
+          <TooltipProvider>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <ConfirmationDialog
+                  onConfirm={() => handleDeleteExpense(info.row.original._id)}
+                >
+                  <Button
+                    variant="destructive"
+                    className="text-sm"
+                    onClick={() => {
+                      // Handle delete action
+                      console.log("Delete", info.row.original);
+                    }}
+                  >
+                    <Trash2 />
+                  </Button>
+                </ConfirmationDialog>
+              </TooltipTrigger>
+              <TooltipContent side="top" align="end">
+                <p className="text-xs">Delete this expense</p>
+              </TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
         ),
       },
     ],
@@ -99,29 +158,56 @@ export default function AllExpensesTable() {
 
   return (
     <section className="space-y-4 mt-6">
-    <div className="flex justify-end">
-    <Select
-        onValueChange={(value) => {
-          setLimit(10); // Reset page on filter change
-          if (value) {
-            setPage(1); // Reset page on filter change
-            setLimit(parseInt(value)); // Set the limit to the selected value
-          }
-        }}
-        defaultValue={limit.toString()}
-      >
-        <SelectTrigger value={limit.toString()} className="w-full md:w-64">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          {[5, 10, 20, 50].map((option) => (
-            <SelectItem key={option} value={option.toString()}>
-              {option}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-    </div>
+      <div className="flex gap-2 flex-wrap sm:justify-between items-center">
+        <div className="flex flex-col gap-2">
+          <Label>Select Category</Label>
+          <ReactSelect
+            className="w-full md:w-64"
+            isClearable={false}
+            options={[{ _id: "All", name: "All" }, ...combineCategories].map(
+              (option) => ({
+                value: option._id,
+                label: option.name,
+              })
+            )}
+            onChange={(value) => {
+              if (value && "value" in value) {
+                setCategoryId(value.value); // Set the category to the selected value
+              } else {
+                setCategoryId("All"); // Reset category filter
+              }
+              setPage(1); // Reset page on filter change
+            }}
+            defaultValue={{ value: categoryId ?? "All", label: "All" }}
+            placeholder="Select Category"
+          />
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <Label>Items per page</Label>
+          <Select
+            onValueChange={(value) => {
+              setLimit(10); // Reset page on filter change
+              if (value) {
+                setPage(1); // Reset page on filter change
+                setLimit(parseInt(value)); // Set the limit to the selected value
+              }
+            }}
+            defaultValue={limit.toString()}
+          >
+            <SelectTrigger value={limit.toString()} className="w-full md:w-32">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {[5, 10, 20, 50].map((option) => (
+                <SelectItem key={option} value={option.toString()}>
+                  {option}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
       {/* Table */}
       <div className="rounded-md border w-[82vw] sm:w-full">
         {isLoading ? (
