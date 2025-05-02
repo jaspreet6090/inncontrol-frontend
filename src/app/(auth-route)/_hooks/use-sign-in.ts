@@ -6,7 +6,6 @@ import { toast } from "sonner";
 import parseError from "@/helpers/parse-error";
 import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/app/(auth-route)/_hooks/auth-store";
-import { setCookie } from "cookies-next/client";
 
 const validator = z.object({
   email: z.string().email(),
@@ -33,11 +32,8 @@ export const useSignIn = () => {
       toast.success("Account logged in successfully");
 
       store.resetSignin();
-      setCookie("token", data.token, {
-        expires: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), //7 days,
-      
-      });
-      queryClient.invalidateQueries({ queryKey: ["current-user"] });
+
+      queryClient.refetchQueries({ queryKey: ["current-user"] });
       router.push("/dashboard");
     },
     onError: (error, _, id) => {

@@ -14,9 +14,15 @@ import { useCallback } from "react";
 export function ConfirmationDialog({
     children,
     onConfirm,
+    title,
+    description,
+    buttonComponent,
   }: {
     children: React.ReactNode;
     onConfirm?: () => void;
+    title?: string;
+    description?: string;
+    buttonComponent?: React.ReactNode;
   }) {
     const handleConfirm = useCallback(() => {
       if (onConfirm) {
@@ -28,17 +34,22 @@ export function ConfirmationDialog({
         <AlertDialogTrigger asChild>{children}</AlertDialogTrigger>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+            <AlertDialogTitle>{title || "Are you sure?"}</AlertDialogTitle>
             <AlertDialogDescription>
-              This action cannot be undone. This will permanently delete your
-              account and remove your data from our servers.
+             {
+                description || "This action cannot be undone. This will permanently delete your data from our servers."
+             }
             </AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogFooter>
+          <AlertDialogFooter className="grid grid-cols-2 gap-4">
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction onClick={handleConfirm}>
-              Continue
-            </AlertDialogAction>
+            {
+              buttonComponent ? (
+                <div onClick={handleConfirm} className="min-w-full">{buttonComponent}</div>
+              ) : (
+                <AlertDialogAction onClick={handleConfirm}>Continue</AlertDialogAction>
+              )
+            }
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

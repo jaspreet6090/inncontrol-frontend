@@ -6,7 +6,6 @@ import { useAuthStore } from "@/app/(auth-route)/_hooks/auth-store";
 import { toast } from "sonner";
 import parseError from "@/helpers/parse-error";
 import { useRouter } from "next/navigation";
-import { setCookie } from "cookies-next/client";
 
 const validator = z.object({
   otp: z
@@ -34,10 +33,8 @@ export const useVerifyOtp = () => {
       toast.dismiss(); // Dismiss loading toast
       toast.success("Account verified successfully!");
 
-      setCookie("token", data.token, {
-        expires: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), //7 days,
-      });
-      queryClient.invalidateQueries({ queryKey: ["current-user"] });
+   
+      queryClient.refetchQueries({ queryKey: ["current-user"] });
       router.push("/dashboard");
 
       // Delayed reset

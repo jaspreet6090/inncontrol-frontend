@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { LuLogOut } from "react-icons/lu";
 import { useLogout } from "@/app/(auth-route)/_hooks/use-logout";
+import { ConfirmationDialog } from "../ui/confirmation-dialog";
 
 const Logout = <T extends string>({
   className,
@@ -21,43 +22,31 @@ const Logout = <T extends string>({
   const logout = useLogout();
 
   return (
-    <Dialog>
-      <DialogTrigger asChild>
-        <Button
-          className={cn(
-            "flex w-full  items-center justify-center gap-2 rounded pr-6 text-sm font-normal [&_svg]:size-6!",
-            className
-          )}
-          size="sm"
-          variant="ghost"
-        >
-          <LuLogOut />
-          {props.varient === 1 ? (
-            props.open && <span>Logout</span>
-          ) : (
-            <span>Logout</span>
-          )}
-        </Button>
-      </DialogTrigger>
-
-      <DialogContent className="gap-6">
-        <DialogTitle className="text-center text-xl font-semibold">
-          Are you sure you want to logout?
-        </DialogTitle>
-        <div className="flex items-center justify-center gap-3">
-          <DialogClose asChild>
-            <Button>Cancel</Button>
-          </DialogClose>
-
-          <DialogClose asChild>
-            <Button variant="destructive" onClick={logout}>
-              <LuLogOut />
-              <span>Logout</span>
-            </Button>
-          </DialogClose>
-        </div>
-      </DialogContent>
-    </Dialog>
+    <ConfirmationDialog
+      onConfirm={() => {
+        if (logout.isPending) return;
+        logout.mutate();
+      }}
+      title="Are you sure you want to logout?"
+      description=" "
+      buttonComponent={<Button variant={"destructive"} className="w-full">Logout</Button>}
+    >
+      <Button
+        className={cn(
+          "flex w-full  items-center justify-center gap-2 rounded pr-6 text-sm font-normal [&_svg]:size-6!",
+          className
+        )}
+        size="sm"
+        variant="ghost"
+      >
+        <LuLogOut />
+        {props.varient === 1 ? (
+          props.open && <span>Logout</span>
+        ) : (
+          <span>Logout</span>
+        )}
+      </Button>
+    </ConfirmationDialog>
   );
 };
 

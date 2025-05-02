@@ -13,12 +13,7 @@ import {
 } from "../ui/popover";
 import { useTheme } from "next-themes";
 import { Button } from "../ui/button";
-import {
-  LuChevronDown,
-  LuMenu,
-  LuMoon,
-  LuSun,
-} from "react-icons/lu";
+import { LuChevronDown, LuMenu, LuMoon, LuSun } from "react-icons/lu";
 import { Sheet, SheetClose, SheetContent, SheetTrigger } from "../ui/sheet";
 
 import { useLogout } from "@/app/(auth-route)/_hooks/use-logout";
@@ -133,12 +128,13 @@ export default function Header({ fullView = true }: { fullView?: boolean }) {
           )}
 
           {currentUser.data && view !== "small" && (
-            <Popover open={popoverOpen} onOpenChange={(e)=> setPopoverOpen(e)} >
+            <Popover open={popoverOpen} onOpenChange={(e) => setPopoverOpen(e)}>
               <PopoverTrigger asChild>
-                <Button size="sm"
+                <Button
+                  size="sm"
                   variant="link"
-                  className=" justify-between gap-1 pr-0 lg:flex hover:no-underline ">
-                 
+                  className=" justify-between gap-1 pr-0 lg:flex hover:no-underline "
+                >
                   <Image
                     src={currentUser.data.profileImgUrl || "/avatar.png"}
                     alt=""
@@ -146,36 +142,37 @@ export default function Header({ fullView = true }: { fullView?: boolean }) {
                     height={28}
                     className="size-7 rounded-full object-cover object-center"
                   />
-                    
-                 
+
                   <p className="text-sm ">
-                  {currentUser.data.name
-                    ? currentUser.data.name
-                    : currentUser.data.email}
-                </p>
-                  <LuChevronDown className={`size-4 duration-300 ${popoverOpen && "rotate-180"}`}  />
+                    {currentUser.data.name
+                      ? currentUser.data.name
+                      : currentUser.data.email}
+                  </p>
+                  <LuChevronDown
+                    className={`size-4 duration-300 ${popoverOpen && "rotate-180"}`}
+                  />
                 </Button>
               </PopoverTrigger>
-              <PopoverContent
-                className="grid w-44 grid-cols-1    " 
-                align="end"
-              >
-                 <Link href={`/profile`} className="flex gap-2 items-center border-b pb-2 ">
-                 <Image
+              <PopoverContent className="grid w-44 grid-cols-1    " align="end">
+                <Link
+                  href={`/profile`}
+                  className="flex gap-2 items-center border-b pb-2 "
+                >
+                  <Image
                     src={currentUser.data.profileImgUrl || "/avatar.png"}
                     alt=""
                     width={28}
                     height={28}
                     className="size-7 rounded-full object-cover object-center"
                   />
-                <p className="text-sm">
-                  {currentUser.data.name
-                    ? currentUser.data.name
-                    : currentUser.data.email}
-                </p>
-                 </Link>
+                  <p className="text-sm">
+                    {currentUser.data.name
+                      ? currentUser.data.name
+                      : currentUser.data.email}
+                  </p>
+                </Link>
                 <PopoverClose asChild className="mt-2">
-                  <Logout className="h-10"/>
+                  <Logout className="h-10" />
                 </PopoverClose>
               </PopoverContent>
             </Popover>
@@ -242,9 +239,7 @@ export default function Header({ fullView = true }: { fullView?: boolean }) {
                         </SheetClose>
                       ))}
                       <SheetClose asChild>
-                        <Button variant={"outline"} onClick={logout}>
-                          Logout
-                        </Button>
+                        <Logout />
                       </SheetClose>
                     </>
                   ) : (
