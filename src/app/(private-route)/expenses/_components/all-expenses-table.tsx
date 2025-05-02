@@ -134,7 +134,7 @@ export default function AllExpensesTable({
         ),
       },
     ],
-    []
+    [handleDeleteExpense]
   );
 
   // Memoize the table data

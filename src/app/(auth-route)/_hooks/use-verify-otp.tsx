@@ -29,7 +29,7 @@ export const useVerifyOtp = () => {
       });
     },
     onMutate: () => toast.loading("Verifying OTP..."),
-    onSuccess: (data) => {
+    onSuccess: () => {
       toast.dismiss(); // Dismiss loading toast
       toast.success("Account verified successfully!");
 

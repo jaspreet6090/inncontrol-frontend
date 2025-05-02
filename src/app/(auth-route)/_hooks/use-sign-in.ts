@@ -27,7 +27,7 @@ export const useSignIn = () => {
       });
     },
     onMutate: () => toast.loading("Please wait"),
-    onSuccess: (data) => {
+    onSuccess: () => {
       toast.dismiss();
       toast.success("Account logged in successfully");
 

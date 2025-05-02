@@ -74,6 +74,7 @@ export default function AssignTenantsSheet({
       onOpenChange={(e) => {
         setOpen(e);
         store.setTenant({} as TenantStore);
+        setStep("search");
       }}
     >
       <SheetTrigger asChild>{children}</SheetTrigger>
@@ -149,7 +150,12 @@ export default function AssignTenantsSheet({
             </div>
 
             <p className="font-semibold">Payment Details</p>
-            <div className="text-sm"><span>Total Amount : ₹{rentPerBed}</span> | <span>Rent Type : {rentType[0].toUpperCase() + rentType.slice(1)}</span></div>
+            <div className="text-sm">
+              <span>Total Amount : ₹{rentPerBed}</span> |{" "}
+              <span>
+                Rent Type : {rentType[0].toUpperCase() + rentType.slice(1)}
+              </span>
+            </div>
             <div>
               <Label className="mb-1.5">
                 Paid Amount <RequiredStar />
@@ -205,7 +211,9 @@ export default function AssignTenantsSheet({
               <Label className="mb-1.5">
                 Payment Method <RequiredStar />
               </Label>
+
               <ReactSelect
+                isClearable={false}
                 value={
                   store.tenant.paymentMethod
                     ? {
@@ -239,7 +247,7 @@ export default function AssignTenantsSheet({
                 onDateChange={(selectedDate) => {
                   store.setTenant({
                     ...store.tenant,
-                    joinDate: selectedDate, // ✅ No TS error now
+                    joinDate: selectedDate,
                   });
                 }}
               />

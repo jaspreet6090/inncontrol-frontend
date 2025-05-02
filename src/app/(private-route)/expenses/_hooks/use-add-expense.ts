@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import parseError from "@/helpers/parse-error";
 import { z } from "zod";
 import { useExpenseStore } from "./use-expense-store";
+import { handleDateAdjustment } from "@/helpers/date-adjustment";
 
 const validator = z.object({
   billImage: z
@@ -21,14 +22,7 @@ const validator = z.object({
   customCategoryName: z.string().min(3).optional(),
 });
 
-const handleDateAdjustment = (localDate: Date): Date => {
-  // Ensure the date is set to midnight (local time) for date consistency
-  const adjustedDate = new Date(
-    Date.UTC(localDate.getFullYear(), localDate.getMonth(), localDate.getDate())
-  );
 
-  return adjustedDate;
-};
 
 export default function useAddExpense(
   setOpen: React.Dispatch<React.SetStateAction<boolean>>

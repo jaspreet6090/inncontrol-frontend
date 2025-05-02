@@ -16,7 +16,6 @@ import { Button } from "../ui/button";
 import { LuChevronDown, LuMenu, LuMoon, LuSun } from "react-icons/lu";
 import { Sheet, SheetClose, SheetContent, SheetTrigger } from "../ui/sheet";
 
-import { useLogout } from "@/app/(auth-route)/_hooks/use-logout";
 import { usePathname } from "next/navigation";
 import { navLinks } from "@/constants/config";
 import { useGetCurrentUser } from "@/hooks/use-get-current-user";
@@ -44,7 +43,6 @@ export default function Header({ fullView = true }: { fullView?: boolean }) {
   const { theme, setTheme } = useTheme();
   const currentUser = useGetCurrentUser();
   const pathname = usePathname();
-  const logout = useLogout();
 
   useEffect(() => {
     setIsClient(true);

@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import parseError from "@/helpers/parse-error";
 import { z } from "zod";
 import { TenantStore, useAddTenantStore } from "./add-tenant-store";
+import { handleDateAdjustment } from "@/helpers/date-adjustment";
 
 interface TData {
   userId: string;
@@ -37,10 +38,13 @@ export const useAssignBed = ({
   return useMutation({
     mutationFn: async (data: TData) => {
       const validatedData = await validator.parseAsync(data);
+
+      const adjustedDate = handleDateAdjustment(data.joinDate);
+
       const res = await request<ApiResponse<TBed>>({
         url: `/assign-bed`,
         method: "POST",
-        data: validatedData,
+        data: { ...validatedData, joinDate: adjustedDate.toISOString() },
       });
       return res;
     },

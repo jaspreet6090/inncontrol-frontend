@@ -1,10 +1,3 @@
-import {
-  Dialog,
-  DialogContent,
-  DialogClose,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { LuLogOut } from "react-icons/lu";
@@ -29,7 +22,11 @@ const Logout = <T extends string>({
       }}
       title="Are you sure you want to logout?"
       description=" "
-      buttonComponent={<Button variant={"destructive"} className="w-full">Logout</Button>}
+      buttonComponent={
+        <Button variant={"destructive"} className="w-full">
+          Logout
+        </Button>
+      }
     >
       <Button
         className={cn(

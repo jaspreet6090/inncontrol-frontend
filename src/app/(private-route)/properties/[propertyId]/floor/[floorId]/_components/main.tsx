@@ -42,7 +42,7 @@ export default function Main({ floorId }: { floorId: string }) {
             <ArrowLeft />
           </Button>
           <div className="">
-            <h2>Floor {data.floorNumber}</h2>
+            <h2>{data.floorName}</h2>
           </div>
           {/* <Badge variant={"outline"}>{data?.property.type}</Badge> */}
         </div>

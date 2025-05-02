@@ -1,5 +1,6 @@
 "use client";
 
+import { useCallback, useMemo } from "react";
 import { Label } from "@/components/ui/label";
 import { useTheme } from "next-themes";
 import Select, {
@@ -7,6 +8,7 @@ import Select, {
   MultiValue,
   SingleValue,
   ActionMeta,
+  StylesConfig,
 } from "react-select";
 
 interface Option {
@@ -44,8 +46,105 @@ export default function ReactSelect({
   className,
   ...rest
 }: CustomReactSelectProps) {
-  const { resolvedTheme } = useTheme(); // Automatically resolves to light/dark based on system or user preference
+  const { resolvedTheme } = useTheme();
   const isDarkMode = resolvedTheme === "dark";
+
+  // Memoize the change handler to prevent unnecessary re-renders
+  const handleChange = useCallback(
+    (newValue: unknown, actionMeta: ActionMeta<Option>) => {
+      onChange(
+        newValue as SingleValue<Option> | MultiValue<Option>,
+        actionMeta
+      );
+
+      // Force blur to remove focus from the component
+      const activeElement = document.activeElement as HTMLElement;
+      if (activeElement) {
+        activeElement.blur();
+      }
+    },
+    [onChange]
+  );
+
+  // Memoize styles to prevent recalculation on each render
+  const selectStyles = useMemo<StylesConfig<Option, boolean>>(
+    () => ({
+      control: (provided, state) => ({
+        ...provided,
+        outline: "none",
+        boxShadow: state.isFocused ? "none" : provided.boxShadow,
+        borderRadius: "8px",
+        fontSize: "14px",
+        background: isDarkMode ? "#1C1C1C" : "#ffffff",
+        color: isDarkMode ? "#ffffff" : "#1C1C1C",
+        borderColor: isDarkMode ? "#555" : "#ccc",
+        transition: "border-color 200ms ease",
+        "&:hover": {
+          borderColor: isDarkMode ? "#777" : "#000",
+        },
+      }),
+      input: (provided) => ({
+        ...provided,
+        color: isDarkMode ? "#ffffff" : "#1C1C1C",
+      }),
+      menu: (provided) => ({
+        ...provided,
+        borderRadius: "8px",
+        padding: "4px",
+        background: isDarkMode ? "#1C1C1C" : "#ffffff",
+      }),
+      option: (provided, state) => ({
+        ...provided,
+        fontSize: "14px",
+        marginBottom: "4px",
+        borderRadius: "8px",
+        cursor: "pointer",
+        backgroundColor: state.isSelected
+          ? isDarkMode
+            ? "#333"
+            : "#000"
+          : state.isFocused
+            ? isDarkMode
+              ? "#444444"
+              : "#f0f0f0"
+            : isDarkMode
+              ? "#1C1C1C"
+              : "#fff",
+        color:
+          state.isSelected || (state.isFocused && isDarkMode)
+            ? "#fff"
+            : isDarkMode
+              ? "#fff"
+              : "#000",
+        "&:hover": {
+          backgroundColor: isDarkMode ? "#444" : "#f0f0f0",
+          color: isDarkMode ? "#fff" : "#000",
+        },
+      }),
+      singleValue: (provided) => ({
+        ...provided,
+        color: isDarkMode ? "#fff" : "#000",
+      }),
+      multiValue: (provided) => ({
+        ...provided,
+        backgroundColor: isDarkMode ? "#333" : "#f0f0f0",
+        color: isDarkMode ? "#fff" : "#000",
+      }),
+      multiValueLabel: (provided) => ({
+        ...provided,
+        color: isDarkMode ? "#fff" : "#000",
+      }),
+      multiValueRemove: (provided) => ({
+        ...provided,
+        color: isDarkMode ? "#fff" : "#000",
+        "&:hover": {
+          backgroundColor: isDarkMode ? "#555" : "#ddd",
+          color: isDarkMode ? "#fff" : "#000",
+        },
+      }),
+    }),
+    [isDarkMode]
+  );
 
   return (
     <div className={className}>
@@ -53,89 +152,17 @@ export default function ReactSelect({
 
       <Select
         options={options}
+        closeMenuOnSelect={!isMulti}
         value={value}
-        onChange={(newValue, actionMeta) =>
-          onChange(
-            newValue as SingleValue<Option> | MultiValue<Option>,
-            actionMeta
-          )
-        }
+        onChange={handleChange}
         isMulti={isMulti}
         isDisabled={isDisabled}
         isClearable={isClearable}
         menuPlacement={menuPlacement}
         placeholder={placeholder}
-        defaultValue={defaultValue as SingleValue<Option> | MultiValue<Option>}
+        defaultValue={defaultValue}
         classNamePrefix="react-select"
-        styles={{
-          control: (provided, state) => ({
-            ...provided,
-            outline: "none",
-            boxShadow: state.isFocused ? "none" : provided.boxShadow,
-            borderRadius: "8px",
-            fontSize: "14px",
-            background: isDarkMode ? "#1C1C1C" : "#ffffff", // Dark mode background
-            color: isDarkMode ? "#ffffff" : "#1C1C1C", // Text color adjusts to theme
-            borderColor: isDarkMode ? "#555" : "#ccc",
-            "&:hover": {
-              borderColor: isDarkMode ? "#777" : "#000", // Subtle border color change
-            },
-          }),
-          input: (provided) => ({
-            ...provided,
-            color: isDarkMode ? "#ffffff" : "#1C1C1C", // Ensure input text is visible
-          }),
-          menu: (provided) => ({
-            ...provided,
-            borderRadius: "8px",
-            padding: "4px",
-
-            background: isDarkMode ? "#1C1C1C" : "#ffffff", // Dropdown background
-          }),
-          option: (provided, state) => ({
-            ...provided,
-            fontSize: "14px",
-            marginBottom: "4px",
-            borderRadius: "8px",
-            backgroundColor: state.isSelected
-              ? isDarkMode
-                ? "#333"
-                : "#000" // Selected option background
-              : state.isFocused
-                ? isDarkMode
-                  ? "#444444"
-                  : "#000" // Hovered option background
-                : isDarkMode
-                  ? "#1C1C1C"
-                  : "#fff", // Default background
-            color:
-              state.isSelected || state.isFocused
-                ? "#fff"
-                : isDarkMode
-                  ? "#fff"
-                  : "#000", // Text color
-            "&:hover": {
-              backgroundColor: isDarkMode ? "#444" : "#000", // Slight contrast in hover state
-              color: "#fff",
-            },
-          }),
-          singleValue: (provided) => ({
-            ...provided,
-            color: isDarkMode ? "#fff" : "#000", // Selected value color
-          }),
-          multiValue: (provided) => ({
-            ...provided,
-            color: isDarkMode ? "#171717" : "#000", // Selected values color
-          }),
-          multiValueLabel: (provided) => ({
-            ...provided,
-            color: isDarkMode ? "#171717" : "#000", // Selected values color
-          }),
-          multiValueRemove: (provided) => ({
-            ...provided,
-            color: isDarkMode ? "#171717" : "#000", // Selected values color
-          }),
-        }}
+        styles={selectStyles}
         {...rest}
       />
     </div>
