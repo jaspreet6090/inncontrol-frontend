@@ -24,10 +24,12 @@ const TanstackProvider = ({ children }: { children: React.ReactNode }) => {
     });
   });
 
+  const isClient = typeof window !== "undefined";
+
   return (
     <QueryClientProvider client={queryClient}>
-      <ReactQueryDevtools initialIsOpen={false} />
-      <Init />
+      {isClient && <ReactQueryDevtools initialIsOpen={false} />}
+      {isClient && <Init />}
       {children}
     </QueryClientProvider>
   );

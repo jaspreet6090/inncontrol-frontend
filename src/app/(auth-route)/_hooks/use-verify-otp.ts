@@ -30,19 +30,17 @@ export const useVerifyOtp = () => {
     },
     onMutate: () => toast.loading("Verifying OTP..."),
     onSuccess: () => {
-      toast.dismiss(); // Dismiss loading toast
+      toast.dismiss();
       toast.success("Account verified successfully!");
 
-   
       queryClient.refetchQueries({ queryKey: ["current-user"] });
       router.push("/dashboard");
 
       // Delayed reset
       setTimeout(() => {
         store.resetSignup();
-      store.resetOtp();
+        store.resetOtp();
       }, 1000);
-      
     },
     onError: (error, _, id) => {
       store.resetOtp();

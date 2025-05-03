@@ -6,6 +6,7 @@ export const useGetCurrentUser = () => {
   return useQuery({
     queryKey: ["current-user"],
     queryFn: async () => {
+      // if(!document.cookie.includes("token")) return null;
       const res = await request<ApiResponse<TUser>>({
         url: "/auth/user/current",
       });

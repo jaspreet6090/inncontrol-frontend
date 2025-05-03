@@ -18,11 +18,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        suppressHydrationWarning
-        className={`${inter.className} inter antialiased`}
-      >
+    <html lang="en" suppressHydrationWarning>
+      <body className={`${inter.className} inter antialiased`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
