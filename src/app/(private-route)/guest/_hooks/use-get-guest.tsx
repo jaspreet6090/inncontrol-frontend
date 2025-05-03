@@ -19,20 +19,38 @@ interface Response {
   totalCount: number;
 }
 
-export default function useGetGuests(propertyId: string, page: number) {
+export default function useGetGuests(
+  propertyId: string,
+  page: number,
+  floorId?: string,
+  roomId?: string,
+  paymentStatus?: string,
+  search?: string,
+) {
   return useQuery({
-    queryKey: ["assignedTenants", page],
+    queryKey: [
+      "assignedTenants",
+      propertyId,
+      page,
+      floorId,
+      roomId,
+      paymentStatus,
+      search
+    ],
     queryFn: async () => {
       const response = await request<Response>({
         url: "/assigned-tenants/all",
         params: {
           propertyId,
           page,
+          ...(floorId && { floorId }),
+          ...(roomId && { roomId }),
+          ...(paymentStatus && { paymentStatus }),
+          ...(search && { search })
         },
       });
       return response;
     },
-    //keep previous data when refetching
     placeholderData: keepPreviousData,
   });
 }
