@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/select";
 import { floorOptions, propertyType } from "@/constants/config";
 import useAddProperty from "../_hooks/use-add-property";
+import RequiredStar from "@/components/ui/required-star";
 
 export function AddPropertySheet({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -32,6 +33,7 @@ export function AddPropertySheet({ children }: { children: React.ReactNode }) {
       open={open}
       onOpenChange={(e) => {
         setOpen(e);
+        store.setProperty({ } as TProperty);
       }}
     >
       <SheetTrigger asChild>{children}</SheetTrigger>
@@ -56,7 +58,7 @@ export function AddPropertySheet({ children }: { children: React.ReactNode }) {
         >
           <div>
             <Label htmlFor="name" className=" mb-1.5">
-              Property Name
+              Property Name <RequiredStar/>
             </Label>
             <Input
               required
@@ -70,7 +72,7 @@ export function AddPropertySheet({ children }: { children: React.ReactNode }) {
           </div>
           <div className="">
             <Label className=" mb-1.5" htmlFor="type">
-              Property Type
+              Property Type <RequiredStar/>
             </Label>
             <Select
               onValueChange={(e) =>
@@ -97,7 +99,7 @@ export function AddPropertySheet({ children }: { children: React.ReactNode }) {
           </div>
           <div className="">
             <Label className=" mb-1.5" htmlFor="totalFloors">
-              Total No. of Floors
+              Total No. of Floors <RequiredStar/>
             </Label>
             <Select
               onValueChange={(e) =>
@@ -127,7 +129,7 @@ export function AddPropertySheet({ children }: { children: React.ReactNode }) {
           </div>
           <div>
             <Label htmlFor="location" className=" mb-1.5">
-              Property Location
+              Property Location <RequiredStar/>
             </Label>
             <Input
               id="location"
@@ -142,7 +144,7 @@ export function AddPropertySheet({ children }: { children: React.ReactNode }) {
             />
           </div>
 
-          <div className="grid grid-cols-2  gap-4">
+          <div className="grid grid-cols-2  gap-4  border-t pt-4">
             <SheetClose asChild>
               <Button size={"lg"} variant="outline" className="w-full">
                 Cancel

@@ -28,16 +28,16 @@ export const useSignUp = () => {
       return request<TUser>({
         url: "auth/signup",
         method: "POST",
-        data: { email: data.email, password: data.password },
+        data: { email: data.email, password: data.password, name: data.name },
       });
     },
     onMutate: () => toast.loading("Please wait"),
     onSuccess: () => {
       toast.dismiss();
-      toast.success("Account created successfully" ,{
-        description: "Redirecting to verify your account..."
+      toast.success("Account created successfully", {
+        description: "Redirecting to verify your account...",
       });
-     
+
       router.push("/verify-otp");
     },
     onError: (error, _, id) => {

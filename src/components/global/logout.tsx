@@ -30,17 +30,18 @@ const Logout = <T extends string>({
     >
       <Button
         className={cn(
-          "flex w-full  items-center justify-center gap-2 rounded pr-6 text-sm font-normal [&_svg]:size-6!",
+          "flex w-full items-center  [&>svg]:size-6! gap-4  ",
+          props.varient === 1  ? "justify-center" : "justify-start",
           className
         )}
-        size="sm"
+        
         variant="ghost"
       >
         <LuLogOut />
         {props.varient === 1 ? (
-          props.open && <span>Logout</span>
+          props.open && <span className="mr-auto">Logout</span>
         ) : (
-          <span>Logout</span>
+          <span className="mr-auto">Logout</span>
         )}
       </Button>
     </ConfirmationDialog>

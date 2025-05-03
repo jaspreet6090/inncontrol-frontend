@@ -60,11 +60,21 @@ export default function Main() {
 
       <Tabs defaultValue="property" className="mt-8">
         <TabsList className="h-16 p-2 border bg-background w-full md:w-[40%] space-x-4">
-          <TabsTrigger value="property"  className="p-4 text-base font-semibold  data-[state=active]:bg-foreground data-[state=active]:text-background dark:data-[state=active]:bg-foreground dark:data-[state=active]:text-background ">All Properties</TabsTrigger>
-          <TabsTrigger value="stats"  className="p-4 text-base font-semibold  data-[state=active]:bg-foreground data-[state=active]:text-background dark:data-[state=active]:bg-foreground dark:data-[state=active]:text-background">Stats</TabsTrigger>
+          <TabsTrigger
+            value="property"
+            className="p-4 text-base font-semibold  data-[state=active]:bg-foreground data-[state=active]:text-background dark:data-[state=active]:bg-foreground dark:data-[state=active]:text-background "
+          >
+            All Properties
+          </TabsTrigger>
+          <TabsTrigger
+            value="stats"
+            className="p-4 text-base font-semibold  data-[state=active]:bg-foreground data-[state=active]:text-background dark:data-[state=active]:bg-foreground dark:data-[state=active]:text-background"
+          >
+            Stats
+          </TabsTrigger>
         </TabsList>
         <TabsContent value="stats">
-         <PropertyStats/>
+          <PropertyStats />
         </TabsContent>
         <TabsContent value="property" className="">
           {currentUser.data?.propertyId ? (
@@ -84,7 +94,7 @@ export default function Main() {
                     alt="placeholder"
                     className="object-cover w-full h-64 rounded-lg border"
                   />
-                  <div className="mt-4 grid sm:grid-cols-2 gap-2 ">
+                  <div className="mt-4 grid md:grid-cols-2 gap-2 ">
                     {[
                       { key: "Name", value: property?.name },
                       { key: "Location", value: property?.location },
@@ -95,7 +105,7 @@ export default function Main() {
                         key={i}
                         className="border rounded flex gap-4 items-center p-2"
                       >
-                        <span>{item.key} :</span>{" "}
+                        <span>{item.key} :</span>
                         <span className="font-semibold">{item.value}</span>
                       </div>
                     ))}
@@ -103,15 +113,14 @@ export default function Main() {
                     <div className="border rounded flex gap-4 items-center p-2">
                       <span>Status :</span>{" "}
                       <Badge
-                        className={`px-2 py-1 font-semibold text-sm rounded  ${
+                        variant={
                           property?.status === "active"
-                            ? "text-green-600 bg-green-100"
+                            ? "available"
                             : property?.status === "pending"
-                              ? "text-amber-600 bg-amber-100"
-                              : property?.status === "suspended"
-                                ? "text-rose-600 bg-rose-200"
-                                : "text-red-600 bg-red-200"
-                        }`}
+                              ? "occupied"
+                              : "full"
+                        }
+                        className={`px-2 py-1 font-semibold text-sm rounded`}
                       >
                         <span>
                           {" "}

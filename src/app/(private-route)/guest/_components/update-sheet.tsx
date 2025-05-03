@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import RequiredStar from "@/components/ui/required-star";
 import {
   Sheet,
   SheetClose,
@@ -23,11 +24,9 @@ interface UpdateSheetProps {
 
 const UpdateSheet = ({ props, children, open, setOpen }: UpdateSheetProps) => {
   const store = useGuestStore();
-  console.log("Props", props);
 
-  // Initialize the mutation hook with the _id from props
   const updateGuest = useUpdateGuest({
-    _id: props._id, // Assuming props has an _id field
+    _id: props._id,
     setOpen,
   });
 
@@ -38,18 +37,10 @@ const UpdateSheet = ({ props, children, open, setOpen }: UpdateSheetProps) => {
       paidAmount: props.pendingAmount,
       paymentMethod: props.paymentMethod,
     });
-  }, [props.paymentMethod, props.pendingAmount,store]);
+  }, [props,store]);
 
   const handleSubmit = (e: React.FormEvent) => {
-    console.log("submit");
     e.preventDefault();
-    // store.setGuestData({
-    //   ...store.guestData,
-    //   pendingAmount: props?.pendingAmount,
-    //   paidAmount: props.paidAmount,
-    //   paymentMethod: props.paymentMethod,
-    // });
-    // Call the mutation
     updateGuest.mutate();
   };
 
@@ -86,6 +77,7 @@ const UpdateSheet = ({ props, children, open, setOpen }: UpdateSheetProps) => {
           <div>
             <Label htmlFor="paidAmount" className="mb-1.5">
               Paid Fee (INR)
+              <RequiredStar />
             </Label>
             <Input
               id="paidAmount"

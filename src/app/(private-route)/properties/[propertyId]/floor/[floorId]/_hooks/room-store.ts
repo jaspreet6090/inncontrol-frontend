@@ -4,9 +4,9 @@ interface StoreRoom {
   roomNumber: string;
   totalBeds: number;
   rentType: "shared" | "private";
-  depositAmount: number;
-  sharedRentPerBed: number;
-  privateRoomRent: number;
+  depositAmount?: number;
+  sharedRentPerBed?: number;
+  privateRoomRent?: number;
   availableBeds: number;
   amenities: string[];
   images: string[];
@@ -24,9 +24,7 @@ export const useRoomStore = create<RoomStore>((set) => ({
     roomNumber: "",
     totalBeds: 0,
     rentType: "shared",
-    depositAmount: 0,
-    sharedRentPerBed: 0,
-    privateRoomRent: 0,
+
     availableBeds: 0,
     amenities: [],
     images: [],

@@ -66,7 +66,7 @@ export default function AddExpenseSheet({
           }}
           className=" flex flex-col h-full overflow-hidden"
         >
-          <div className="space-y-4 flex-grow overflow-y-auto">
+          <div className="space-y-4 pb-8 px-1 flex-grow overflow-y-auto">
             <>
               <Label htmlFor="category" className="mb-1.5">
                 Select Category <RequiredStar />
@@ -140,7 +140,7 @@ export default function AddExpenseSheet({
                 onChange={(e) =>
                   store.setExpense({
                     ...store.expense,
-                    amount: Number(e.target.value),
+                    amount: parseInt(e.target.value),
                   })
                 }
               />

@@ -47,9 +47,11 @@ export default function PropertyStats() {
         </div>
       </div>
 
-      <div className="mt-4  bg-background shadow border p-4 lg:p-8 rounded-lg">
-        <OccupancyRoomTable propertyId={data.propertyId} />
-      </div>
+      {data.totalRooms !== 0 ? (
+        <div className="mt-4  bg-background shadow border p-4 lg:p-8 rounded-lg">
+          <OccupancyRoomTable propertyId={data.propertyId} />
+        </div>
+      ) : null}
     </>
   );
 }

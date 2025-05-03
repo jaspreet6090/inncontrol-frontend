@@ -2,33 +2,11 @@
 
 import useGetAllExpenses from "../_hooks/use-get-all-expenses";
 import { useMemo, useState, useCallback } from "react";
-import {
-  ColumnDef,
-  flexRender,
-  getCoreRowModel,
-  useReactTable,
-} from "@tanstack/react-table";
-
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+import { ColumnDef } from "@tanstack/react-table";
 
 import Loader from "@/components/global/loader";
 import { Badge } from "@/components/ui/badge";
-import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import {
-  Select,
-  SelectContent,
-  SelectTrigger,
-  SelectValue,
-  SelectItem,
-} from "@/components/ui/select";
 import ReactSelect from "@/components/ui/react-select";
 import { Label } from "@/components/ui/label";
 import { Trash2 } from "lucide-react";
@@ -41,6 +19,7 @@ import { TooltipTrigger } from "@radix-ui/react-tooltip";
 
 import useDeleteExpense from "../_hooks/use-delete-expense";
 import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
+import ReactTable from "@/components/react-table/table";
 
 // ----------------- MAIN COMPONENT -----------------
 export default function AllExpensesTable({
@@ -85,7 +64,16 @@ export default function AllExpensesTable({
       {
         accessorKey: "categoryName",
         header: "Category",
-        cell: (info) => <div>{info.getValue() as string}</div>,
+        cell: (info) => {
+          const category = combineCategories.find(
+            (cat) => cat._id === info.row.original.categoryId
+          );
+          return (
+            <div>
+              {category?.icon} {info.getValue() as string}
+            </div>
+          );
+        },
       },
       {
         accessorKey: "description",
@@ -134,18 +122,11 @@ export default function AllExpensesTable({
         ),
       },
     ],
-    [handleDeleteExpense]
+    [handleDeleteExpense, combineCategories]
   );
 
   // Memoize the table data
   const tableData = useMemo(() => expensesData?.data || [], [expensesData]);
-
-  // Create the table instance
-  const table = useReactTable({
-    data: tableData,
-    columns,
-    getCoreRowModel: getCoreRowModel(),
-  });
 
   // Handlers for pagination
   const goToPreviousPage = useCallback(() => {
@@ -158,8 +139,8 @@ export default function AllExpensesTable({
 
   return (
     <section className="space-y-4 mt-6">
-      <div className="flex gap-2 flex-wrap sm:justify-between items-center">
-        <div className="flex flex-col gap-2">
+      <div className="flex gap-2  sm:justify-between items-center">
+        <div className="flex flex-col gap-2 w-1/2 sm:w-auto">
           <Label>Select Category</Label>
           <ReactSelect
             className="w-full md:w-64"
@@ -183,29 +164,22 @@ export default function AllExpensesTable({
           />
         </div>
 
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2 w-1/2 sm:w-auto">
           <Label>Items per page</Label>
-          <Select
-            onValueChange={(value) => {
-              setLimit(10); // Reset page on filter change
-              if (value) {
-                setPage(1); // Reset page on filter change
-                setLimit(parseInt(value)); // Set the limit to the selected value
+          <ReactSelect
+            isClearable={false}
+            onChange={(selectedValue) => {
+              if (selectedValue && "value" in selectedValue) {
+                setLimit(parseInt(selectedValue.value));
+                setPage(1);
               }
             }}
-            defaultValue={limit.toString()}
-          >
-            <SelectTrigger value={limit.toString()} className="w-full md:w-32">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {[5, 10, 20, 50].map((option) => (
-                <SelectItem key={option} value={option.toString()}>
-                  {option}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+            options={[5, 10, 20, 50].map((s) => ({
+              value: s.toString(),
+              label: s.toString(),
+            }))}
+            value={{ value: limit.toString(), label: limit.toString() }}
+          />
         </div>
       </div>
       {/* Table */}
@@ -215,55 +189,7 @@ export default function AllExpensesTable({
             <Loader />
           </div>
         ) : (
-          <Table>
-            <TableHeader>
-              {table.getHeaderGroups().map((headerGroup) => (
-                <TableRow key={headerGroup.id}>
-                  {headerGroup.headers.map((header) => (
-                    <TableHead
-                      key={header.id}
-                      className={cn(
-                        "font-bold bg-neutral-100 dark:bg-neutral-900 border-b-2 border-primary"
-                      )}
-                    >
-                      {flexRender(
-                        header.column.columnDef.header,
-                        header.getContext()
-                      )}
-                    </TableHead>
-                  ))}
-                </TableRow>
-              ))}
-            </TableHeader>
-            <TableBody>
-              {tableData.length > 0 ? (
-                table.getRowModel().rows.map((row, i) => (
-                  <TableRow
-                    key={row.original._id}
-                    className={`${i % 2 === 0 ? "bg-muted/50" : ""} hover:bg-primary/10`}
-                  >
-                    {row.getVisibleCells().map((cell) => (
-                      <TableCell key={cell.id}>
-                        {flexRender(
-                          cell.column.columnDef.cell,
-                          cell.getContext()
-                        )}
-                      </TableCell>
-                    ))}
-                  </TableRow>
-                ))
-              ) : (
-                <TableRow>
-                  <TableCell
-                    colSpan={columns.length}
-                    className="h-24 text-center text-muted-foreground"
-                  >
-                    No data found.
-                  </TableCell>
-                </TableRow>
-              )}
-            </TableBody>
-          </Table>
+          <ReactTable columns={columns} data={tableData} />
         )}
       </div>
 

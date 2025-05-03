@@ -76,12 +76,12 @@ export default function Header({ fullView = true }: { fullView?: boolean }) {
       >
         <Link href={"/"} className="shrink-0 mr-auto ">
           <Image
-            src="/logo.jpg"
+            src="/logo.png"
             alt="logo"
             width={100}
             priority
             height={100}
-            className="w-32 h-12 invert dark:invert-0"
+            className="w-32 dark:invert"
           />
         </Link>
 

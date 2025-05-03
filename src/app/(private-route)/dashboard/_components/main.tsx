@@ -8,13 +8,16 @@ import Link from "next/link";
 import Image from "next/image";
 import { BsFillHouseHeartFill } from "react-icons/bs";
 import { AddPropertySheet } from "../../properties/_components/add-property-sheet";
-import { LuChartBar } from "react-icons/lu";
 import Loader from "@/components/global/loader";
+import useGetDashboardMetrics from "../_hooks/use-get-dashboard";
 
 export default function Main() {
   const currentUser = useGetCurrentUser();
+  const { data: dashbaoardMetrics, isLoading } = useGetDashboardMetrics(
+    currentUser.data?.propertyId || ""
+  );
 
-  if (currentUser.isLoading) return <Loader />;
+  if ((currentUser.isLoading, isLoading)) return <Loader />;
 
   return (
     <main className=" container pb-16 pt-8">
@@ -24,16 +27,16 @@ export default function Main() {
           <div className="flex justify-center lg:justify-start   items-center gap-4">
             <Image
               src={currentUser.data?.profileImgUrl || "/avatar.png"}
-              width={100}
-              height={100}
-              quality={100}
+              width={1000}
+              height={1000}
+              priority
               alt="avatar"
-              className="size-36 rounded-full object-cover border"
+              className="size-24 sm:size-36 rounded-full object-cover border"
             />
 
             <div className="flex flex-col gap-2">
               <h2>Hello, {currentUser.data?.name}</h2>
-              <div className="text-lg flex flex-wrap items-center gap-2">
+              <div className="sm:text-lg flex flex-wrap items-center gap-2">
                 Welcome back to{" "}
                 <span className="flex items-center gap-2 font-semibold">
                   Inncontrol <BsFillHouseHeartFill />
@@ -44,7 +47,7 @@ export default function Main() {
 
           <div className="mt-4 mx-auto xl:mx-0">
             {currentUser.data?.propertyId ? (
-              <div className="flex items-center gap-4 border px-4  py-2 w-fit rounded-lg">
+              <div className="flex flex-wrap items-center gap-4 border px-4  py-2 w-fit rounded-lg">
                 <p className=" font-semibold">
                   You have added a property, View it now
                 </p>
@@ -58,7 +61,7 @@ export default function Main() {
                 </Button>
               </div>
             ) : (
-              <div className="flex items-center gap-4 border px-4  py-2 w-fit rounded-lg">
+              <div className="flex flex-wrap items-center gap-4 border px-4  py-2 w-fit rounded-lg">
                 <p className=" font-semibold">
                   You have not added any properties, Add one now
                 </p>
@@ -92,11 +95,11 @@ export default function Main() {
           <AnimationLoader className="h-96 " />
 
           <div className="flex flex-col items-center">
-            <p className="text-xl lg:text-2xl font-semibold">
+            <p className="text-xl lg:text-2xl text-center  font-semibold">
               You have not added any properties
             </p>
             <AddPropertySheet>
-              <Button size={"lg"} className="mt-4 h-12 text-lg [&>svg]:size-6!">
+              <Button size={"lg"} className="mt-4  [&>svg]:size-6!">
                 {" "}
                 <LucidePlusCircle /> Add Property
               </Button>
@@ -109,17 +112,16 @@ export default function Main() {
             <h2>Dashboard</h2>
 
             <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8">
-              {new Array(10).fill(0).map((_, index) => (
+              {dashbaoardMetrics?.metrics.map((item, index) => (
                 <div
                   className="border shadow rounded-lg px-4 py-6 bg-background flex flex-col items-center gap-4"
                   key={index}
                 >
                   <p className="text-2xl lg:text-3xl dark:text-blue-500 text-blue-700 font-bold">
-                    400
+                    {index < 8 && "₹"} {item.value}
                   </p>
                   <p className="flex items-center gap-2 text-lg sm:text-xl font-semibold">
-                    <LuChartBar className="size-6" />
-                    Sales
+                    {item.title}
                   </p>
                 </div>
               ))}

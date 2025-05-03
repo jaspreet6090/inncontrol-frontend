@@ -1,22 +1,7 @@
 "use client";
 
 import { useMemo, useState, useCallback } from "react";
-import {
-  ColumnDef,
-  flexRender,
-  getCoreRowModel,
-  useReactTable,
-} from "@tanstack/react-table";
-
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-
+import { ColumnDef } from "@tanstack/react-table";
 import {
   Select,
   SelectContent,
@@ -24,14 +9,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-
 import Loader from "@/components/global/loader";
 import useGetRoomwiseOccupancy from "../_hooks/use-get-roomwise-occupancy";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
-import { cn } from "@/lib/utils";
 import { MdBed } from "react-icons/md";
+import ReactTable from "@/components/react-table/table";
 
 type Room = {
   roomId: string;
@@ -101,8 +85,8 @@ export default function OccupancyRoomTablePage({
         header: "Occupied Beds",
         cell: (info) => (
           <Badge variant={"occupied"} className="font-bold">
-          {info.getValue() as number} <MdBed className="size-4!" />
-        </Badge>
+            {info.getValue() as number} <MdBed className="size-4!" />
+          </Badge>
         ),
       },
       {
@@ -110,8 +94,8 @@ export default function OccupancyRoomTablePage({
         header: "Available Beds",
         cell: (info) => (
           <Badge variant={"available"} className="font-bold">
-          {info.getValue() as number} <MdBed className="size-4!" />
-        </Badge>
+            {info.getValue() as number} <MdBed className="size-4!" />
+          </Badge>
         ),
       },
     ],
@@ -123,13 +107,6 @@ export default function OccupancyRoomTablePage({
     () => roomData?.data.rooms || [],
     [roomData?.data.rooms]
   );
-
-  // Create the table instance with memoized values
-  const table = useReactTable({
-    data: tableData,
-    columns,
-    getCoreRowModel: getCoreRowModel(),
-  });
 
   // Memoize the floor options
   const floorOptions = useMemo(() => {
@@ -178,55 +155,7 @@ export default function OccupancyRoomTablePage({
             <Loader />
           </div>
         ) : (
-          <Table className="">
-            <TableHeader className="">
-              {table.getHeaderGroups().map((headerGroup) => (
-                <TableRow key={headerGroup.id}>
-                  {headerGroup.headers.map((header) => (
-                    <TableHead
-                      key={header.id}
-                      className={cn(
-                        "font-bold bg-neutral-100 dark:bg-neutral-900 border-b-2 border-primary "
-                      )}
-                    >
-                      {flexRender(
-                        header.column.columnDef.header,
-                        header.getContext()
-                      )}
-                    </TableHead>
-                  ))}
-                </TableRow>
-              ))}
-            </TableHeader>
-            <TableBody>
-              {tableData.length > 0 ? (
-                table.getRowModel().rows.map((row, i) => (
-                  <TableRow
-                    key={row.original.roomId}
-                    className={`${i % 2 === 0 ? "bg-muted/50" : ""} hover:bg-primary/10`}
-                  >
-                    {row.getVisibleCells().map((cell) => (
-                      <TableCell key={cell.id}>
-                        {flexRender(
-                          cell.column.columnDef.cell,
-                          cell.getContext()
-                        )}
-                      </TableCell>
-                    ))}
-                  </TableRow>
-                ))
-              ) : (
-                <TableRow>
-                  <TableCell
-                    colSpan={columns.length}
-                    className="h-24 text-center text-muted-foreground"
-                  >
-                    No data found.
-                  </TableCell>
-                </TableRow>
-              )}
-            </TableBody>
-          </Table>
+          <ReactTable columns={columns} data={tableData} />
         )}
       </div>
 

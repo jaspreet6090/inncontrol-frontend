@@ -10,11 +10,15 @@ import Loader from "@/components/global/loader";
 import { Badge } from "@/components/ui/badge";
 import { expenseCategory } from "@/constants/expense-category";
 import useGetCustomExpenseCategories from "../_hooks/use-get-custom-expense-categories";
-import { ArrowDown} from "lucide-react";
+import { ArrowDown, LucidePlusCircle } from "lucide-react";
+import { useGetCurrentUser } from "@/hooks/use-get-current-user";
+import AnimationLoader from "@/components/global/animation-loader";
+import { AddPropertySheet } from "../../properties/_components/add-property-sheet";
 
 export default function Main() {
   const { data: expenseMetrics, isLoading } = useGetExpenseMetrics();
   const { data: userDefinedCategories } = useGetCustomExpenseCategories();
+  const currentUser = useGetCurrentUser();
 
   const combineCategories = [
     expenseCategory[0],
@@ -28,55 +32,86 @@ export default function Main() {
       <section className="section-style ">
         <div className="flex flex-wrap items-center justify-between">
           <h2>Expenses</h2>
-          <Badge className="text-sm">
-            Total Categories -{" "}
-            <span>{expenseMetrics.categories.length}</span>
-          </Badge>
+          {currentUser.data?.propertyId && (
+            <Badge className="text-sm">
+              Total Categories - <span>{expenseMetrics.categories.length-1}</span>
+            </Badge>
+          )}
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4  gap-8 mt-8">
-          <div className="  border rounded-md shadow p-4 lg:p-6 flex flex-col gap-2">
-            <span>All Categories</span>
-            <p className="font-bold text-xl lg:text-3xl text-blue-600">
-              ₹ {expenseMetrics?.totalExpense}
-            </p>
-            <p className="font-medium sm:text-lg  text-accent-foreground">
-              {expenseMetrics.month} Total Expenses
-            </p>
-            <p className={`flex items-center gap-1  text-xs ${expenseMetrics.trend === "down" ? 'text-red-500' : 'text-green-500'}`}>{
-              expenseMetrics.trend === "down" ? <ArrowDown size={12} /> : <ArrowDown size={12} className="rotate-180" />} <span className="font-bold">{expenseMetrics.percentChange}%</span> from last month</p>
-          </div>
-
-          {expenseMetrics.categories.map((cat, index) => (
-            <div
-              key={index}
-              className="  border rounded-md shadow p-4 lg:p-6 flex flex-col gap-2"
-            >
-              <span>
-                {" "}
-                {cat.icon} {cat.categoryName}
-              </span>
-              <p className="font-bold text-xl lg:text-3xl">
-                ₹ {cat.totalAmount}
+        {currentUser.data?.propertyId && (
+          <div className="grid grid-cols-1 sm:grid-cols-3 xl:grid-cols-4  gap-8 mt-8">
+            <div className="  border rounded-md shadow p-4 lg:p-6 flex flex-col gap-2">
+              <span>All Categories</span>
+              <p className="font-bold text-xl lg:text-3xl text-blue-600">
+                ₹ {expenseMetrics?.totalExpense}
               </p>
-              <p className="font-medium text-lg  text-accent-foreground">
-                Total Expenses
+              <p className="font-medium sm:text-lg  text-accent-foreground">
+                {expenseMetrics.month} Total Expenses
+              </p>
+              <p
+                className={`flex items-center gap-1  text-xs ${expenseMetrics.trend === "up" ? "text-red-500" : "text-green-500"}`}
+              >
+                {expenseMetrics.trend === "down" ? (
+                  <ArrowDown size={12} />
+                ) : (
+                  <ArrowDown size={12} className="rotate-180" />
+                )}{" "}
+                <span className="font-bold">
+                  {expenseMetrics.percentChange}%
+                </span>{" "}
+                from last month
               </p>
             </div>
-          ))}
-        </div>
+
+            {expenseMetrics.categories.map((cat, index) => (
+              <div
+                key={index}
+                className="  border rounded-md shadow p-4 lg:p-6 flex flex-col gap-2"
+              >
+                <span>
+                  {" "}
+                  {cat.icon} {cat.categoryName}
+                </span>
+                <p className="font-bold text-xl lg:text-3xl">
+                  ₹ {cat.totalAmount}
+                </p>
+                <p className="font-medium text-lg  text-accent-foreground">
+                  Total Expenses
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="section-style mt-8">
-        <div className="flex items-center justify-between">
-          <h2>All Expenses</h2>
-          <AddExpenseSheet combineCategories={combineCategories}>
-            <Button size={"lg"}>
-              <FiPlusCircle /> Add Expense
-            </Button>
-          </AddExpenseSheet>
-        </div>
-
-        <AllExpensesTable combineCategories={combineCategories}/>
+        {currentUser.data?.propertyId ? (
+          <>
+            {" "}
+            <div className="flex items-center justify-between">
+              <h2>All Expenses</h2>
+              <AddExpenseSheet combineCategories={combineCategories}>
+                <Button size={"lg"}>
+                  <FiPlusCircle /> Add Expense
+                </Button>
+              </AddExpenseSheet>
+            </div>
+            <AllExpensesTable combineCategories={combineCategories} />
+          </>
+        ) : (
+          <div>
+            <AnimationLoader className="h-64" />
+            <div className="flex flex-col justify-center items-center gap-4">
+              <p>You have not added any property add now, to add a expense</p>
+              <AddPropertySheet>
+                <Button size={"lg"} className=" [&>svg]:size-6!">
+                  {" "}
+                  <LucidePlusCircle /> Add Property
+                </Button>
+              </AddPropertySheet>
+            </div>
+          </div>
+        )}
       </section>
     </main>
   );

@@ -16,6 +16,7 @@ import { Badge } from "@/components/ui/badge";
 import { amenitiesList } from "@/constants/amenties";
 import { X } from "lucide-react";
 import { useState } from "react";
+import RequiredStar from "@/components/ui/required-star";
 
 export default function AddRoomDialog({
   children,
@@ -57,7 +58,7 @@ export default function AddRoomDialog({
           }}
         >
           <div className="">
-            <Label className="mb-1.5">Room Number</Label>
+            <Label className="mb-1.5">Room Number <RequiredStar/></Label>
             <Input
               type="number"
               placeholder="Enter Room Number"
@@ -69,7 +70,7 @@ export default function AddRoomDialog({
           </div>
 
           <div>
-            <Label className="mb-1.5">Rent Type</Label>
+            <Label className="mb-1.5">Rent Type <RequiredStar/></Label>
             <div className="grid grid-cols-2 gap-4">
               {["shared", "private"].map((rentType) => {
                 return (
@@ -94,7 +95,7 @@ export default function AddRoomDialog({
           </div>
 
           <div className="">
-            <Label className="mb-1.5">Amenities</Label>
+            <Label className="mb-1.5">Amenities <RequiredStar/></Label>
             <ReactSelect
               placeholder="Select Amenities"
               isMulti
@@ -125,17 +126,18 @@ export default function AddRoomDialog({
           <div className="">
             <Label className="mb-1.5">
               {store.room.rentType === "shared" ? "Shared" : "Private"} Rent
-              Amount
+              Amount <RequiredStar/>
             </Label>
 
             {store.room.rentType === "shared" ? (
               <Input
-                placeholder="Enter Room Number"
+                placeholder="0"
+                type="number"
                 value={store.room.sharedRentPerBed ?? ""}
                 onChange={(e) => {
                   store.setRoom({
                     ...store.room,
-                    sharedRentPerBed: Number(e.target.value),
+                    sharedRentPerBed: parseInt(e.target.value),
                   });
                 }}
               />
@@ -154,7 +156,7 @@ export default function AddRoomDialog({
           </div>
 
           <div>
-            <Label className="mb-1.5">Total Beds</Label>
+            <Label className="mb-1.5">Total Beds <RequiredStar/></Label>
             <ReactSelect
               placeholder="Select Total Beds"
               options={["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"].map(
@@ -173,7 +175,7 @@ export default function AddRoomDialog({
               }}
             />
           </div>
-          <div className="grid grid-cols-2 gap-4 mt-4">
+          <div className="grid grid-cols-2 gap-4 mt-4 border-t pt-4">
             <SheetClose asChild>
               <Button variant={"outline"}>Cancel</Button>
             </SheetClose>
@@ -197,10 +199,10 @@ const CustomOption = (props: any) => {
     <div
       ref={innerRef}
       {...innerProps}
-      className="flex items-center gap-2 px-3 py-2 hover:bg-muted cursor-pointer"
+      className="flex items-center gap-2 px-3 py-2 hover:bg-muted  cursor-pointer"
     >
       <Icon size={18} />
-      <span>{data.label}</span>
+      <span className="text-sm">{data.label}</span>
     </div>
   );
 };
@@ -210,10 +212,10 @@ const CustomMultiValue = (props: any) => {
   const { data } = props;
   const Icon = data.icon;
   return (
-    <div className="flex items-center gap-2 m-1 bg-muted border rounded p-1 text-xs">
+    <div className="flex items-center gap-2 m-1 bg-muted border rounded p-1 ">
       <Icon size={14} />
-      {data.label}
-      {/* <X size={12} className="cursor-pointer" onClick={props.onRemove} /> */}
+     <span className="text-xs"> {data.label}</span>
+      <X size={12} className="cursor-pointer text-red-600 bg-red-100" onClick={props.removeProps.onClick} />
     </div>
   );
 };

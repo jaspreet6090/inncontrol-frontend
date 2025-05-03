@@ -38,7 +38,7 @@ export default function ReactTable<TData>({
       colSpan={columns.length}
       className="h-24 text-center text-muted-foreground"
     >
-      No results found. Try adjusting your filters or search.
+      No results found :) <br /> Try adjusting your filters or search.
     </TableCell>
   ),
 }: ReactTableProps<TData>) {
@@ -62,7 +62,10 @@ export default function ReactTable<TData>({
                     headerClassName
                   )}
                 >
-                  {flexRender(header.column.columnDef.header, header.getContext())}
+                  {flexRender(
+                    header.column.columnDef.header,
+                    header.getContext()
+                  )}
                 </TableHead>
               ))}
             </TableRow>
@@ -81,19 +84,14 @@ export default function ReactTable<TData>({
                 )}
               >
                 {row.getVisibleCells().map((cell) => (
-                  <TableCell
-                    key={cell.id}
-                    className={cn(cellClassName)}
-                  >
+                  <TableCell key={cell.id} className={cn(cellClassName)}>
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </TableCell>
                 ))}
               </TableRow>
             ))
           ) : (
-            <TableRow>
-              {emptyState}
-            </TableRow>
+            <TableRow>{emptyState}</TableRow>
           )}
         </TableBody>
       </Table>

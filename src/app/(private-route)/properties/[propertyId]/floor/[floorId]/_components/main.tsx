@@ -182,7 +182,11 @@ export default function Main({ floorId }: { floorId: string }) {
                         className="flex items-center gap-2 border-b pb-2"
                       >
                         <span>{item.key}:</span>
-                        <span className="font-semibold">{item.value}</span>
+                        {item.key === 'Room Type' ? (
+                          <Badge className="text-sm">{item.value}</Badge>
+                        ) : (
+                          <span className="font-semibold">{item.value}</span>
+                        )}
                         {item.key.includes("Beds") && <MdBed />}
                       </div>
                     ))}
