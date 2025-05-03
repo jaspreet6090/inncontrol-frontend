@@ -37,7 +37,7 @@ const UpdateSheet = ({ props, children, open, setOpen }: UpdateSheetProps) => {
       paidAmount: props.pendingAmount,
       paymentMethod: props.paymentMethod,
     });
-  }, [props,store]);
+  }, [props, store.guestData.pendingAmount, store.guestData.paymentMethod]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
