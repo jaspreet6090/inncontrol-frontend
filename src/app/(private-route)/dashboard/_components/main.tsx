@@ -122,6 +122,7 @@ export default function Main() {
                   </h3>
                   <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-8">
                     {category.items.map((item, index) => {
+                      flatIndex++;
                       return (
                         <div
                           className="border  rounded-lg p-4 bg-background flex flex-col items-center justify-center gap-3"
