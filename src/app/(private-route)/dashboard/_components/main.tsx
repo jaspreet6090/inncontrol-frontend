@@ -10,12 +10,15 @@ import { BsFillHouseHeartFill } from "react-icons/bs";
 import { AddPropertySheet } from "../../properties/_components/add-property-sheet";
 import Loader from "@/components/global/loader";
 import useGetDashboardMetrics from "../_hooks/use-get-dashboard";
+import { dashboardMetricsIcon } from "@/constants/config";
 
 export default function Main() {
   const currentUser = useGetCurrentUser();
   const { data: dashbaoardMetrics, isLoading } = useGetDashboardMetrics(
     currentUser.data?.propertyId || ""
   );
+
+  let flatIndex = 0;
 
   if ((currentUser.isLoading, isLoading)) return <Loader />;
 
@@ -111,19 +114,39 @@ export default function Main() {
           <div className="bg-background shadow border rounded-lg mt-8  p-4 lg:p-8 ">
             <h2>Dashboard</h2>
 
-            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8">
-              {dashbaoardMetrics?.metrics.map((item, index) => (
-                <div
-                  className="border shadow rounded-lg px-4 py-6 bg-background flex flex-col items-center gap-4"
-                  key={index}
-                >
-                  <p className="text-2xl lg:text-3xl dark:text-blue-500 text-blue-700 font-bold">
-                    {index < 8 && "₹"} {item.value}
-                  </p>
-                  <p className="flex items-center gap-2 text-lg sm:text-xl font-semibold">
-                    {item.title}
-                  </p>
-                </div>
+            <div className="mt-6 space-y-6">
+              {dashbaoardMetrics?.metrics.map((category, outerIndex) => (
+                <section key={category.title}>
+                  <h3 className="text-xl font-semibold">
+                    {outerIndex + 1}. {category.title}
+                  </h3>
+                  <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-8">
+                    {category.items.map((item, index) => {
+                      return (
+                        <div
+                          className="border  rounded-lg p-4 bg-background flex flex-col items-center justify-center gap-3"
+                          key={index}
+                        >
+                          <p className="text-2xl lg:text-3xl font-bold">
+                            {outerIndex !== 2 && "₹"} {item.value}
+                          </p>
+                          <div className="flex items-center gap-2 ">
+                           <span className="text-2xl"> {
+                              dashboardMetricsIcon[
+                                String(
+                                  flatIndex
+                                ) as keyof typeof dashboardMetricsIcon
+                              ]
+                            }</span>
+                            <p className=" font-medium text-center">
+                              {item.title}
+                            </p>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
               ))}
             </div>
           </div>
@@ -139,3 +162,19 @@ export default function Main() {
     </main>
   );
 }
+
+/**
+ * 
+ * grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8
+ *  <div
+                  className="border shadow rounded-lg px-4 py-6 bg-background flex flex-col items-center gap-4"
+                  key={index}
+                >
+                  <p className="text-2xl lg:text-3xl dark:text-blue-500 text-blue-700 font-bold">
+                    {index < 8 && "₹"} {item.value}
+                  </p>
+                  <p className="flex items-center gap-2 text-lg sm:text-xl font-semibold">
+                    {item.title}
+                  </p>
+                </div>
+ */

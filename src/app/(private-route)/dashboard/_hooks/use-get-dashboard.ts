@@ -6,7 +6,10 @@ interface Data {
   monthCollection: number;
   metrics: {
     title: string;
-    value: number;
+    items: {
+      title: string;
+      value: number;
+    }[];
   }[];
 }
 export default function useGetDashboardMetrics(propertyId: string) {
