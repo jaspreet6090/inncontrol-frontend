@@ -33,6 +33,8 @@ import { toast } from "sonner";
 import ReactTable from "@/components/react-table/table";
 import { LeaveGuestDialog } from "./leave-guest";
 import { SentMailDialog } from "./sent-mail";
+import Link from "next/link";
+import { redirect } from "next/navigation";
 
 export default function Main() {
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
@@ -94,7 +96,11 @@ export default function Main() {
         header: "Room",
       }),
       columnHelper.accessor("username", {
-        cell: (info) => info.getValue(),
+        cell: (info) => (
+          <Link className="font-bold text-blue-500 hover:underline duration-200" href={`/guest/${info.row.original._id}`}>
+            {info.getValue()}
+          </Link>
+        ),
         header: "Guest Name",
       }),
       columnHelper.accessor("totalAmount", {
@@ -150,6 +156,12 @@ export default function Main() {
                   }}
                 >
                   Record Payment
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem className="cursor-pointer" onClick={() => {
+                  redirect(`/guest/${props.row.original._id}/rent-history`);
+                }}>
+                  Rent History
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
