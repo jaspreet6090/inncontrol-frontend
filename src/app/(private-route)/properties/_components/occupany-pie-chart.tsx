@@ -7,6 +7,7 @@ export default function OccupancyPieChart({
 }: {
   OccupiedBeds: number;
   TotalBeds: number;
+  className?: string;
 }) {
   const occupancyRate = ((OccupiedBeds / TotalBeds) * 100).toFixed(1);
   const vacantRate = (100 - parseFloat(occupancyRate)).toFixed(1);
@@ -19,16 +20,18 @@ export default function OccupancyPieChart({
   const COLORS = ["#34D399", "#778da9"]; // green & red
 
   return (
-    <div className="bg-background rounded-lg border p-6 w-full flex flex-col lg:flex-row items-center  gap-4 ">
+    <div className="bg-background rounded-lg border p-6 h-full w-full flex flex-col lg:flex-row items-center  gap-4 ">
       {TotalBeds === 0 ? (
         <div className="">
           <h2 className="text-xl">Occupancy Chart</h2>
           <AnimationLoader className=" h-64" />
-          <p className="text-center text-xl font-semibold">OOPs! No Data Found</p>
+          <p className="text-center text-xl font-semibold">
+            OOPs! No Data Found
+          </p>
         </div>
       ) : (
         <>
-          <PieChart width={250} height={300}>
+          <PieChart width={250} height={350}>
             <Pie
               dataKey="value"
               nameKey="name"

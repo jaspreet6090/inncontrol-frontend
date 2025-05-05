@@ -3,7 +3,7 @@
 import AnimationLoader from "@/components/global/animation-loader";
 import { Button } from "@/components/ui/button";
 import { useGetCurrentUser } from "@/hooks/use-get-current-user";
-import { LucidePlusCircle } from "lucide-react";
+import { Dot, LucidePlusCircle } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { BsFillHouseHeartFill } from "react-icons/bs";
@@ -11,6 +11,8 @@ import { AddPropertySheet } from "../../properties/_components/add-property-shee
 import Loader from "@/components/global/loader";
 import useGetDashboardMetrics from "../_hooks/use-get-dashboard";
 import { dashboardMetricsIcon } from "@/constants/config";
+import OccupancyPieChart from "../../properties/_components/occupany-pie-chart";
+import BarGraph from "./bar-graph";
 
 export default function Main() {
   const currentUser = useGetCurrentUser();
@@ -117,28 +119,32 @@ export default function Main() {
             <div className="mt-6 space-y-6">
               {dashbaoardMetrics?.metrics.map((category, outerIndex) => (
                 <section key={category.title}>
-                  <h3 className="text-xl font-semibold">
-                    {outerIndex + 1}. {category.title}
+                  <h3 className="text-xl font-semibold flex items-center">
+                    <Dot /> {category.title}
                   </h3>
-                  <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-8">
+                  <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 gap-8">
                     {category.items.map((item, index) => {
                       flatIndex++;
+                      if (item.title === "Breakeven") return null;
                       return (
                         <div
-                          className="border  rounded-lg p-4 bg-background flex flex-col items-center justify-center gap-3"
+                          className={`border  rounded-lg p-4 bg-background flex flex-col items-center justify-center gap-3 ${item.title === "Profit" ? (item.value.toString().includes("-") ? "text-red-600" : "text-green-600") : ""}`}
                           key={index}
                         >
                           <p className="text-2xl lg:text-3xl font-bold">
                             {outerIndex !== 2 && "₹"} {item.value}
                           </p>
-                          <div className="flex items-center gap-2 ">
-                           <span className="text-2xl"> {
-                              dashboardMetricsIcon[
-                                String(
-                                  flatIndex
-                                ) as keyof typeof dashboardMetricsIcon
-                              ]
-                            }</span>
+                          <div className={`flex items-center gap-2  `}>
+                            <span className="text-2xl">
+                              {" "}
+                              {
+                                dashboardMetricsIcon[
+                                  String(
+                                    flatIndex
+                                  ) as keyof typeof dashboardMetricsIcon
+                                ]
+                              }
+                            </span>
                             <p className=" font-medium text-center">
                               {item.title}
                             </p>
@@ -154,8 +160,15 @@ export default function Main() {
 
           <div className="mt-8 bg-background shadow border rounded-lg p-4 lg:p-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              <div className="border h-96">Garph-1</div>
-              <div className="border h-96">Garph-2</div>
+              <BarGraph />
+              <OccupancyPieChart
+                OccupiedBeds={
+                  dashbaoardMetrics?.metrics[2].items[2].value as number
+                }
+                TotalBeds={
+                  dashbaoardMetrics?.metrics[2].items[0].value as number
+                }
+              />
             </div>
           </div>
         </>
@@ -163,19 +176,3 @@ export default function Main() {
     </main>
   );
 }
-
-/**
- * 
- * grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8
- *  <div
-                  className="border shadow rounded-lg px-4 py-6 bg-background flex flex-col items-center gap-4"
-                  key={index}
-                >
-                  <p className="text-2xl lg:text-3xl dark:text-blue-500 text-blue-700 font-bold">
-                    {index < 8 && "₹"} {item.value}
-                  </p>
-                  <p className="flex items-center gap-2 text-lg sm:text-xl font-semibold">
-                    {item.title}
-                  </p>
-                </div>
- */
