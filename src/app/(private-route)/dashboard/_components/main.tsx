@@ -13,6 +13,7 @@ import useGetDashboardMetrics from "../_hooks/use-get-dashboard";
 import { dashboardMetricsIcon } from "@/constants/config";
 import OccupancyPieChart from "../../properties/_components/occupany-pie-chart";
 import BarGraph from "./bar-graph";
+import formatCurrency from "@/helpers/currency-formatter";
 
 export default function Main() {
   const currentUser = useGetCurrentUser();
@@ -120,7 +121,7 @@ export default function Main() {
               {dashbaoardMetrics?.metrics.map((category, outerIndex) => (
                 <section key={category.title}>
                   <h3 className="text-xl font-semibold flex items-center">
-                    <Dot /> {category.title}
+                    {category.title}
                   </h3>
                   <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 gap-8">
                     {category.items.map((item, index) => {
@@ -128,11 +129,11 @@ export default function Main() {
                       if (item.title === "Breakeven") return null;
                       return (
                         <div
-                          className={`border  rounded-lg p-4 bg-background flex flex-col items-center justify-center gap-3 ${item.title === "Profit" ? (item.value.toString().includes("-") ? "text-red-600" : "text-green-600") : ""}`}
+                          className={`border  rounded-lg p-4 bg-background flex flex-col items-center justify-center gap-3 ${item.title === "Income" ? (item.value.toString().includes("-") ? "text-red-600" : "text-green-600") : ""}`}
                           key={index}
                         >
                           <p className="text-2xl lg:text-3xl font-bold">
-                            {outerIndex !== 2 && "₹"} {item.value}
+                            {outerIndex !== 2 && "₹"} {outerIndex !== 2? formatCurrency(item.value) : item.value} {item.title === "Occupancy Rate" && "%"}
                           </p>
                           <div className={`flex items-center gap-2  `}>
                             <span className="text-2xl">

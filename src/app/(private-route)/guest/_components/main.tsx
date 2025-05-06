@@ -97,7 +97,7 @@ export default function Main() {
       }),
       columnHelper.accessor("username", {
         cell: (info) => (
-          <Link className="font-bold text-blue-500 hover:underline duration-200" href={`/guest/${info.row.original._id}`}>
+          <Link className="hover:underline " href={`/guest/${info.row.original._id}`}>
             {info.getValue()}
           </Link>
         ),
@@ -108,11 +108,11 @@ export default function Main() {
         header: "Total",
       }),
       columnHelper.accessor("paidAmount", {
-        cell: (info) => <p className="text-green-500">₹{info.getValue()}</p>,
+        cell: (info) => <p className="font-bold text-green-600">₹{info.getValue()}</p>,
         header: "Paid",
       }),
       columnHelper.accessor("pendingAmount", {
-        cell: (info) => <p className="text-red-500">₹{info.getValue()}</p>,
+        cell: (info) => <p className="font-bold text-red-500">₹{info.getValue()}</p>,
         header: "Dues",
       }),
       columnHelper.accessor("paymentStatus", {
@@ -128,7 +128,7 @@ export default function Main() {
             variant = "occupied";
           }
 
-          return <Badge variant={variant}>{status}</Badge>;
+          return <Badge variant={variant}>{status.charAt(0).toUpperCase() + status.slice(1)}</Badge>;
         },
         header: "Payment Status",
       }),

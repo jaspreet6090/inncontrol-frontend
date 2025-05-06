@@ -14,6 +14,7 @@ import { ArrowDown, LucidePlusCircle } from "lucide-react";
 import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 import AnimationLoader from "@/components/global/animation-loader";
 import { AddPropertySheet } from "../../properties/_components/add-property-sheet";
+import formatCurrency from "@/helpers/currency-formatter";
 
 export default function Main() {
   const { data: expenseMetrics, isLoading } = useGetExpenseMetrics();
@@ -43,7 +44,7 @@ export default function Main() {
             <div className="  border rounded-md shadow p-4 lg:p-6 flex flex-col gap-2">
               <span>All Categories</span>
               <p className="font-bold text-xl lg:text-3xl text-blue-600">
-                ₹ {expenseMetrics?.totalExpense}
+                ₹ {formatCurrency(expenseMetrics?.totalExpense)}
               </p>
               <p className="font-medium sm:text-lg  text-accent-foreground">
                 {expenseMetrics.month} Total Expenses
@@ -73,7 +74,7 @@ export default function Main() {
                   {cat.icon} {cat.categoryName}
                 </span>
                 <p className="font-bold text-xl lg:text-3xl">
-                  ₹ {cat.totalAmount}
+                  ₹ {formatCurrency(cat.totalAmount)}
                 </p>
                 <p className="font-medium text-lg  text-accent-foreground">
                   Total Expenses

@@ -13,7 +13,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
   console.log(currentUser.data);
   return (
     <>
-      <Header />
+      <Header  fullView={false}/>
       <div className="flex items-start ">
         {currentUser.data && <Aside />}
         <div className="flex-1">

@@ -97,23 +97,23 @@ export default function AllExpensesTable({
         header: "Actions",
         cell: (info) => (
           <TooltipProvider>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <ConfirmationDialog
-                  onConfirm={() => handleDeleteExpense(info.row.original._id)}
-                >
+            <Tooltip delayDuration={0}>
+              <ConfirmationDialog
+                onConfirm={() => handleDeleteExpense(info.row.original._id)}
+              >
+                <TooltipTrigger asChild>
                   <Button
                     variant="destructive"
                     className="text-sm"
-                    onClick={() => {
-                      // Handle delete action
+                    onClick={(e) => {
+                      e.stopPropagation();
                       console.log("Delete", info.row.original);
                     }}
                   >
                     <Trash2 />
                   </Button>
-                </ConfirmationDialog>
-              </TooltipTrigger>
+                </TooltipTrigger>
+              </ConfirmationDialog>
               <TooltipContent side="top" align="end">
                 <p className="text-xs">Delete this expense</p>
               </TooltipContent>
