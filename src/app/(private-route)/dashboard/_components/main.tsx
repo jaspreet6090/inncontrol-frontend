@@ -3,7 +3,7 @@
 import AnimationLoader from "@/components/global/animation-loader";
 import { Button } from "@/components/ui/button";
 import { useGetCurrentUser } from "@/hooks/use-get-current-user";
-import { Dot, LucidePlusCircle } from "lucide-react";
+import {  LucidePlusCircle } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { BsFillHouseHeartFill } from "react-icons/bs";
