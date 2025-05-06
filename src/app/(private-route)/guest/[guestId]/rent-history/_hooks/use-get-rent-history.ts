@@ -2,35 +2,30 @@ import request from "@/helpers/request";
 import { useQuery } from "@tanstack/react-query";
 
 type Data = {
-  _id: string;
-  useId: string;
-  assignedTenantId: string;
-  propertyId: {
-    _id: string;
+  data: {
     name: string;
+    rentHistory: TRentHistory[];
   };
-  amount: number;
-  type: string;
-  method: string;
-  date: Date;
-  note: string;
-  createdById: {
-    _id: string;
-    name: string;
-    email: string;
-  };
-  createdAt: string;
-  updatedAt: string;
+  totalPages: number;
+  currentPage: number;
 };
-export default function useGetRentHistory(guestId: string) {
+export default function useGetRentHistory(
+  guestId: string,
+  page: number,
+  limit: number
+) {
   return useQuery({
     queryKey: ["rent-history", guestId],
     queryFn: async () => {
-      const response = await request<ApiResponse<Data>>({
+      const response = await request<Data>({
         url: `transactions/active/${guestId}`,
+        params: {
+          page,
+          limit,
+        },
       });
 
-      return response.data;
+      return response;
     },
   });
 }
