@@ -8,9 +8,12 @@ import Loader from "@/components/global/loader";
 import NoData from "@/components/global/no-data";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { ArrowLeft } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 export default function Main({ guestId }: { guestId: string }) {
   const [page, setPage] = useState(1);
+  const router = useRouter();
 
   // Rent history
   const { data, isLoading } = useGetRentHistory(guestId, page, 10);
@@ -22,7 +25,7 @@ export default function Main({ guestId }: { guestId: string }) {
   const columns = useMemo(
     () => [
       columnHelper.accessor("createdAt", {
-        header: "Created At",
+        header: "Date",
         cell: (info) => new Date(info.getValue()).toLocaleDateString(),
       }),
       columnHelper.accessor("amount", {
@@ -35,7 +38,8 @@ export default function Main({ guestId }: { guestId: string }) {
       }),
       columnHelper.accessor("type", {
         header: "Type",
-        cell: (info) => info.getValue().charAt(0).toUpperCase() + info.getValue().slice(1),
+        cell: (info) =>
+          info.getValue().charAt(0).toUpperCase() + info.getValue().slice(1),
       }),
       columnHelper.accessor("method", {
         header: "Method",
@@ -74,7 +78,12 @@ export default function Main({ guestId }: { guestId: string }) {
   return (
     <main className=" container pb-16 pt-8">
       <section className="bg-background p-4 lg:p-8 border rounded-lg">
-        <h2>Rent History</h2>
+        <div className="flex item-center">
+          <Button variant={"ghost"} size={"icon"} onClick={() => router.back()}>
+            <ArrowLeft />
+          </Button>
+          <h2 className="ml-2">Rent History</h2>
+        </div>
         <p className="text-lg mt-6">
           Guest Name : <span className="font-semibold">{data.data.name}</span>
         </p>

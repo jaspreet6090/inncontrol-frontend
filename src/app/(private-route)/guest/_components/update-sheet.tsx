@@ -33,8 +33,8 @@ const UpdateSheet = ({ props, children, open, setOpen }: UpdateSheetProps) => {
   useEffect(() => {
     store.setGuestData({
       ...store.guestData,
-      pendingAmount: props?.pendingAmount,
-      paidAmount: props.pendingAmount,
+      pendingAmount: props?.pendingAmount || 0,
+      paidAmount: props.pendingAmount || 0,
       paymentMethod: props.paymentMethod,
     });
   }, [props, store.guestData.pendingAmount, store.guestData.paymentMethod]);

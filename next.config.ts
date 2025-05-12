@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
       {
         hostname: "ui-avatars.com",
       },
+      {
+        hostname: "res.cloudinary.com",
+      },
     ],
   },
 };

@@ -1,31 +1,61 @@
 // types/user.ts
- type SubscriptionPlan = "basic" | "premium" | "enterprise";
- type UserRole = "admin" | "user";
- type UserStatus = "active" | "pending" | "suspended" | "rejected";
- type SubscriptionStatus = "active" | "inactive" | "expired";
- type PaymentStatus = "paid" | "unpaid";
+type SubscriptionPlan = "basic" | "premium" | "enterprise";
+type UserRole = "admin" | "user";
+type UserStatus = "active" | "pending" | "suspended" | "rejected";
+type SubscriptionStatus = "active" | "inactive" | "expired";
+type PaymentStatus = "paid" | "unpaid";
 
- type Subscription = {
+type Subscription = {
   plan: SubscriptionPlan;
-  startDate: string; // Dates from APIs often come as strings
+  startDate: string;
   endDate: string;
   status: SubscriptionStatus;
   paymentStatus: PaymentStatus;
-}
+};
 
- type TUser = {
+type TUser = {
   _id: string;
-  profileImgUrl?: string;
   googleId?: string;
   phoneNumber?: string;
-  name?: string;
+  name: string;
   city?: string;
   state?: string;
   country?: string;
   email: string;
-  role: UserRole;
-  password?: string; // usually omitted on frontend
-  status: UserStatus;
+  role?: UserRole;
+  dateOfBirth?: string;
+  gender?: "Male" | "Female" | "Other";
+  tenantType?: "Student" | "Working" | "Other";
+  bloodGroup?: string;
+  courseYear?: string;
+  officeOrCollegeName?: string;
+  instituteId?: string;
+  govtIdNumber?: string;
+  permanentAddress?: string;
+  currentAddress?: string;
+  nationality?: string;
+  motherTongue?: string;
+  isOccupied?: boolean;
+  profileImgUrl: string;
+  guardianDetails?: {
+    fatherName?: string;
+    fatherContact?: string;
+    motherName?: string;
+    localGuardianName?: string;
+    localGuardianPhone?: string;
+    localGuardianAddress?: string;
+  };
+  verificationDocuments?: {
+    idFrontImageUrl?: string;
+    idBackImageUrl?: string;
+    agreementUrl?: string;
+  };
+  password?: string;
+  status?: UserStatus;
   subscription?: Subscription;
-  propertyId?: string | null;
-}
+  propertyId?: Types.ObjectId | null;
+  documentsUploadedAt?: Date;
+  createdAt?: Date;
+  updatedAt?: Date;
+  
+};

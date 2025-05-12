@@ -34,7 +34,7 @@ import ReactTable from "@/components/react-table/table";
 import { LeaveGuestDialog } from "./leave-guest";
 import { SentMailDialog } from "./sent-mail";
 import Link from "next/link";
-import { redirect } from "next/navigation";
+import {  useRouter } from "next/navigation";
 
 export default function Main() {
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
@@ -55,6 +55,7 @@ export default function Main() {
   const getUser = useGetCurrentUser();
   const propertyId = getUser?.data?.propertyId || "";
   const { data: floorsData } = useGuestGetProperty(propertyId);
+  const router = useRouter();
 
   const paymentStatusFilter = columnFilters.find(
     (f) => f.id === "paymentStatus"
@@ -97,7 +98,7 @@ export default function Main() {
       }),
       columnHelper.accessor("username", {
         cell: (info) => (
-          <Link className="hover:underline " href={`/guest/${info.row.original._id}`}>
+          <Link className="hover:underline " href={`/guest/${info.row.original.userId}`}>
             {info.getValue()}
           </Link>
         ),
@@ -159,7 +160,7 @@ export default function Main() {
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem className="cursor-pointer" onClick={() => {
-                  redirect(`/guest/${props.row.original._id}/rent-history`);
+                  router.push(`/guest/${props.row.original._id}/rent-history`);
                 }}>
                   Rent History
                 </DropdownMenuItem>
