@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-type GuestProfileImage = {
+type TImageType = {
   file: File | null;
   url: string;
 };
@@ -13,6 +13,8 @@ type GuardianDetails = {
   localGuardianPhone?: string;
   localGuardianAddress?: string;
 };
+
+export type TTenantType = "Student" | "Working" | "Other"; // Assuming it's defined like this
 
 export type TGuestData = {
   name?: string;
@@ -30,8 +32,11 @@ export type TGuestData = {
   currentAddress: string;
   nationality: string;
   motherTongue: string;
-  profileImage: GuestProfileImage;
+  profileImage: TImageType;
   guardianDetails?: GuardianDetails;
+  agreementFile: TImageType;
+  idFrontImageFile: TImageType;
+  idBackImageFile: TImageType;
 };
 
 type GuestStore = {
@@ -45,10 +50,8 @@ const initialGuestState: TGuestData = {
   email: "",
   phoneNumber: "",
   gender: undefined,
-  profileImage: {
-    file: null,
-    url: "",
-  },
+  dateOfBirth: undefined,
+  tenantType: undefined,
   bloodGroup: "",
   courseYear: "",
   officeOrCollegeName: "",
@@ -58,6 +61,22 @@ const initialGuestState: TGuestData = {
   currentAddress: "",
   nationality: "",
   motherTongue: "",
+  profileImage: {
+    file: null,
+    url: "",
+  },
+  idFrontImageFile: {
+    file: null,
+    url: "",
+  },
+  idBackImageFile: {
+    file: null,
+    url: "",
+  },
+  agreementFile: {
+    file: null,
+    url: "",
+  },
   guardianDetails: {
     fatherName: "",
     fatherContact: "",
@@ -70,6 +89,7 @@ const initialGuestState: TGuestData = {
 
 export const useGuestStore = create<GuestStore>((set) => ({
   guestData: initialGuestState,
+
   updateGuest: (updatedData) =>
     set((state) => ({
       guestData: {
@@ -83,7 +103,20 @@ export const useGuestStore = create<GuestStore>((set) => ({
           ...state.guestData.profileImage,
           ...updatedData.profileImage,
         },
+        agreementFile: {
+          ...state.guestData.agreementFile,
+          ...updatedData.agreementFile,
+        },
+        idFrontImageFile: {
+          ...state.guestData.idFrontImageFile,
+          ...updatedData.idFrontImageFile,
+        },
+        idBackImageFile: {
+          ...state.guestData.idBackImageFile,
+          ...updatedData.idBackImageFile,
+        },
       },
     })),
+
   resetGuest: () => set({ guestData: initialGuestState }),
 }));

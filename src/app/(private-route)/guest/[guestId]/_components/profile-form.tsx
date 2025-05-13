@@ -8,6 +8,7 @@ import RequiredStar from "@/components/ui/required-star";
 import { DatePicker } from "@/components/ui/date-picker";
 import { Button } from "@/components/ui/button";
 import { useUpdateProfile } from "../_hooks/use-update-guest";
+import useGetGuest from "../_hooks/use-get-guest";
 
 const profileTabs = [
   "Personal Details",
@@ -15,41 +16,38 @@ const profileTabs = [
   "Address Details",
   "Guardian Details",
 ];
-export default function ProfileForm({ guest }: { guest: TGuestUser }) {
+export default function ProfileForm({ guestId }: { guestId: string }) {
   const [activeTab, setActiveTab] = useState(0);
   const { guestData, updateGuest } = useGuestStore();
-  const updateProfile = useUpdateProfile(guest.user._id);
+  const { data: guest } = useGetGuest(guestId);
+
+  const updateProfile = useUpdateProfile(guestId);
 
   function setDataToStore() {
     updateGuest({
-      name: guest.user.name,
-      phoneNumber: guest.user.phoneNumber,
-      gender: guest.user.gender,
-      tenantType: guest.user.tenantType,
-      dateOfBirth: guest.user.dateOfBirth
-        ? new Date(guest.user.dateOfBirth)
+      name: guest?.user.name,
+      phoneNumber: guest?.user.phoneNumber,
+      gender: guest?.user.gender,
+      tenantType: guest?.user.tenantType,
+      dateOfBirth: guest?.user.dateOfBirth
+        ? new Date(guest?.user.dateOfBirth)
         : undefined,
-      bloodGroup: guest.user.bloodGroup,
-      courseYear: guest.user.courseYear ,
-      officeOrCollegeName: guest.user.officeOrCollegeName,
-      instituteId: guest.user.instituteId,
-      govtIdNumber: guest.user.govtIdNumber,
-      permanentAddress: guest.user.permanentAddress,
-      currentAddress: guest.user.currentAddress,
-      nationality: guest.user.nationality,
-      motherTongue: guest.user.motherTongue,
-      guardianDetails: guest.user.guardianDetails,
+      bloodGroup: guest?.user.bloodGroup,
+      courseYear: guest?.user.courseYear,
+      officeOrCollegeName: guest?.user.officeOrCollegeName,
+      instituteId: guest?.user.instituteId,
+      govtIdNumber: guest?.user.govtIdNumber,
+      permanentAddress: guest?.user.permanentAddress,
+      currentAddress: guest?.user.currentAddress,
+      nationality: guest?.user.nationality,
+      motherTongue: guest?.user.motherTongue,
+      guardianDetails: guest?.user.guardianDetails,
     });
   }
 
   useEffect(() => {
     setDataToStore();
   }, [guest]);
-
-  //   Course Year
-  // Office / College Name
-  // Office / Institute ID
-  // Govt. ID Number
 
   const academicFields = [
     {
@@ -174,7 +172,6 @@ export default function ProfileForm({ guest }: { guest: TGuestUser }) {
       required: true,
       placeholder: "Enter Local Guardian Address",
     },
-  
   ];
 
   return (
@@ -316,11 +313,7 @@ export default function ProfileForm({ guest }: { guest: TGuestUser }) {
               Date of Birth <RequiredStar />
             </Label>
             <DatePicker
-              initialDate={
-                guest.user.dateOfBirth
-                  ? new Date(guest.user.dateOfBirth)
-                  : undefined
-              }
+              initialDate={guestData.dateOfBirth}
               onDateChange={(date) => {
                 updateGuest({
                   dateOfBirth: date,
@@ -463,7 +456,10 @@ export default function ProfileForm({ guest }: { guest: TGuestUser }) {
                   required={field.required}
                   onChange={(e) =>
                     updateGuest({
-                      guardianDetails: { [field.id]: e.target.value },
+                      guardianDetails: {
+                        ...guestData.guardianDetails,
+                        [field.id]: e.target.value,
+                      },
                     })
                   }
                 />

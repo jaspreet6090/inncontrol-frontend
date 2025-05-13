@@ -11,6 +11,5 @@ export default async function Page({
 }) {
   const { guestId } = await params;
 
-  
   return <Main guestId={guestId} />;
 }

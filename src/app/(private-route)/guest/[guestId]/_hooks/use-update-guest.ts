@@ -12,7 +12,7 @@ const validator = z.object({
   bloodGroup: z.string().min(2).optional(),
   gender: z.enum(["Male", "Female", "Other"]).optional(),
   dateOfBirth: z.date().optional(),
-  tentantType: z.enum(["Student", "Working", "Other"]).optional(),
+  tenantType: z.enum(["Student", "Working", "Other"]).optional(),
   courseYear: z.string().optional(),
   officeOrCollegeName: z.string().min(1).optional(),
   instituteId: z.string().min(1).optional(),
@@ -21,14 +21,16 @@ const validator = z.object({
   currentAddress: z.string().min(1).optional(),
   nationality: z.string().min(1).optional(),
   motherTongue: z.string().min(1).optional(),
-  guardianDetails: z.object({
-    fatherName: z.string().min(1).optional(),
-    fatherContact: z.string().min(1).optional(),
-    motherName: z.string().min(1).optional(),
-    localGuardianName: z.string().min(1).optional(),
-    localGuardianPhone: z.string().min(1).optional(),
-    localGuardianAddress: z.string().min(1).optional(),
-  }),
+  guardianDetails: z
+    .object({
+      fatherName: z.string().optional(),
+      fatherContact: z.string().optional(),
+      motherName: z.string().optional(),
+      localGuardianName: z.string().optional(),
+      localGuardianPhone: z.string().optional(),
+      localGuardianAddress: z.string().optional(),
+    })
+    .optional(),
 });
 
 export const useUpdateProfile = (userId: string) => {
@@ -36,6 +38,7 @@ export const useUpdateProfile = (userId: string) => {
 
   return useMutation({
     mutationFn: async (data: TGuestData) => {
+      console.log(data);
       const validatedData = await validator.parseAsync(data);
 
       if (validatedData.dateOfBirth) {
@@ -59,7 +62,10 @@ export const useUpdateProfile = (userId: string) => {
       toast.success("Update Guest Details Succesfully");
       queryClient.refetchQueries({ queryKey: ["guest"] });
     },
-    onError: (error) => toast.error(parseError(error)),
+    onError: (error) => {
+      toast.dismiss();
+      toast.error(parseError(error));
+    },
   });
 };
 

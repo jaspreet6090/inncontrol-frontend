@@ -24,8 +24,8 @@ type TUser = {
   email: string;
   role?: UserRole;
   dateOfBirth?: string;
-  gender?: "Male" | "Female" | "Other";
-  tenantType?: "Student" | "Working" | "Other";
+  gender?: TGender;
+  tenantType?: TTenantType;
   bloodGroup?: string;
   courseYear?: string;
   officeOrCollegeName?: string;

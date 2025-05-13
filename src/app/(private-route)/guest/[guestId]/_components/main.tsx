@@ -225,7 +225,7 @@ export default function Main({ guestId }: { guestId: string }) {
       </section>
 
       <section className="section-style mt-8">
-        {selectedTab === "Profile" && <ProfileForm  guest={guest}/>}
+        {selectedTab === "Profile" && <ProfileForm  guestId={guestId}/>}
         {selectedTab === "Documents" && "Documents"}
         {selectedTab === "Transactions" && "Transactions"}
       </section>
