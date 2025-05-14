@@ -13,6 +13,7 @@ import NoData from "@/components/global/no-data";
 import { useGuestStore } from "../_hooks/use-guest-store";
 import { useUpdateProfileImage } from "../_hooks/use-update-guest";
 import ProfileForm from "./profile-form";
+import DocumentForm from "./document-form";
 
 export default function Main({ guestId }: { guestId: string }) {
   const [selectedTab, setSelectedTab] = useState("Profile");
@@ -226,7 +227,7 @@ export default function Main({ guestId }: { guestId: string }) {
 
       <section className="section-style mt-8">
         {selectedTab === "Profile" && <ProfileForm  guestId={guestId}/>}
-        {selectedTab === "Documents" && "Documents"}
+        {selectedTab === "Documents" && <DocumentForm guestId={guestId}/>}
         {selectedTab === "Transactions" && "Transactions"}
       </section>
     </main>

@@ -325,7 +325,7 @@ export default function ProfileForm({ guestId }: { guestId: string }) {
           <div className="col-span-full grid sm:grid-cols-2 gap-8  border-t mt-8 py-4">
             <Button
               title="Reset"
-              className="h-10 text-base"
+              className="h-10 text-base order-2 sm:order-1"
               variant="outline"
               onClick={(e) => {
                 e.preventDefault();
@@ -334,7 +334,11 @@ export default function ProfileForm({ guestId }: { guestId: string }) {
             >
               Reset
             </Button>
-            <Button title="Save" className="h-10 text-base" type="submit">
+            <Button
+              title="Save"
+              className="h-10 text-base sm:order-2  "
+              type="submit"
+            >
               Save
             </Button>
           </div>
@@ -367,10 +371,10 @@ export default function ProfileForm({ guestId }: { guestId: string }) {
               </div>
             );
           })}
-          <div className="col-span-full grid sm:grid-cols-2 gap-8 border-t mt-8 py-4">
+          <div className="col-span-full grid sm:grid-cols-2 gap-8  border-t mt-8 py-4">
             <Button
               title="Reset"
-              className="h-10 text-base"
+              className="h-10 text-base order-2 sm:order-1"
               variant="outline"
               onClick={(e) => {
                 e.preventDefault();
@@ -379,7 +383,31 @@ export default function ProfileForm({ guestId }: { guestId: string }) {
             >
               Reset
             </Button>
-            <Button title="Save" className="h-10 text-base" type="submit">
+            <Button
+              title="Save"
+              className="h-10 text-base sm:order-2  "
+              type="submit"
+            >
+              Save
+            </Button>
+          </div>
+          <div className="col-span-full grid sm:grid-cols-2 gap-8  border-t mt-8 py-4">
+            <Button
+              title="Reset"
+              className="h-10 text-base order-2 sm:order-1"
+              variant="outline"
+              onClick={(e) => {
+                e.preventDefault();
+                setDataToStore();
+              }}
+            >
+              Reset
+            </Button>
+            <Button
+              title="Save"
+              className="h-10 text-base sm:order-2  "
+              type="submit"
+            >
               Save
             </Button>
           </div>
@@ -413,10 +441,10 @@ export default function ProfileForm({ guestId }: { guestId: string }) {
               </div>
             );
           })}
-          <div className="col-span-full grid sm:grid-cols-2 gap-8 border-t mt-8 py-4">
+          <div className="col-span-full grid sm:grid-cols-2 gap-8  border-t mt-8 py-4">
             <Button
               title="Reset"
-              className="h-10 text-base"
+              className="h-10 text-base order-2 sm:order-1"
               variant="outline"
               onClick={(e) => {
                 e.preventDefault();
@@ -425,7 +453,11 @@ export default function ProfileForm({ guestId }: { guestId: string }) {
             >
               Reset
             </Button>
-            <Button title="Save" className="h-10 text-base" type="submit">
+            <Button
+              title="Save"
+              className="h-10 text-base sm:order-2  "
+              type="submit"
+            >
               Save
             </Button>
           </div>
@@ -466,10 +498,10 @@ export default function ProfileForm({ guestId }: { guestId: string }) {
               </div>
             );
           })}
-          <div className="col-span-full grid sm:grid-cols-2 gap-8 border-t mt-8 py-4">
+          <div className="col-span-full grid sm:grid-cols-2 gap-8  border-t mt-8 py-4">
             <Button
               title="Reset"
-              className="h-10 text-base"
+              className="h-10 text-base order-2 sm:order-1"
               variant="outline"
               onClick={(e) => {
                 e.preventDefault();
@@ -478,7 +510,11 @@ export default function ProfileForm({ guestId }: { guestId: string }) {
             >
               Reset
             </Button>
-            <Button title="Save" className="h-10 text-base" type="submit">
+            <Button
+              title="Save"
+              className="h-10 text-base sm:order-2  "
+              type="submit"
+            >
               Save
             </Button>
           </div>
