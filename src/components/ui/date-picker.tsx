@@ -22,6 +22,7 @@ interface DatePickerProps {
   maxDate?: Date;
   /** Callback when date is selected */
   onDateChange?: (date: Date) => void;
+  isDisabled?: boolean;
 }
 
 export function DatePicker({
@@ -29,6 +30,7 @@ export function DatePicker({
   minDate,
   maxDate = new Date(),
   onDateChange,
+  isDisabled,
 }: DatePickerProps): React.JSX.Element {
   const [date, setDate] = React.useState<Date | undefined>(initialDate);
   const [open, setOpen] = React.useState<boolean>(false);
@@ -47,13 +49,16 @@ export function DatePicker({
   };
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover open={open} onOpenChange={(e)=>{
+      if(!isDisabled) setOpen(e);
+    }} >
       <PopoverTrigger asChild>
         <Button
           variant="outline"
           className={cn(
             "w-full justify-start text-left font-normal",
-            !date && "text-muted-foreground"
+            !date && "text-muted-foreground",
+            isDisabled && "cursor-not-allowed"
           )}
           aria-label="Pick a date"
         >
@@ -66,7 +71,7 @@ export function DatePicker({
           mode="single"
           selected={date}
           onSelect={handleSelect}
-          disabled={(d: Date) =>
+          disabled={ (d: Date) =>
             (maxDate && d > maxDate) || (minDate && d < minDate) ? true : false
           }
         />

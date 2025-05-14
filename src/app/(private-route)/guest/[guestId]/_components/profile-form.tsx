@@ -9,6 +9,8 @@ import { DatePicker } from "@/components/ui/date-picker";
 import { Button } from "@/components/ui/button";
 import { useUpdateProfile } from "../_hooks/use-update-guest";
 import useGetGuest from "../_hooks/use-get-guest";
+import { Pencil, X } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const profileTabs = [
   "Personal Details",
@@ -18,6 +20,7 @@ const profileTabs = [
 ];
 export default function ProfileForm({ guestId }: { guestId: string }) {
   const [activeTab, setActiveTab] = useState(0);
+  const [editable, setEditable] = useState(false);
   const { guestData, updateGuest } = useGuestStore();
   const { data: guest } = useGetGuest(guestId);
 
@@ -116,13 +119,6 @@ export default function ProfileForm({ guestId }: { guestId: string }) {
     },
   ];
 
-  // fatherName?: string;
-  // fatherContact?: string;
-  // motherName?: string;
-  // localGuardianName?: string;
-  // localGuardianPhone?: string;
-  // localGuardianAddress?: string;
-
   const guardianFields = [
     {
       label: "Father Name",
@@ -176,7 +172,16 @@ export default function ProfileForm({ guestId }: { guestId: string }) {
 
   return (
     <div>
-      <h2>Profile</h2>
+      <div className="flex justify-between items-center mb-4">
+        <h2>Profile</h2>
+        <Button
+          className="sm:h-12  sm:text-base"
+          onClick={() => setEditable(!editable)}
+          variant={editable ? "destructive" : "outline"}
+        >
+          {editable ? <X /> : <Pencil />} {editable ? "Cancel" : "Edit"}
+        </Button>
+      </div>
       <div className="mt-4 col-span-full hidden sm:flex items-center gap-4">
         {profileTabs.map((tab, index) => {
           return (
@@ -198,6 +203,7 @@ export default function ProfileForm({ guestId }: { guestId: string }) {
             label: profileTabs[activeTab],
             value: profileTabs[activeTab],
           }}
+          isClearable={false}
           onChange={(value) => {
             if (value && "value" in value)
               setActiveTab(profileTabs.indexOf(value.value));
@@ -249,6 +255,8 @@ export default function ProfileForm({ guestId }: { guestId: string }) {
                 <Input
                   type={field.type}
                   id={field.id}
+                  readOnly={!editable}
+                  className={cn(!editable && "cursor-not-allowed")}
                   placeholder={field.placeholder}
                   value={field.value}
                   required={field.required}
@@ -296,6 +304,8 @@ export default function ProfileForm({ guestId }: { guestId: string }) {
                 {field.label} {field.required && <RequiredStar />}
               </Label>
               <ReactSelect
+                className={cn(!editable && "cursor-not-allowed")}
+                isDisabled={!editable}
                 required={field.required}
                 value={field.value}
                 options={field.options}
@@ -313,6 +323,7 @@ export default function ProfileForm({ guestId }: { guestId: string }) {
               Date of Birth <RequiredStar />
             </Label>
             <DatePicker
+              isDisabled={!editable}
               initialDate={guestData.dateOfBirth}
               onDateChange={(date) => {
                 updateGuest({
@@ -322,26 +333,28 @@ export default function ProfileForm({ guestId }: { guestId: string }) {
             />
           </div>
 
-          <div className="col-span-full grid sm:grid-cols-2 gap-8  border-t mt-8 py-4">
-            <Button
-              title="Reset"
-              className="h-10 text-base order-2 sm:order-1"
-              variant="outline"
-              onClick={(e) => {
-                e.preventDefault();
-                setDataToStore();
-              }}
-            >
-              Reset
-            </Button>
-            <Button
-              title="Save"
-              className="h-10 text-base sm:order-2  "
-              type="submit"
-            >
-              Save
-            </Button>
-          </div>
+          {editable && (
+            <div className="col-span-full grid sm:grid-cols-2 gap-8  border-t mt-8 py-4">
+              <Button
+                title="Reset"
+                className="h-10 text-base order-2 sm:order-1"
+                variant="outline"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setDataToStore();
+                }}
+              >
+                Reset
+              </Button>
+              <Button
+                title="Save"
+                className="h-10 text-base sm:order-2  "
+                type="submit"
+              >
+                Save
+              </Button>
+            </div>
+          )}
         </form>
       )}
       {/* Academic / Work Info */}
@@ -362,6 +375,8 @@ export default function ProfileForm({ guestId }: { guestId: string }) {
                 </Label>
                 <Input
                   type={field.type}
+                  readOnly={!editable}
+                  className={cn(!editable && "cursor-not-allowed")}
                   id={field.id}
                   placeholder={field.placeholder}
                   value={field.value}
@@ -371,46 +386,29 @@ export default function ProfileForm({ guestId }: { guestId: string }) {
               </div>
             );
           })}
-          <div className="col-span-full grid sm:grid-cols-2 gap-8  border-t mt-8 py-4">
-            <Button
-              title="Reset"
-              className="h-10 text-base order-2 sm:order-1"
-              variant="outline"
-              onClick={(e) => {
-                e.preventDefault();
-                setDataToStore();
-              }}
-            >
-              Reset
-            </Button>
-            <Button
-              title="Save"
-              className="h-10 text-base sm:order-2  "
-              type="submit"
-            >
-              Save
-            </Button>
-          </div>
-          <div className="col-span-full grid sm:grid-cols-2 gap-8  border-t mt-8 py-4">
-            <Button
-              title="Reset"
-              className="h-10 text-base order-2 sm:order-1"
-              variant="outline"
-              onClick={(e) => {
-                e.preventDefault();
-                setDataToStore();
-              }}
-            >
-              Reset
-            </Button>
-            <Button
-              title="Save"
-              className="h-10 text-base sm:order-2  "
-              type="submit"
-            >
-              Save
-            </Button>
-          </div>
+
+          {editable && (
+            <div className="col-span-full grid sm:grid-cols-2 gap-8  border-t mt-8 py-4">
+              <Button
+                title="Reset"
+                className="h-10 text-base order-2 sm:order-1"
+                variant="outline"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setDataToStore();
+                }}
+              >
+                Reset
+              </Button>
+              <Button
+                title="Save"
+                className="h-10 text-base sm:order-2  "
+                type="submit"
+              >
+                Save
+              </Button>
+            </div>
+          )}
         </form>
       )}
 
@@ -431,6 +429,8 @@ export default function ProfileForm({ guestId }: { guestId: string }) {
                   {field.label} {field.required && <RequiredStar />}
                 </Label>
                 <Input
+                  readOnly={!editable}
+                  className={cn(!editable && "cursor-not-allowed")}
                   type={field.type}
                   id={field.id}
                   placeholder={field.placeholder}
@@ -441,26 +441,28 @@ export default function ProfileForm({ guestId }: { guestId: string }) {
               </div>
             );
           })}
-          <div className="col-span-full grid sm:grid-cols-2 gap-8  border-t mt-8 py-4">
-            <Button
-              title="Reset"
-              className="h-10 text-base order-2 sm:order-1"
-              variant="outline"
-              onClick={(e) => {
-                e.preventDefault();
-                setDataToStore();
-              }}
-            >
-              Reset
-            </Button>
-            <Button
-              title="Save"
-              className="h-10 text-base sm:order-2  "
-              type="submit"
-            >
-              Save
-            </Button>
-          </div>
+          {editable && (
+            <div className="col-span-full grid sm:grid-cols-2 gap-8  border-t mt-8 py-4">
+              <Button
+                title="Reset"
+                className="h-10 text-base order-2 sm:order-1"
+                variant="outline"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setDataToStore();
+                }}
+              >
+                Reset
+              </Button>
+              <Button
+                title="Save"
+                className="h-10 text-base sm:order-2  "
+                type="submit"
+              >
+                Save
+              </Button>
+            </div>
+          )}
         </form>
       )}
 
@@ -481,6 +483,8 @@ export default function ProfileForm({ guestId }: { guestId: string }) {
                   {field.label} {field.required && <RequiredStar />}
                 </Label>
                 <Input
+                  readOnly={!editable}
+                  className={cn(!editable && "cursor-not-allowed")}
                   type={field.type}
                   id={field.id}
                   placeholder={field.placeholder}
@@ -498,26 +502,28 @@ export default function ProfileForm({ guestId }: { guestId: string }) {
               </div>
             );
           })}
-          <div className="col-span-full grid sm:grid-cols-2 gap-8  border-t mt-8 py-4">
-            <Button
-              title="Reset"
-              className="h-10 text-base order-2 sm:order-1"
-              variant="outline"
-              onClick={(e) => {
-                e.preventDefault();
-                setDataToStore();
-              }}
-            >
-              Reset
-            </Button>
-            <Button
-              title="Save"
-              className="h-10 text-base sm:order-2  "
-              type="submit"
-            >
-              Save
-            </Button>
-          </div>
+          {editable && (
+            <div className="col-span-full grid sm:grid-cols-2 gap-8  border-t mt-8 py-4">
+              <Button
+                title="Reset"
+                className="h-10 text-base order-2 sm:order-1"
+                variant="outline"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setDataToStore();
+                }}
+              >
+                Reset
+              </Button>
+              <Button
+                title="Save"
+                className="h-10 text-base sm:order-2  "
+                type="submit"
+              >
+                Save
+              </Button>
+            </div>
+          )}
         </form>
       )}
     </div>
