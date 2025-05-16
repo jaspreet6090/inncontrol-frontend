@@ -122,10 +122,8 @@ export default function Main({ guestId }: { guestId: string }) {
                   key={index}
                   className="flex flex-col space-y-1 border  rounded-md p-4"
                 >
-                  <p className="font-semibold text-gray-700 lg:text-lg">
-                    {key}
-                  </p>
-                  <p className="text-gray-500 text-base">{value}</p>
+                  <p className="font-semibold  lg:text-lg">{key}</p>
+                  <p className="text-base">{value}</p>
                 </div>
               ))}
             </div>
@@ -190,7 +188,8 @@ export default function Main({ guestId }: { guestId: string }) {
                           : "full"
                     }
                   >
-                    {value.status.charAt(0).toUpperCase() + value.status.slice(1)}
+                    {value.status.charAt(0).toUpperCase() +
+                      value.status.slice(1)}
                   </Badge>
                 </div>
               )
@@ -227,9 +226,9 @@ export default function Main({ guestId }: { guestId: string }) {
       </section>
 
       <section className="section-style mt-8">
-        {selectedTab === "Profile" && <ProfileForm  guestId={guestId}/>}
-        {selectedTab === "Documents" && <DocumentForm guestId={guestId}/>}
-        {selectedTab === "Transactions" && <Transactions guestId={guestId}/>}
+        {selectedTab === "Profile" && <ProfileForm guestId={guestId} />}
+        {selectedTab === "Documents" && <DocumentForm guestId={guestId} />}
+        {selectedTab === "Transactions" && <Transactions guestId={guestId} />}
       </section>
     </main>
   );
