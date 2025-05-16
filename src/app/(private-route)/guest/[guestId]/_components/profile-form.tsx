@@ -11,6 +11,7 @@ import { useUpdateProfile } from "../_hooks/use-update-guest";
 import useGetGuest from "../_hooks/use-get-guest";
 import { Pencil, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Textarea } from "@/components/ui/textarea";
 
 const profileTabs = [
   "Personal Details",
@@ -415,7 +416,7 @@ export default function ProfileForm({ guestId }: { guestId: string }) {
       {/* Address Info */}
       {activeTab === 2 && (
         <form
-          className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"
+          className="grid sm:grid-cols-2 gap-4"
           onSubmit={(e) => {
             e.preventDefault();
             if (updateProfile.isPending) return;
@@ -428,16 +429,34 @@ export default function ProfileForm({ guestId }: { guestId: string }) {
                 <Label className="mb-1.5" htmlFor={field.id}>
                   {field.label} {field.required && <RequiredStar />}
                 </Label>
-                <Input
-                  readOnly={!editable}
-                  className={cn(!editable && "cursor-not-allowed")}
-                  type={field.type}
-                  id={field.id}
-                  placeholder={field.placeholder}
-                  value={field.value}
-                  required={field.required}
-                  onChange={(e) => updateGuest({ [field.id]: e.target.value })}
-                />
+                {field.id === "currentAddress" ||
+                field.id === "permanentAddress" ? (
+                  <Textarea
+                    readOnly={!editable}
+                    className={cn(!editable && "cursor-not-allowed")}
+                    id={field.id}
+                    rows={8}
+                    placeholder={field.placeholder}
+                    value={field.value}
+                    required={field.required}
+                    onChange={(e) =>
+                      updateGuest({ [field.id]: e.target.value })
+                    }
+                  />
+                ) : (
+                  <Input
+                    readOnly={!editable}
+                    className={cn(!editable && "cursor-not-allowed")}
+                    type={field.type}
+                    id={field.id}
+                    placeholder={field.placeholder}
+                    value={field.value}
+                    required={field.required}
+                    onChange={(e) =>
+                      updateGuest({ [field.id]: e.target.value })
+                    }
+                  />
+                )}
               </div>
             );
           })}

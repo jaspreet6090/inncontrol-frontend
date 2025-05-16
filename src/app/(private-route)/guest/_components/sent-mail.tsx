@@ -19,6 +19,7 @@ interface LeaveGuestDialogProps {
   onOpenChange: (open: boolean) => void;
   email: string;
   onSuccess?: () => void;
+  userId: string;
 }
 
 export function SentMailDialog({
@@ -26,8 +27,9 @@ export function SentMailDialog({
   onOpenChange,
   email,
   onSuccess,
+  userId,
 }: LeaveGuestDialogProps) {
-  const { mutate: sendMail, isPending } = useSentEmail({ email });
+  const { mutate: sendMail, isPending } = useSentEmail({ email, userId });
 
   const handleConfirm = () => {
     sendMail(undefined, {

@@ -34,7 +34,7 @@ import ReactTable from "@/components/react-table/table";
 import { LeaveGuestDialog } from "./leave-guest";
 import { SentMailDialog } from "./sent-mail";
 import Link from "next/link";
-import {  useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 
 export default function Main() {
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
@@ -51,6 +51,7 @@ export default function Main() {
   const [mailDialogOpen, setMailDialogOpen] = useState(false);
   const [guestToLeave, setGuestToLeave] = useState<string | null>(null);
   const [guestToEmail, setGuestToEmail] = useState<string | null>(null);
+  const [guestId, setGuestId] = useState<string | null>(null);
 
   const getUser = useGetCurrentUser();
   const propertyId = getUser?.data?.propertyId || "";
@@ -74,7 +75,8 @@ export default function Main() {
     appliedSearchQuery
   );
 
-  const handleSentMail = useCallback((email: string) => {
+  const handleSentMail = useCallback((email: string, userId: string) => {
+    setGuestId(userId);
     setGuestToEmail(email);
     setMailDialogOpen(true);
   }, []);
@@ -98,7 +100,10 @@ export default function Main() {
       }),
       columnHelper.accessor("username", {
         cell: (info) => (
-          <Link className="hover:underline " href={`/guest/${info.row.original.userId}`}>
+          <Link
+            className="hover:underline "
+            href={`/guest/${info.row.original.userId}`}
+          >
             {info.getValue()}
           </Link>
         ),
@@ -109,11 +114,15 @@ export default function Main() {
         header: "Total",
       }),
       columnHelper.accessor("paidAmount", {
-        cell: (info) => <p className="font-bold text-green-600">₹{info.getValue()}</p>,
+        cell: (info) => (
+          <p className="font-bold text-green-600">₹{info.getValue()}</p>
+        ),
         header: "Paid",
       }),
       columnHelper.accessor("pendingAmount", {
-        cell: (info) => <p className="font-bold text-red-500">₹{info.getValue()}</p>,
+        cell: (info) => (
+          <p className="font-bold text-red-500">₹{info.getValue()}</p>
+        ),
         header: "Dues",
       }),
       columnHelper.accessor("paymentStatus", {
@@ -125,11 +134,15 @@ export default function Main() {
             variant = "available";
           } else if (status === "Pending") {
             variant = "full";
-          } else if (status === "partial") {
+          } else if (status === "Partial") {
             variant = "occupied";
           }
 
-          return <Badge variant={variant}>{status.charAt(0).toUpperCase() + status.slice(1)}</Badge>;
+          return (
+            <Badge variant={variant}>
+              {status.charAt(0).toUpperCase() + status.slice(1)}
+            </Badge>
+          );
         },
         header: "Payment Status",
       }),
@@ -159,9 +172,14 @@ export default function Main() {
                   Record Payment
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem className="cursor-pointer" onClick={() => {
-                  router.push(`/guest/${props.row.original._id}/rent-history`);
-                }}>
+                <DropdownMenuItem
+                  className="cursor-pointer"
+                  onClick={() => {
+                    router.push(
+                      `/guest/${props.row.original._id}/rent-history`
+                    );
+                  }}
+                >
                   Rent History
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
@@ -180,7 +198,12 @@ export default function Main() {
             <Button
               variant="ghost"
               className="cursor-pointer"
-              onClick={() => handleSentMail(props.row.original.email)}
+              onClick={() =>
+                handleSentMail(
+                  props.row.original.email,
+                  props.row.original.userId || ""
+                )
+              }
             >
               <LuBellPlus />
             </Button>
@@ -308,7 +331,7 @@ export default function Main() {
                   handleFloorChange(floor?._id || "");
                 }}
               >
-                <SelectTrigger className="w-full">
+                <SelectTrigger className="w-full border-accent-foreground/40">
                   <SelectValue placeholder="Floor" />
                 </SelectTrigger>
                 <SelectContent>
@@ -327,7 +350,7 @@ export default function Main() {
                 onValueChange={handleRoomChange}
                 disabled={!selectedFloorId}
               >
-                <SelectTrigger className="w-full">
+                <SelectTrigger className="w-full border-accent-foreground/40">
                   <SelectValue placeholder="Room" />
                 </SelectTrigger>
                 <SelectContent>
@@ -351,7 +374,7 @@ export default function Main() {
                   setPage(1);
                 }}
               >
-                <SelectTrigger className="w-full">
+                <SelectTrigger className="w-full border-accent-foreground/40">
                   <SelectValue placeholder="Status" />
                 </SelectTrigger>
                 <SelectContent>
@@ -409,6 +432,7 @@ export default function Main() {
       />
 
       <SentMailDialog
+        userId={guestId ?? ""}
         open={mailDialogOpen}
         onOpenChange={setMailDialogOpen}
         email={guestToEmail || ""}

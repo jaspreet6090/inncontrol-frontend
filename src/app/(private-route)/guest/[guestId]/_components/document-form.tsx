@@ -196,6 +196,7 @@ export default function DocumentForm({ guestId }: { guestId: string }) {
           {/* Save Button */}
           <Button
             title="Save"
+            disabled={useUpdateDocuments.isPending}
             className="h-10 text-base sm:order-2"
             type="submit"
           >

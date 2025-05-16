@@ -1,4 +1,4 @@
-type PaymentStatus = "Pending" | "Paid" | "partial";
+type PaymentStatus = "Pending" | "Paid" | "Partial";
 type PaymentMethod = "UPI" | "Online" | "Cash";
 
 type TGuestManagement = {
