@@ -15,11 +15,11 @@ import { useTheme } from "next-themes";
 import { Button } from "../ui/button";
 import { LuChevronDown, LuMenu, LuMoon, LuSun } from "react-icons/lu";
 import { Sheet, SheetClose, SheetContent, SheetTrigger } from "../ui/sheet";
-
 import { usePathname } from "next/navigation";
 import { navLinks } from "@/constants/config";
 import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 import Logout from "./logout";
+import Notifications from "../notifications";
 
 const themes = [
   {
@@ -118,6 +118,12 @@ export default function Header({ fullView = true }: { fullView?: boolean }) {
               </PopoverContent>
             </Popover>
           )}
+
+          {
+            isClient &&  !currentUser.isLoading && (
+              <Notifications />
+            )
+          }
 
           {!currentUser.data && view !== "small" && (
             <Button asChild>
