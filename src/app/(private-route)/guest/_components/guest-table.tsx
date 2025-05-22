@@ -17,7 +17,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import UpdateSheet from "./update-sheet";
-import useGetGuests from "../_hooks/use-get-guest";
+import useGetGuests from "../_hooks/use-get-active-guest";
 import useGuestGetProperty from "../_hooks/use-get-property";
 import {
   DropdownMenu,
@@ -75,6 +75,8 @@ export default function GuestTable() {
     appliedSearchQuery
   );
 
+
+  console.log("Guest Data", obj);
   const handleSentMail = useCallback((email: string, userId: string) => {
     setGuestId(userId);
     setGuestToEmail(email);

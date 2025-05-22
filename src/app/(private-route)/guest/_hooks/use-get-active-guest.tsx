@@ -19,7 +19,7 @@ interface Response {
   totalCount: number;
 }
 
-export default function useGetGuests(
+export default function useGetActiveGuests(
   propertyId: string,
   page: number,
   floorId?: string,
@@ -39,7 +39,7 @@ export default function useGetGuests(
     ],
     queryFn: async () => {
       const response = await request<Response>({
-        url: "/assigned-tenants/all",
+        url: "/assigned-tenants/active",
         params: {
           propertyId,
           page,
