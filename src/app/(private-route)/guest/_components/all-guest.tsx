@@ -5,6 +5,8 @@ import Loader from "@/components/global/loader";
 import { format } from "date-fns";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
+import getStayingSince from "@/helpers/get-staying-since-date";
+
 
 export default function AllGuest() {
   const { data, isLoading, fetchNextPage, isFetchingNextPage, hasNextPage } =
@@ -51,12 +53,12 @@ export default function AllGuest() {
                       },
                       {
                         title: "Staying Since",
-                        value: "",
+                        value: getStayingSince(guest.dateOfJoining),
                       },
                       {
                         title: "Total Due",
                         value: `₹ ${guest.totalDue}`,
-                      }
+                      },
                     ].map(({ title, value }) => (
                       <div key={title} className="flex items-center gap-2">
                         <p className="text-muted-foreground text-xs shrink-0">

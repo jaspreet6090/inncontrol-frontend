@@ -4,9 +4,9 @@ type VerificationType = {
   notes: string;
 };
 
-type TGender = 'Male' | 'Female' | 'Other'
-type  TTenantType = 'Student' | 'Working' | 'Other'
- type NewUserType = TUser & {
+type TGender = "Male" | "Female" | "Other";
+type TTenantType = "Student" | "Working" | "Other";
+type NewUserType = TUser & {
   verifications: {
     rentingTerms: VerificationType;
     idVerification: VerificationType;
@@ -17,13 +17,13 @@ type  TTenantType = 'Student' | 'Working' | 'Other'
 
 type TGuestUser = {
   user: NewUserType;
-  rentDetails?: {
+  rentalDetails: {
     fullName: string;
     fixedMonthlyRent: number;
     addRentOn: string;
     securityDeposit: number;
     roomNumber: string;
-    dateOfJoining?: string;
+    dateOfJoining: string;
     moveOutDate?: string;
     noticePeriodDays: string;
     agreementPeriodMonths: string;

@@ -15,6 +15,8 @@ import { useUpdateProfileImage } from "../_hooks/use-update-guest";
 import ProfileForm from "./profile-form";
 import DocumentForm from "./document-form";
 import Transactions from "./transactions";
+import { format } from "date-fns";
+import getStayingSince from "@/helpers/get-staying-since-date";
 
 export default function Main({ guestId }: { guestId: string }) {
   const [selectedTab, setSelectedTab] = useState("Profile");
@@ -28,6 +30,8 @@ export default function Main({ guestId }: { guestId: string }) {
 
   if (isLoading) return <Loader />;
   else if (!guest) return <NoData />;
+
+  console.log("Guest Data", guest);
 
   const profileData = [
     {
@@ -45,29 +49,29 @@ export default function Main({ guestId }: { guestId: string }) {
 
     {
       key: "Date of Joining",
-      value: guest.rentDetails?.dateOfJoining
-        ? guest.rentDetails.dateOfJoining
+      value: guest.rentalDetails?.dateOfJoining
+        ? format(guest.rentalDetails.dateOfJoining, "dd-MM-yyyy")
         : "N/A",
     },
     {
       key: "Staying Since",
-      value: "N/A",
+      value: guest.rentalDetails?.dateOfJoining
+        ? getStayingSince(guest.rentalDetails.dateOfJoining)
+        : "N/A",
     },
     {
       key: "Move Out Date",
-      value: guest.rentDetails?.moveOutDate
-        ? guest.rentDetails.moveOutDate
+      value: guest.rentalDetails?.moveOutDate
+        ? guest.rentalDetails.moveOutDate
         : "N/A",
     },
     {
-      key: "Rent Amount",
-      value: guest.rentDetails?.fixedMonthlyRent
-        ? guest.rentDetails.fixedMonthlyRent
-        : "N/A",
+      key: "Agreement Period",
+      value: `${guest.rentalDetails?.agreementPeriodMonths} months`,
     },
     {
-      key: "Food",
-      value: "N/A",
+      key: "Notice Period",
+      value: `${guest.rentalDetails?.noticePeriodDays} days`,
     },
   ];
 
@@ -134,19 +138,15 @@ export default function Main({ guestId }: { guestId: string }) {
       <section className="section-style mt-8 grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="border rounded-md p-4">
           <h3 className="text-xl font-semibold">Financial Summary</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2  gap-4 mt-4">
             {[
               {
                 key: "Total Rent",
-                value: "₹1000",
+                value: `₹ ${guest.rentalDetails?.fixedMonthlyRent}`,
               },
               {
-                key: "Total Expenses",
-                value: "₹1000",
-              },
-              {
-                key: "Total Payments",
-                value: "₹1000",
+                key: "Security Deposit",
+                value: `₹ ${guest.rentalDetails?.securityDeposit}`,
               },
             ].map(({ key, value }, index) => (
               <div
