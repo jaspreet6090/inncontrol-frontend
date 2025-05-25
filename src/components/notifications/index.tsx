@@ -1,4 +1,5 @@
-import { BellDot, BellIcon } from "lucide-react";
+"use client";
+import {  BellIcon } from "lucide-react";
 import {
   Sheet,
   SheetContent,
@@ -8,35 +9,109 @@ import {
 } from "../ui/sheet";
 import { MdMoney } from "react-icons/md";
 import { Button } from "../ui/button";
+import useGetNotification from "./_hooks/use-get-notifications";
+import Loader from "../global/loader";
+import { notificationIcons } from "@/constants/notification-types-icons";
+import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
+import request from "@/helpers/request";
+import { useRouter } from "next/navigation";
 
 export default function Notifications() {
-  const notifications = new Array(10).fill(0);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const router = useRouter();
+
+  const {
+    data: notifications,
+    isLoading,
+    hasNextPage,
+    fetchNextPage,
+    isFetchingNextPage,
+    refetch,
+  } = useGetNotification();
+  // const notifications = new Array(10).fill(0);
+
+  const allNotifications = notifications?.pages.flatMap((page) => page.data);
+
+  const markReadNotification = useMutation({
+    mutationFn: async (_id: string) => {
+      return await request({
+        method: "PATCH",
+        url: `/update/notifications/${_id}/read`,
+      });
+    },
+    onSuccess: () => {
+      refetch();
+    },
+  });
+
   return (
-    <Sheet>
+    <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
       <SheetTrigger asChild className="cursor-pointer">
-    <Button variant="ghost" size={"icon"} > {notifications.length > 0 ? <BellDot className="size-6"/> : <BellIcon className="size-6"/>}</Button>
+        <Button variant="ghost" size={"icon"} className="relative">
+          {" "}
+          <BellIcon className="size-6" />
+          {allNotifications &&
+            allNotifications?.filter((n) => !n.read).length > 0 && (
+              <div className="absolute top-1 right-1 h-2 w-2 bg-red-500 rounded-full"></div>
+            )}
+        </Button>
       </SheetTrigger>
       <SheetContent className="p-4">
         <SheetHeader>
           <SheetTitle>Notifications</SheetTitle>
         </SheetHeader>
         <div className="overflow-y-auto px-4 space-y-4">
-          {notifications.map(() => (
-            <div key={Math.random()} className="flex gap-2 items-start border-b pb-4">
-              <MdMoney className="flex-shrink-0 size-6"/>
-              <div className="">
-                <p className="font-semibold">Notification Title</p>
-                <p className="text-muted-foreground  text-xs">
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit. Iusto
-                  assumenda quisquam nobis laboriosam voluptatem repellendus
-                  amet blanditiis non fuga expedita?
-                </p>
-              </div>
+          {isLoading ? (
+            <Loader />
+          ) : (
+            <>
+              {allNotifications &&
+                allNotifications.map((notification) => {
+                  const { icon: Icon, color } = notificationIcons[
+                    notification.type as NotificationType
+                  ] || {
+                    icon: MdMoney,
+                    color: "text-gray-400",
+                  };
+                  return (
+                    <div
+                      onClick={async () => {
+                        if (markReadNotification.isPending) return;
+                        if (!notification.read) {
+                          await markReadNotification.mutate(notification._id);
+                        }
+                        if (notification.tenantId) {
+                          setSheetOpen(false);
+                          return router.push(`/guest/${notification.tenantId}`);
+                        }
+                      }}
+                      key={notification._id}
+                      className={`flex gap-2 items-start border-b p-2 rounded-md  cursor-pointer ${!notification.read ? "bg-muted" : ""}`}
+                    >
+                      <Icon className={`size-6 shrink-0 ${color}`} />
+                      <div className="">
+                        <p className={`font-semibold `}>{notification.title}</p>
+                        <p className="text-muted-foreground  text-xs">
+                          {notification.message}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+            </>
+          )}
+
+          {hasNextPage && (
+            <div className="flex justify-center">
+              <Button
+                onClick={() => fetchNextPage()}
+                disabled={isFetchingNextPage}
+              >
+                {isFetchingNextPage ? "Loading more..." : "Load More"}
+              </Button>
             </div>
-          ))}
-
-
-          <Button className="mx-auto block">Load More</Button>
+          )}
         </div>
       </SheetContent>
     </Sheet>
