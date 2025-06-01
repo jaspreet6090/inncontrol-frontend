@@ -6,23 +6,81 @@ import { format } from "date-fns";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import getStayingSince from "@/helpers/get-staying-since-date";
-
+import { Input } from "@/components/ui/input";
+import { Search } from "lucide-react";
+import { useEffect, useState } from "react";
 
 export default function AllGuest() {
-  const { data, isLoading, fetchNextPage, isFetchingNextPage, hasNextPage } =
-    useGetAllGuests();
+  const [searchQuery, setSearchQuery] = useState("");
+  const {
+    data,
+    isLoading,
+    fetchNextPage,
+    isFetchingNextPage,
+    hasNextPage,
+    refetch,
+  } = useGetAllGuests(searchQuery);
+
+  const handleSearch = () => {
+    if (isLoading) return;
+    refetch();
+  };
+
+  const allGuests = data?.pages.flatMap((page) => page.data);
+
+  useEffect(() => {
+    if (searchQuery.length === 0) {
+      refetch();
+    }
+  }, [searchQuery]);
+
   return (
     <section className="section-style">
-      <h2>All Guests</h2>
+      <div className="flex justify-between items-center flex-wrap">
+        <h2>All Guests</h2>
+        <div className="flex  relative  ">
+          <Search
+            className="absolute left-1 top-2 text-muted-foreground  "
+            size={20}
+          />
+          <Input
+            placeholder="Search Guest"
+            className="pl-8  pr-24 lg:min-w-[450px]"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") handleSearch();
+            }}
+          />
+          <button
+            onClick={handleSearch}
+            disabled={searchQuery.length === 0}
+            className={`cursor-pointer absolute right-0 text-sm bg-accent-foreground text-accent h-full px-4 rounded-r-lg   ${searchQuery.length === 0 ? "opacity-50 cursor-not-allowed" : ""}`}
+          >
+            Search
+          </button>
+        </div>
+      </div>
 
       {isLoading ? (
         <Loader />
       ) : (
-        data && (
+        allGuests && (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 mt-8">
-            {data.pages
-              .flatMap((page) => page.data)
-              .map((guest, index) => (
+            {allGuests.length === 0 ? (
+              <div className="flex flex-col gap-2 border rounded-lg p-4 col-span-full text-center text-muted-foreground">
+                <p>No Guest Found :(</p>
+                <p>Change Search Query</p>
+
+                <Button
+                  onClick={() => setSearchQuery("")}
+                  className="block mx-auto"
+                >
+                  Clear Search
+                </Button>
+              </div>
+            ) : (
+              allGuests.map((guest, index) => (
                 <Link
                   href={"/guest/" + guest.userId}
                   className="border rounded-lg flex items-center p-2 gap-2 hover:scale-105 transition-all hover:border-accent-foreground"
@@ -72,7 +130,8 @@ export default function AllGuest() {
                     ))}
                   </div>
                 </Link>
-              ))}
+              ))
+            )}
 
             {hasNextPage && (
               <div className="flex items-center justify-center col-span-full">

@@ -5,7 +5,6 @@ import {
   notFound,
   useParams,
   useRouter,
-  useSearchParams,
 } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
@@ -32,7 +31,6 @@ import { toast } from "sonner";
 
 export default function Main({ floorId }: { floorId: string }) {
   const [rentType, setRentType] = React.useState<string>("All");
-  const params = useSearchParams();
   const { propertyId } = useParams(); // type: string | string[] | undefined
 
   const safePropertyId = Array.isArray(propertyId)
