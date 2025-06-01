@@ -12,6 +12,11 @@ type SigninState = {
   password: string;
 };
 
+type ForgotPasswordState = {
+  email: string;
+  newPassword: string;
+};
+
 type AuthState = {
   signup: SignupState;
   resetSignup: () => void;
@@ -21,13 +26,16 @@ type AuthState = {
   resetSignin: () => void;
   setSignin: (signin: SigninState) => void;
 
+  forgotPassword: ForgotPasswordState;
+  resetForgotPassword: () => void;
+  setForgotPassword: (forgotPassword: ForgotPasswordState) => void;
+
   otp: string[];
   setOtpDigit: (index: number, value: string) => void;
   resetOtp: () => void;
 };
 
-export const useAuthStore = create<AuthState>()(
-  (set) => ({
+export const useAuthStore = create<AuthState>()((set) => ({
   signup: {
     name: "",
     email: "",
@@ -58,6 +66,18 @@ export const useAuthStore = create<AuthState>()(
       },
     }),
 
+  forgotPassword: {
+    email: "",
+    newPassword: "",
+  },
+  setForgotPassword: (forgotPassword) => set({ forgotPassword }),
+  resetForgotPassword: () =>
+    set({
+      forgotPassword: {
+        email: "",
+        newPassword: "",
+      },
+    }),
   otp: Array(6).fill(""),
   setOtpDigit: (index, value) =>
     set((state) => {

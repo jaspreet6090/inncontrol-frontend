@@ -12,7 +12,6 @@ export default function VerifyOTP() {
 
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
-  console.log(useAuthStore.getState().signup.email);
   const handleChange = (index: number, value: string) => {
     if (/^\d?$/.test(value)) {
       setOtpDigit(index, value);
