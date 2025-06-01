@@ -1,7 +1,12 @@
 "use client";
 import Loader from "@/components/global/loader";
 import useGetFloor from "../_hooks/use-get-floor";
-import { notFound, useRouter } from "next/navigation";
+import {
+  notFound,
+  useParams,
+  useRouter,
+  useSearchParams,
+} from "next/navigation";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { ArrowLeft, PlusCircleIcon } from "lucide-react";
@@ -21,9 +26,19 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { MdBed } from "react-icons/md";
+import useGetProperty from "@/app/(private-route)/properties/_hooks/use-get-property";
+import ReactSelect from "@/components/ui/react-select";
+import { toast } from "sonner";
 
 export default function Main({ floorId }: { floorId: string }) {
   const [rentType, setRentType] = React.useState<string>("All");
+  const params = useSearchParams();
+  const { propertyId } = useParams(); // type: string | string[] | undefined
+
+  const safePropertyId = Array.isArray(propertyId)
+    ? propertyId[0]
+    : (propertyId ?? "");
+  const { data: property } = useGetProperty(safePropertyId);
   const { data, isLoading } = useGetFloor(floorId);
   const { data: rooms, isLoading: roomsLoading } = useGetRooms(floorId);
 
@@ -37,14 +52,37 @@ export default function Main({ floorId }: { floorId: string }) {
     <main className="container pb-16 pt-8">
       {/* Floor Detail */}
       <div className="bg-background p-4 lg:p-8 rounded-lg grid lg:grid-cols-2 items-start">
-        <div className="flex items-start gap-2">
+        <div className="flex items-center gap-2 col-span-full">
           <Button variant="ghost" size={"icon"} onClick={() => router.back()}>
             <ArrowLeft />
           </Button>
           <div className="">
             <h2>{data.floorName}</h2>
           </div>
-          {/* <Badge variant={"outline"}>{data?.property.type}</Badge> */}
+          <div className="ml-auto">
+            <span className="text-muted-foreground text-xs">Change Floor :</span>
+            <ReactSelect
+              isClearable={false}
+              options={property?.floors.map((floor) => ({
+                label: floor.floorName,
+                value: floor._id,
+              }))}
+              value={{
+                label: data.floorName,
+                value: data._id,
+              }}
+              onChange={(selected) => {
+                if (selected && "value" in selected) {
+                  toast.info(`Redirecting to ${selected.label}...`,{
+                    duration: 500
+                  });
+                  router.push(
+                    `/properties/${propertyId}/floor/${selected.value}`
+                  );
+                }
+              }}
+            />
+          </div>
         </div>
 
         <Divider />
@@ -182,7 +220,7 @@ export default function Main({ floorId }: { floorId: string }) {
                         className="flex items-center gap-2 border-b pb-2"
                       >
                         <span>{item.key}:</span>
-                        {item.key === 'Room Type' ? (
+                        {item.key === "Room Type" ? (
                           <Badge className="text-sm">{item.value}</Badge>
                         ) : (
                           <span className="font-semibold">{item.value}</span>

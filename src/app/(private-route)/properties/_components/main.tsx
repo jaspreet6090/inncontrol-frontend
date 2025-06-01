@@ -105,7 +105,7 @@ export default function Main() {
                         key={i}
                         className="border rounded flex gap-4 items-center p-2"
                       >
-                        <span>{item.key} :</span>
+                        <span>{item.key}</span>
                         <span className="font-semibold">{item.value}</span>
                       </div>
                     ))}
