@@ -26,7 +26,10 @@ export const useSetNewPassword = () => {
       return request({
         url: "auth/password/verify-otp",
         method: "POST",
-        data,
+        data: {
+          ...data,
+          otp: data.otp.join(""),
+        },
       });
     },
     onMutate: () => toast.loading("Please wait"),

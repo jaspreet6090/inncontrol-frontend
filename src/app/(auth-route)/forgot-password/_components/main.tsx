@@ -17,9 +17,11 @@ import {
   useSetNewPassword,
 } from "../../_hooks/use-forgot-password";
 import { useRef, useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
 
 export default function Main() {
   const [step, setStep] = useState(0);
+  const [seePassword, setSeePassword] = useState(false);
   const sendOtp = useSendForgotOtp(setStep);
   const setNewPassword = useSetNewPassword();
   const { forgotPassword, setForgotPassword, otp, setOtpDigit } =
@@ -82,6 +84,7 @@ export default function Main() {
               <div className="flex flex-col space-y-1.5">
                 <Label htmlFor="email">Email</Label>
                 <Input
+                  disabled={step === 1}
                   id="email"
                   type="email"
                   value={forgotPassword.email}
@@ -95,25 +98,56 @@ export default function Main() {
               </div>
 
               {step === 1 && (
-                <div className="flex flex-col space-y-1.5">
-                  <Label htmlFor="otp">OTP</Label>
-                  <div className="flex justify-center gap-2">
-                    {otp.map((digit, i) => (
-                      <Input
-                        key={i}
-                        ref={(el) => {
-                          inputRefs.current[i] = el;
-                        }}
-                        type="text"
-                        maxLength={1}
-                        value={digit}
-                        onChange={(e) => handleChange(i, e.target.value)}
-                        onKeyDown={(e) => handleKeyDown(e, i)}
-                        className="w-12 h-12 text-center text-lg border rounded-md focus:outline-none"
-                      />
-                    ))}
+                <>
+                  <div className="flex flex-col space-y-1.5">
+                    <Label htmlFor="otp">OTP</Label>
+                    <div className="flex justify-center gap-2">
+                      {otp.map((digit, i) => (
+                        <Input
+                          key={i}
+                          ref={(el) => {
+                            inputRefs.current[i] = el;
+                          }}
+                          type="text"
+                          maxLength={1}
+                          value={digit}
+                          onChange={(e) => handleChange(i, e.target.value)}
+                          onKeyDown={(e) => handleKeyDown(e, i)}
+                          className="w-12 h-12 text-center text-lg border rounded-md focus:outline-none"
+                        />
+                      ))}
+                    </div>
                   </div>
-                </div>
+                  <div className="flex flex-col space-y-1.5">
+                    <Label htmlFor="newPassword">New Password</Label>
+                    <div className="relative">
+                      <Input
+                      id="newPassword"
+                      type={seePassword ? "text" : "password"}
+                      placeholder="Enter new password"
+                      value={forgotPassword.newPassword}
+                      onChange={(e) =>
+                        setForgotPassword({
+                          ...forgotPassword,
+                          newPassword: e.target.value,
+                        })
+                      }
+                    />
+                    <Button
+                      type="button"
+                      variant={"ghost"}
+                      className="absolute top-0 right-0"
+                      onClick={() => setSeePassword(!seePassword)}
+                    >
+                      {seePassword ? (
+                        <Eye className="w-4 h-4" />
+                      ) : (
+                        <EyeOff className="w-4 h-4" />
+                      )}
+                    </Button>
+                    </div>
+                  </div>
+                </>
               )}
               {/* <div className="flex flex-col space-y-1.5">
                 <Label htmlFor="password">Password</Label>

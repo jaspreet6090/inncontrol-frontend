@@ -169,7 +169,7 @@ export default function Header({ fullView = true }: { fullView?: boolean }) {
                     height={28}
                     className="size-7 rounded-full object-cover object-center"
                   />
-                  <p className="text-sm">
+                  <p className="text-sm break-all">
                     {currentUser.data.name
                       ? currentUser.data.name
                       : currentUser.data.email}
