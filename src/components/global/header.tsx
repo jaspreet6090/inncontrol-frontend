@@ -120,7 +120,7 @@ export default function Header({ fullView = true }: { fullView?: boolean }) {
           )}
 
           {
-            isClient &&  !currentUser.isLoading && (
+            isClient &&  !currentUser.isLoading  && currentUser.data && (
               <Notifications />
             )
           }

@@ -32,7 +32,7 @@ export default function AllGuest() {
     if (searchQuery.length === 0) {
       refetch();
     }
-  }, [searchQuery]);
+  }, [searchQuery, refetch]);
 
   return (
     <section className="section-style">

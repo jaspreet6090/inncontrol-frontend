@@ -96,7 +96,7 @@ export default function Main() {
         },
       }),
     ];
-  }, []) as ColumnDef<TFinance>[];
+  }, [handleDeleteEntry]) as ColumnDef<TFinance>[];
 
   const allEntries = entries?.pages.flatMap((page) => page.entries) || [];
   return (

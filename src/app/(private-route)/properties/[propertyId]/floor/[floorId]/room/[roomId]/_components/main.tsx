@@ -6,7 +6,7 @@ import useGetRooms from "../_hooks/use-get-room";
 import { notFound, useRouter } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Dot } from "lucide-react";
+import { ArrowLeft} from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import Divider from "@/components/ui/divider";
 import React from "react";
@@ -56,8 +56,8 @@ export default function Main({
               )}
             </p>
           </div>
-          <Dot />
-          <Badge variant={"outline"}>
+         
+          <Badge variant={"outline"} className="ml-auto">
             {roomDetails.rentType === "shared" ? "Shared" : "Private"}
           </Badge>
         </div>

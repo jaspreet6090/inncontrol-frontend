@@ -4,6 +4,7 @@ type TPropertyType = "Hostel" | "Flat" | "Pg";
 type TProperty = {
   _id?: string;
   name: string;
+  description?: string;
   address?: string;
   pincode?: string;
   city?: string;
@@ -13,4 +14,10 @@ type TProperty = {
   type: PropertyType;
   createdBy: string;
   createdAt?: string;
+  maintenance?: {
+    isOngoing: boolean;
+    description?: string;
+    startDate?: Date;
+    endDate?: Date;
+  };
 };

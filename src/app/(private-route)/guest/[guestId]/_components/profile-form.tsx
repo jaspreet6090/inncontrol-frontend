@@ -51,7 +51,7 @@ export default function ProfileForm({ guestId }: { guestId: string }) {
 
   useEffect(() => {
     setDataToStore();
-  }, [guest]);
+  }, [guest, setDataToStore]);
 
   const academicFields = [
     {

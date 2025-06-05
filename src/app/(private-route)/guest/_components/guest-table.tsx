@@ -213,7 +213,7 @@ export default function GuestTable() {
         ),
       }),
     ],
-    [columnHelper, handleSentMail]
+    [columnHelper, handleSentMail, router]
   ) as ColumnDef<TGuestManagement>[];
 
   const floorOptions = useMemo(() => {

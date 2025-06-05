@@ -1,7 +1,7 @@
 "use client";
 import { Button } from "@/components/ui/button";
 import useGetProperty from "../../_hooks/use-get-property";
-import { ArrowLeft, Dot, PlusCircle } from "lucide-react";
+import { ArrowLeft, PlusCircle } from "lucide-react";
 import Link from "next/link";
 import Divider from "@/components/ui/divider";
 import { Badge } from "@/components/ui/badge";
@@ -9,8 +9,19 @@ import AddFloorDialog from "./add-floor-dialog";
 import Loader from "@/components/global/loader";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import {
+  Popover,
+  PopoverTrigger,
+  PopoverContent,
+} from "@/components/ui/popover";
+import { BsThreeDotsVertical } from "react-icons/bs";
+import { useState } from "react";
+import EditFloorDialog from "./edit-room-dialog";
 
 export default function Main({ propertyId }: { propertyId: string }) {
+  const [openPopoverFloorId, setOpenPopoverFloorId] = useState<string | null>(
+    null
+  );
   const { data, isLoading } = useGetProperty(propertyId);
   const router = useRouter();
   if (isLoading) return <Loader />;
@@ -27,24 +38,10 @@ export default function Main({ propertyId }: { propertyId: string }) {
             <h2>{data?.property.name}</h2>
             <p className="text-muted-foreground">{data?.property.location}</p>
           </div>
-          <Dot />
-          <Badge variant={"outline"}>{data?.property.type}</Badge>
         </div>
 
-        <Badge
-          className={`ml-auto px-4 py-1 w-fit font-semibold rounded text-sm `}
-          variant={
-            data?.property.status === "active"
-              ? "available"
-              : data?.property.status === "pending"
-              ? "occupied"
-              : "full"
-          }
-        >
-          <span>
-            {data?.property.status.charAt(0).toUpperCase() +
-              data?.property.status.slice(1)}
-          </span>
+        <Badge className="ml-auto text-base" variant={"outline"}>
+          {data?.property.type}
         </Badge>
 
         <Divider />
@@ -76,38 +73,68 @@ export default function Main({ propertyId }: { propertyId: string }) {
 
         <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4  gap-8">
           {data?.floors.map((floor) => (
-            <Link
+            <div
               key={floor._id}
-              href={`/properties/${propertyId}/floor/${floor._id}`}
-              className="block border rounded-md p-4 shadow hover:scale-105  duration-300"
+              className="relative hover:scale-105 border rounded-md p-4 shadow   duration-300 "
             >
-              <Image
-                src={"/placeholders/property.png"}
-                width={1000}
-                height={1000}
-                alt={String(floor._id)}
-                className="w-full h-36 object-cover rounded-md  border"
-              />
+              <Link href={`/properties/${propertyId}/floor/${floor._id}`}>
+                <Image
+                  src={"/placeholders/property.png"}
+                  width={1000}
+                  height={1000}
+                  alt={String(floor._id)}
+                  className="w-full h-36 object-cover rounded-md  border"
+                />
 
-              <div className="mt-4 space-y-2">
-                {[
-                  { key: "Floor Name", value: floor.floorName },
-                  { key: "Total Rooms", value: floor.totalRooms },
-                  {
-                    key: "Created On",
-                    value: new Date(floor.createdAt).toDateString(),
-                  },
-                ].map(({ key, value }) => (
-                  <div
-                    key={key}
-                    className={` p-1 text-sm ${key === "Created On" ? "text-muted-foreground " : "border-b"}`}
-                  >
-                    <span>{key} :</span>{" "}
-                    <span className="font-semibold">{value}</span>
-                  </div>
-                ))}
+                <div className="mt-4 space-y-2">
+                  {[
+                    { key: "Floor Name", value: floor.floorName },
+                    { key: "Total Rooms", value: floor.totalRooms },
+                    {
+                      key: "Created On",
+                      value: new Date(floor.createdAt).toDateString(),
+                    },
+                  ].map(({ key, value }) => (
+                    <div
+                      key={key}
+                      className={` p-1 text-sm ${key === "Created On" ? "text-muted-foreground " : "border-b"}`}
+                    >
+                      <span>{key} :</span>{" "}
+                      <span className="font-semibold">{value}</span>
+                    </div>
+                  ))}
+                </div>
+              </Link>
+              <div className="absolute top-6 right-6 z-10">
+                <Popover
+                  open={openPopoverFloorId === floor._id}
+                  onOpenChange={(open) => {
+                    setOpenPopoverFloorId(open ? (floor._id ?? null) : null);
+                  }}
+                >
+                  <PopoverTrigger asChild>
+                    <Button>
+                      <BsThreeDotsVertical />
+                    </Button>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-28 py-2 px-0">
+                    <EditFloorDialog
+                      propertyId={propertyId}
+                      floorData={floor}
+                      onClose={() => setOpenPopoverFloorId(null)}
+                    >
+                      <button className="w-full  cursor-pointer text-sm hover:bg-accent py-2 px-4 text-left border-b ">
+                        Edit
+                      </button>
+                    </EditFloorDialog>
+
+                    <p className="cursor-pointer text-red-600 text-sm hover:bg-accent  border-b  py-2 px-4 text-left">
+                      Delete
+                    </p>
+                  </PopoverContent>
+                </Popover>
               </div>
-            </Link>
+            </div>
           ))}
         </div>
       </div>

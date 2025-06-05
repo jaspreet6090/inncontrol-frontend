@@ -1,8 +1,8 @@
 import {
   LuBadgeDollarSign,
-  LuChartNoAxesCombined,
   LuHouse,
   LuLayoutDashboard,
+  LuSettings,
   LuUsers,
 } from "react-icons/lu";
 import { GiReceiveMoney, GiPayMoney } from "react-icons/gi";
@@ -21,7 +21,8 @@ export const navLinks = [
   { label: "Guest", href: "/guest", icon: <LuUsers /> },
   { label: "Expenses", href: "/expenses", icon: <FaMoneyBillTransfer /> },
   { label: "Finance", href: "/finance", icon: <LuBadgeDollarSign /> },
-  { label: "Analytics", href: "/analytics", icon: <LuChartNoAxesCombined /> },
+  { label: "Settings", href: "/settings", icon: <LuSettings /> },
+  // { label: "Analytics", href: "/analytics", icon: <LuChartNoAxesCombined /> },
 ];
 
 export const floorOptions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];

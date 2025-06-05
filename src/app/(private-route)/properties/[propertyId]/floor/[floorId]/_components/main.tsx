@@ -1,11 +1,7 @@
 "use client";
 import Loader from "@/components/global/loader";
 import useGetFloor from "../_hooks/use-get-floor";
-import {
-  notFound,
-  useParams,
-  useRouter,
-} from "next/navigation";
+import { notFound, useParams, useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { ArrowLeft, PlusCircleIcon } from "lucide-react";
@@ -17,7 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { BsThreeDotsVertical } from "react-icons/bs";
 import AnimationLoader from "@/components/global/animation-loader";
 import { amenitiesList } from "@/constants/amenties";
-import React from "react";
+import React, { useState } from "react";
 import {
   Tooltip,
   TooltipContent,
@@ -28,9 +24,23 @@ import { MdBed } from "react-icons/md";
 import useGetProperty from "@/app/(private-route)/properties/_hooks/use-get-property";
 import ReactSelect from "@/components/ui/react-select";
 import { toast } from "sonner";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import EditRoomDialog from "./edit-room-sheet";
 
 export default function Main({ floorId }: { floorId: string }) {
   const [rentType, setRentType] = React.useState<string>("All");
+  const [openPopoverRoomId, setOpenPopoverRoomId] = useState<string | null>(
+    null
+  );
+
+  const handleEditRoom = () => {
+    setOpenPopoverRoomId(null);
+  };
+
   const { propertyId } = useParams(); // type: string | string[] | undefined
 
   const safePropertyId = Array.isArray(propertyId)
@@ -58,7 +68,9 @@ export default function Main({ floorId }: { floorId: string }) {
             <h2>{data.floorName}</h2>
           </div>
           <div className="ml-auto">
-            <span className="text-muted-foreground text-xs">Change Floor :</span>
+            <span className="text-muted-foreground text-xs">
+              Change Floor :
+            </span>
             <ReactSelect
               isClearable={false}
               options={property?.floors.map((floor) => ({
@@ -71,8 +83,8 @@ export default function Main({ floorId }: { floorId: string }) {
               }}
               onChange={(selected) => {
                 if (selected && "value" in selected) {
-                  toast.info(`Redirecting to ${selected.label}...`,{
-                    duration: 500
+                  toast.info(`Redirecting to ${selected.label}...`, {
+                    duration: 500,
                   });
                   router.push(
                     `/properties/${propertyId}/floor/${selected.value}`
@@ -156,130 +168,150 @@ export default function Main({ floorId }: { floorId: string }) {
                   return true;
               })
               .map((room) => (
-                <Link
+                <div
                   key={room._id}
-                  href={`/properties/${data.propertyId}/floor/${floorId}/room/${room._id}`}
-                  className="border shadow hover:scale-105 duration-300 rounded-md p-4 relative "
+                  className="relative hover:scale-105 border rounded-md p-4 shadow   duration-300"
                 >
-                  <Image
-                    src={"/placeholders/property.png"}
-                    width={1000}
-                    height={1000}
-                    alt={String(room._id)}
-                    className="object-cover h-36 w-full rounded-md border"
-                  />
-
-                  <Button
-                    title="More Options"
-                    // variant={"ghost"}
-                    size={"icon"}
-                    className="absolute top-2 right-2"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      alert("Under Development");
-                    }}
+                  <Link
+                    href={`/properties/${data.propertyId}/floor/${floorId}/room/${room._id}`}
+                    className=" "
                   >
-                    <BsThreeDotsVertical />
-                  </Button>
+                    <Image
+                      src={"/placeholders/property.png"}
+                      width={1000}
+                      height={1000}
+                      alt={String(room._id)}
+                      className="object-cover h-36 w-full rounded-md border"
+                    />
 
-                  <div className={`space-y-2 mt-2 `}>
-                    <div className="flex items-center gap-2 border-b py-2">
-                      <span>Room Number :</span>
-                      <span className="font-semibold">{room.roomNumber}</span>
-                      <div className="ml-auto">
-                        {room.availableBeds && room.availableBeds > 0 ? (
-                          <Badge variant={"available"}>Available</Badge>
-                        ) : (
-                          <Badge variant={"full"}>Full</Badge>
+                    <div className={`space-y-2 mt-2 `}>
+                      <div className="flex items-center gap-2 border-b py-2">
+                        <span>Room Number :</span>
+                        <span className="font-semibold">{room.roomNumber}</span>
+                        <div className="ml-auto">
+                          {room.availableBeds && room.availableBeds > 0 ? (
+                            <Badge variant={"available"}>Available</Badge>
+                          ) : (
+                            <Badge variant={"full"}>Full</Badge>
+                          )}
+                        </div>
+                      </div>
+
+                      {[
+                        {
+                          key: "Room Type",
+                          value: room.rentType
+                            ? room.rentType[0].toUpperCase() +
+                              room.rentType.slice(1)
+                            : "",
+                        },
+                        { key: "Total Beds", value: room.totalBeds },
+                        { key: "Available Beds", value: room.availableBeds },
+                        {
+                          key: `${room.rentType === "shared" ? "Shared Rent Per Bed" : "Private Room Rent"}`,
+                          value:
+                            room.rentType === "shared"
+                              ? room.sharedRentPerBed
+                              : room.privateRoomRent,
+                        },
+                      ].map((item) => (
+                        <div
+                          key={item.key}
+                          className="flex items-center gap-2 border-b pb-2"
+                        >
+                          <span>{item.key}:</span>
+                          {item.key === "Room Type" ? (
+                            <Badge className="text-sm">{item.value}</Badge>
+                          ) : (
+                            <span className="font-semibold">{item.value}</span>
+                          )}
+                          {item.key.includes("Beds") && <MdBed />}
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="pt-2">
+                      <span>Amenities</span>
+                      <div className="mt-2 flex flex-wrap gap-1 items-center">
+                        {room.amenities.slice(0, 3).map((amenityId) => {
+                          const amenity = amenitiesList.find(
+                            (a) => a._id === amenityId
+                          );
+                          if (!amenity) return null;
+
+                          return (
+                            <Badge
+                              key={amenityId}
+                              variant="outline"
+                              className="flex items-center gap-1"
+                            >
+                              {React.createElement(amenity.icon)}
+                              {amenity.name}
+                            </Badge>
+                          );
+                        })}
+                        {room.amenities.length > 3 && (
+                          <TooltipProvider>
+                            <Tooltip>
+                              <TooltipTrigger>
+                                <Badge variant="outline">
+                                  +{room.amenities.length - 3}
+                                </Badge>
+                              </TooltipTrigger>
+                              <TooltipContent className="space-y-1 w-56">
+                                {room.amenities.slice(3).map((amenityId) => {
+                                  const amenity = amenitiesList.find(
+                                    (a) => a._id === amenityId
+                                  );
+                                  if (!amenity) return null;
+                                  return (
+                                    <Badge
+                                      key={amenityId}
+                                      variant="outline"
+                                      className="flex items-center gap-2 invert border"
+                                    >
+                                      {React.createElement(amenity.icon)}
+                                      {amenity.name}
+                                    </Badge>
+                                  );
+                                })}
+                              </TooltipContent>
+                            </Tooltip>
+                          </TooltipProvider>
                         )}
                       </div>
                     </div>
+                  </Link>
+                  <div className="absolute top-6 right-6 z-10">
+                    <Popover
+                      open={openPopoverRoomId === room._id}
+                      onOpenChange={(open) => {
+                        setOpenPopoverRoomId(open ? (room._id ?? null) : null);
+                      }}
+                    >
+                      <PopoverTrigger asChild>
+                        <Button>
+                          <BsThreeDotsVertical />
+                        </Button>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-28 py-2 px-0">
+                        <EditRoomDialog
+                          roomData={room}
+                          propertyId={data.propertyId}
+                          onClose={handleEditRoom}
+                        >
+                          <button className="w-full  cursor-pointer text-sm hover:bg-accent py-2 px-4 border-b text-left ">
+                            Edit
+                          </button>
+                        </EditRoomDialog>
 
-                    {[
-                      {
-                        key: "Room Type",
-                        value: room.rentType
-                          ? room.rentType[0].toUpperCase() +
-                            room.rentType.slice(1)
-                          : "",
-                      },
-                      { key: "Total Beds", value: room.totalBeds },
-                      { key: "Available Beds", value: room.availableBeds },
-                      {
-                        key: `${room.rentType === "shared" ? "Shared Rent Per Bed" : "Private Room Rent"}`,
-                        value:
-                          room.rentType === "shared"
-                            ? room.sharedRentPerBed
-                            : room.privateRoomRent,
-                      },
-                    ].map((item) => (
-                      <div
-                        key={item.key}
-                        className="flex items-center gap-2 border-b pb-2"
-                      >
-                        <span>{item.key}:</span>
-                        {item.key === "Room Type" ? (
-                          <Badge className="text-sm">{item.value}</Badge>
-                        ) : (
-                          <span className="font-semibold">{item.value}</span>
-                        )}
-                        {item.key.includes("Beds") && <MdBed />}
-                      </div>
-                    ))}
+                        <p className="cursor-pointer text-red-600 text-sm hover:bg-accent py-2 px-4 text-left  border-b">
+                          Delete
+                        </p>
+                      </PopoverContent>
+                    </Popover>
                   </div>
-
-                  <div className="pt-2">
-                    <span>Amenities</span>
-                    <div className="mt-2 flex flex-wrap gap-1 items-center">
-                      {room.amenities.slice(0, 3).map((amenityId) => {
-                        const amenity = amenitiesList.find(
-                          (a) => a._id === amenityId
-                        );
-                        if (!amenity) return null;
-
-                        return (
-                          <Badge
-                            key={amenityId}
-                            variant="outline"
-                            className="flex items-center gap-1"
-                          >
-                            {React.createElement(amenity.icon)}
-                            {amenity.name}
-                          </Badge>
-                        );
-                      })}
-                      {room.amenities.length > 3 && (
-                        <TooltipProvider>
-                          <Tooltip>
-                            <TooltipTrigger>
-                              <Badge variant="outline">
-                                +{room.amenities.length - 3}
-                              </Badge>
-                            </TooltipTrigger>
-                            <TooltipContent className="space-y-1 w-56">
-                              {room.amenities.slice(3).map((amenityId) => {
-                                const amenity = amenitiesList.find(
-                                  (a) => a._id === amenityId
-                                );
-                                if (!amenity) return null;
-                                return (
-                                  <Badge
-                                    key={amenityId}
-                                    variant="outline"
-                                    className="flex items-center gap-2 invert border"
-                                  >
-                                    {React.createElement(amenity.icon)}
-                                    {amenity.name}
-                                  </Badge>
-                                );
-                              })}
-                            </TooltipContent>
-                          </Tooltip>
-                        </TooltipProvider>
-                      )}
-                    </div>
-                  </div>
-                </Link>
+                </div>
               ))}
           </div>
         ) : (

@@ -12,6 +12,7 @@ interface StoreRoom {
   images: string[];
   url: string;
   label: string;
+  isActive?: boolean;
 }
 type RoomStore = {
   room: StoreRoom;

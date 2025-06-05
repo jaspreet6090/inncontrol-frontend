@@ -58,7 +58,9 @@ export default function AddRoomDialog({
           }}
         >
           <div className="">
-            <Label className="mb-1.5">Room Number <RequiredStar/></Label>
+            <Label className="mb-1.5">
+              Room Number <RequiredStar />
+            </Label>
             <Input
               type="number"
               placeholder="Enter Room Number"
@@ -70,7 +72,9 @@ export default function AddRoomDialog({
           </div>
 
           <div>
-            <Label className="mb-1.5">Rent Type <RequiredStar/></Label>
+            <Label className="mb-1.5">
+              Rent Type <RequiredStar />
+            </Label>
             <div className="grid grid-cols-2 gap-4">
               {["shared", "private"].map((rentType) => {
                 return (
@@ -95,7 +99,9 @@ export default function AddRoomDialog({
           </div>
 
           <div className="">
-            <Label className="mb-1.5">Amenities <RequiredStar/></Label>
+            <Label className="mb-1.5">
+              Amenities <RequiredStar />
+            </Label>
             <ReactSelect
               placeholder="Select Amenities"
               isMulti
@@ -126,7 +132,7 @@ export default function AddRoomDialog({
           <div className="">
             <Label className="mb-1.5">
               {store.room.rentType === "shared" ? "Shared" : "Private"} Rent
-              Amount <RequiredStar/>
+              Amount <RequiredStar />
             </Label>
 
             {store.room.rentType === "shared" ? (
@@ -156,7 +162,9 @@ export default function AddRoomDialog({
           </div>
 
           <div>
-            <Label className="mb-1.5">Total Beds <RequiredStar/></Label>
+            <Label className="mb-1.5">
+              Total Beds <RequiredStar />
+            </Label>
             <ReactSelect
               placeholder="Select Total Beds"
               options={["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"].map(
@@ -191,7 +199,7 @@ export default function AddRoomDialog({
 }
 
 // Custom Option Display
-const CustomOption = (props: any) => {
+export const CustomOption = (props: any) => {
   const { data, innerRef, innerProps } = props;
   const Icon = data.icon;
 
@@ -208,19 +216,23 @@ const CustomOption = (props: any) => {
 };
 
 // Custom MultiValue Display
-const CustomMultiValue = (props: any) => {
+export const CustomMultiValue = (props: any) => {
   const { data } = props;
   const Icon = data.icon;
   return (
     <div className="flex items-center gap-2 m-1 bg-muted border rounded p-1 ">
       <Icon size={14} />
-     <span className="text-xs"> {data.label}</span>
-      <X size={12} className="cursor-pointer text-red-600 bg-red-100" onClick={props.removeProps.onClick} />
+      <span className="text-xs"> {data.label}</span>
+      <X
+        size={12}
+        className="cursor-pointer text-red-600 bg-red-100"
+        onClick={props.removeProps.onClick}
+      />
     </div>
   );
 };
 
-const CustomMultiValueRemove = (props: any) => (
+export const CustomMultiValueRemove = (props: any) => (
   <div {...props.innerProps} className="pl-1 pr-0.5 cursor-pointer">
     <X size={10} />
   </div>

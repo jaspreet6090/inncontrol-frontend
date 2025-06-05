@@ -9,6 +9,7 @@ type TRoom = {
   sharedRentPerBed?: number;
   privateRoomRent?: number;
   availableBeds?: number;
+  isActive?: boolean;
   amenities: string[]; 
   images?: {
     url: string;
