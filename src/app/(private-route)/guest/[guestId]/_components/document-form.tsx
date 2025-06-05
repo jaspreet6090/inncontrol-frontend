@@ -36,7 +36,7 @@ export default function DocumentForm({ guestId }: { guestId: string }) {
     if (guest) {
       setDataToStore();
     }
-  }, [guest,setDataToStore]);
+  }, [guest]);
 
   const documentField = [
     {

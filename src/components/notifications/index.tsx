@@ -1,5 +1,5 @@
 "use client";
-import {  BellIcon } from "lucide-react";
+import { BellIcon } from "lucide-react";
 import {
   Sheet,
   SheetContent,
@@ -53,7 +53,13 @@ export default function Notifications() {
           <BellIcon className="size-6" />
           {allNotifications &&
             allNotifications?.filter((n) => !n.read).length > 0 && (
-              <div className="absolute top-1 right-1 h-2 w-2 bg-red-500 rounded-full"></div>
+              <div
+                className="absolute -top-1 border rounded-full  right-0 bg-white text-xs text-red-600 font-bold
+                text-[10px] md:text-xs px-0.5 py-0.5 shadow-sm"
+                aria-label={`${allNotifications.filter((n) => !n.read).length} unread notifications`}
+              >
+                +{allNotifications.filter((n) => !n.read).length}
+              </div>
             )}
         </Button>
       </SheetTrigger>
