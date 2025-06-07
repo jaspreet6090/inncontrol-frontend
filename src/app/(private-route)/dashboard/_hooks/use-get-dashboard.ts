@@ -4,6 +4,10 @@ import { useQuery } from "@tanstack/react-query";
 interface Data {
   month: string;
   monthCollection: number;
+  last6MonthsCollection: {
+    month: string;
+    total: number;
+  }[];
   metrics: {
     title: string;
     items: {

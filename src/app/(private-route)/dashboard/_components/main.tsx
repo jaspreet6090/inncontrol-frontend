@@ -3,7 +3,7 @@
 import AnimationLoader from "@/components/global/animation-loader";
 import { Button } from "@/components/ui/button";
 import { useGetCurrentUser } from "@/hooks/use-get-current-user";
-import {  LucidePlusCircle } from "lucide-react";
+import { LucidePlusCircle } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { BsFillHouseHeartFill } from "react-icons/bs";
@@ -133,7 +133,11 @@ export default function Main() {
                           key={index}
                         >
                           <p className="text-2xl lg:text-3xl font-bold">
-                            {outerIndex !== 2 && "₹"} {outerIndex !== 2? formatCurrency(item.value) : item.value} {item.title === "Occupancy Rate" && "%"}
+                            {outerIndex !== 2 && "₹"}{" "}
+                            {outerIndex !== 2
+                              ? formatCurrency(item.value)
+                              : item.value}{" "}
+                            {item.title === "Occupancy Rate" && "%"}
                           </p>
                           <div className={`flex items-center gap-2  `}>
                             <span className="text-2xl">
@@ -161,7 +165,7 @@ export default function Main() {
 
           <div className="mt-8 bg-background shadow border rounded-lg p-4 lg:p-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              <BarGraph />
+              <BarGraph data={dashbaoardMetrics?.last6MonthsCollection || []} />
               <OccupancyPieChart
                 OccupiedBeds={
                   dashbaoardMetrics?.metrics[2].items[2].value as number
