@@ -1,10 +1,7 @@
 import request from "@/helpers/request";
-import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 import { useInfiniteQuery } from "@tanstack/react-query";
 
-export default function useGetAllFinances() {
-  const currentUser = useGetCurrentUser();
-  const propertyId = currentUser.data?.propertyId ?? "";
+export default function useGetAllFinances(propertyId: string) {
   return useInfiniteQuery({
     queryKey: ["all-finances"],
     queryFn: ({ pageParam }: { pageParam: string }) => {

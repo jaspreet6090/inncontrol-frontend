@@ -41,7 +41,7 @@ export default function UnassignTenantSheet({
               value: security,
             },
           ].map(({ label, value }) => (
-            <div className="flex items-center gap-4 text-lg border-b pb-1.5">
+            <div key={label} className="flex items-center gap-4 text-lg border-b pb-1.5">
               <p className="font-semibold">{label}:</p>
               <p>₹{value}</p>
             </div>
@@ -56,7 +56,7 @@ export default function UnassignTenantSheet({
                 checked={isAdjusted}
                 id="adjust-amount"
                 type="checkbox"
-                onChange={(e) => setIsAdjusted(!isAdjusted)}
+                onChange={() => setIsAdjusted(!isAdjusted)}
                 className="size-8"
               />
               <Label htmlFor="adjust-amount" className="text-sm">

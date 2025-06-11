@@ -2,7 +2,7 @@
 import ReactTable from "@/components/react-table/table";
 import { Button } from "@/components/ui/button";
 import { ColumnDef, createColumnHelper } from "@tanstack/react-table";
-import { PlusCircle,  Trash2 } from "lucide-react";
+import { PlusCircle, Trash2 } from "lucide-react";
 import { useCallback, useMemo } from "react";
 import AddFinanceSheet from "../_components/add-finance-sheet";
 import useGetAllFinances from "../_hooks/use-get-all-finances";
@@ -16,12 +16,24 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
+import { useGetCurrentUser } from "@/hooks/use-get-current-user";
+import { useGetFinanceSummary } from "../_hooks/use-get-finance-summary";
 
 const columnHelper = createColumnHelper<TFinance>();
 
 export default function Main() {
-  const { data: entries, isLoading } = useGetAllFinances();
+  const currentUser = useGetCurrentUser();
+  const propertyId = currentUser.data?.propertyId ?? "";
+  const {
+    data: entries,
+    isLoading,
+    hasNextPage,
+    fetchNextPage,
+    isFetchingNextPage,
+  } = useGetAllFinances(propertyId);
   const deleteEntry = useDeleteFinanceEntry();
+  const { data: financeSummary, isLoading: financeSummaryLoading } =
+    useGetFinanceSummary(propertyId);
 
   const handleDeleteEntry = useCallback(
     (entryId: string) => {
@@ -101,9 +113,47 @@ export default function Main() {
   const allEntries = entries?.pages.flatMap((page) => page.entries) || [];
   return (
     <main className=" container pb-16 pt-8">
-      <div className="section-style ">
+      <section className="section-style ">
+        <h2>Finance</h2>
+
+        <div className=" mt-6">
+          {financeSummaryLoading ? (
+            <Loader />
+          ) : (
+            financeSummary && (
+              <div className="flex gap-8 max-w-full overflow-x-scroll">
+                {/* Total Income Card */}
+                <div className="section-style flex items-start flex-col gap-3 w-80 flex-shrink-0">
+                  <span className="font-bold text-xl lg:text-3xl">
+                    ₹ {financeSummary.totalIncome}
+                  </span>
+                  <span className="text-base lg:text-lg font-medium">
+                    Total Income {financeSummary.month}
+                  </span>
+                </div>
+
+                {/* Category-wise Cards */}
+                {financeSummary.categoryWiseCollection.map((item, idx) => (
+                  <div
+                    key={idx}
+                    className="section-style flex items-start flex-col gap-3 w-80 flex-shrink-0"
+                  >
+                    <span className="font-bold text-xl lg:text-3xl">
+                      ₹ {item.totalAmount}
+                    </span>
+                    <span className="text-base lg:text-lg font-medium">
+                      {item.category}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )
+          )}
+        </div>
+      </section>
+      <div className="section-style mt-8">
         <div className="flex items-center justify-between">
-          <h2>Finance</h2>
+          <h2>All Finance</h2>
           <AddFinanceSheet>
             <Button>
               <PlusCircle />
@@ -118,6 +168,21 @@ export default function Main() {
           ) : (
             <>
               <ReactTable columns={columns} data={allEntries} />
+
+              {hasNextPage && (
+                <div className="flex justify-center mt-4">
+                  <Button
+                    onClick={() => fetchNextPage()}
+                    disabled={isFetchingNextPage}
+                  >
+                    {isFetchingNextPage
+                      ? "Loading more..."
+                      : hasNextPage
+                        ? "Load More"
+                        : "Nothing more to load"}
+                  </Button>
+                </div>
+              )}
             </>
           )}
         </div>

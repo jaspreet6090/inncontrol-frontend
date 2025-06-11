@@ -19,7 +19,6 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { BsThreeDotsVertical } from "react-icons/bs";
-import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
 import { cn } from "@/lib/utils";
 import UnassignTenantSheet from "./unassign-tenant-sheet";
 
