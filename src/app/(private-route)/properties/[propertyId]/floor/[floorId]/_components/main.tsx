@@ -30,6 +30,8 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import EditRoomDialog from "./edit-room-sheet";
+import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
+import { cn } from "@/lib/utils";
 
 export default function Main({ floorId }: { floorId: string }) {
   const [rentType, setRentType] = React.useState<string>("All");
@@ -304,10 +306,18 @@ export default function Main({ floorId }: { floorId: string }) {
                             Edit
                           </button>
                         </EditRoomDialog>
-
-                        <p className="cursor-pointer text-red-600 text-sm hover:bg-accent py-2 px-4 text-left  border-b">
-                          Delete
-                        </p>
+                        <ConfirmationDialog
+                          onConfirm={() => {
+                            setOpenPopoverRoomId(null);
+                            console.log("delete");
+                          }}
+                          title="Are you sure you want to delete this room?"
+                          description="This action cannot be undone. This will permanently delete your data from our servers."
+                        >
+                          <button disabled={room.totalBeds !== room.availableBeds} className={cn('w-full cursor-pointer text-red-600 text-sm hover:bg-accent py-2 px-4 text-left  border-b', room.totalBeds !== room.availableBeds && 'pointer-events-none opacity-50')}>
+                            Delete
+                          </button>
+                        </ConfirmationDialog>
                       </PopoverContent>
                     </Popover>
                   </div>

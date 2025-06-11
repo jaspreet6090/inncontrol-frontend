@@ -39,4 +39,20 @@ export const dueCategories = [
     _id: "681e1466f258881766c3c5ba",
     name: "Maintenance Bill",
   },
+  {
+    _id: "6849a3cb148bea9900364dc8",
+    name: "Food",
+  },
+  {
+    _id: "6849a41a148bea9900364dc9",
+    name: "Late Fine",
+  },
+  {
+    _id: "6849a437148bea9900364dca",
+    name: "Advance",
+  },
+  {
+    _id: "6849a45c148bea9900364dcb",
+    name: "Adjusted from deposit",
+  },
 ];

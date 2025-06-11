@@ -178,5 +178,29 @@ export const expenseCategory = [
       "name": "Office Supplies",
       "icon": "💇️",
       "description": "Office equipment and general supplies"
-  }
+  },
+    {
+    _id: "6849a3cb148bea9900364dc8",
+    name: "Food",
+    icon: "🍴",
+    description: "Meals, beverages, catering"
+  },
+  {
+    _id: "6849a41a148bea9900364dc9",
+    name: "Late Fine",
+    icon: "🚫",
+    description: "Late fees"    
+  },
+  {
+    _id: "6849a437148bea9900364dca",
+    name: "Advance",
+    icon: "💸",
+    description: "Advance payment"
+  },
+  {
+    _id: "6849a45c148bea9900364dcb",
+    name: "Adjusted from deposit",
+    icon: "💸",
+    description: "Adjusted from deposit"
+  },
 ]

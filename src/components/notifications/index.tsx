@@ -54,8 +54,8 @@ export default function Notifications() {
           {allNotifications &&
             allNotifications?.filter((n) => !n.read).length > 0 && (
               <div
-                className="absolute -top-1 border rounded-full  right-0 bg-white text-xs text-red-600 font-bold
-                text-[10px] md:text-xs px-0.5 py-0.5 shadow-sm"
+                className="absolute top-0  right-1  text-xs bg-background text-red-600 font-bold
+                text-[10px] md:text-xs "
                 aria-label={`${allNotifications.filter((n) => !n.read).length} unread notifications`}
               >
                 +{allNotifications.filter((n) => !n.read).length}

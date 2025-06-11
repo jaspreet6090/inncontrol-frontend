@@ -6,13 +6,22 @@ import useGetRooms from "../_hooks/use-get-room";
 import { notFound, useRouter } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft} from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import Divider from "@/components/ui/divider";
 import React from "react";
 import { amenitiesList } from "@/constants/amenties";
 import Image from "next/image";
 import AssignTenantsSheet from "./assign-tenants-sheet";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { BsThreeDotsVertical } from "react-icons/bs";
+import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
+import { cn } from "@/lib/utils";
+import UnassignTenantSheet from "./unassign-tenant-sheet";
 
 export default function Main({
   roomId,
@@ -23,6 +32,7 @@ export default function Main({
 }) {
   const [seletedBedsStatus, setSelectedBedsStatus] =
     React.useState<string>("All");
+  const [popoverBedId, setPopoverBedId] = React.useState<string | null>(null);
 
   const { data: roomData, isLoading: roomLoading } = useGetRooms(floorId);
   const { data: bedsData, isLoading: bedsLoading } = useGetBeds(roomId);
@@ -56,7 +66,7 @@ export default function Main({
               )}
             </p>
           </div>
-         
+
           <Badge variant={"outline"} className="ml-auto">
             {roomDetails.rentType === "shared" ? "Shared" : "Private"}
           </Badge>
@@ -133,7 +143,7 @@ export default function Main({
                 return (
                   <div
                     key={bed._id}
-                    className=" bg-background border shadow rounded-md p-4 hover:scale-105 duration-300"
+                    className="relative bg-background border shadow rounded-md p-4 hover:scale-105 duration-300"
                   >
                     <Image
                       src={"/placeholders/property.png"}
@@ -228,6 +238,34 @@ export default function Main({
                           Assign Tenants
                         </Button>
                       </AssignTenantsSheet>
+                    )}
+                    {bed.rentStatus === "occupied" && (
+                      <div className="absolute top-6 right-6 z-10">
+                        <Popover
+                          open={popoverBedId === bed._id}
+                          onOpenChange={(open) => {
+                            setPopoverBedId(open ? (bed._id ?? null) : null);
+                          }}
+                        >
+                          <PopoverTrigger asChild>
+                            <Button>
+                              <BsThreeDotsVertical />
+                            </Button>
+                          </PopoverTrigger>
+                          <PopoverContent className="w-28 py-2 px-0">
+                            <UnassignTenantSheet 
+                            _id={bed.assignedTenant?._id ?? ""} security={bed.assignedTenant?.securityAmount ?? 0} due={bed.assignedTenant?.pendingAmount ?? 0}>
+                              <button
+                                className={cn(
+                                  "w-full cursor-pointer text-red-600 text-sm hover:bg-accent py-2 px-4 text-left  border-b"
+                                )}
+                              >
+                                Leave
+                              </button>
+                            </UnassignTenantSheet>
+                          </PopoverContent>
+                        </Popover>
+                      </div>
                     )}
                   </div>
                 );
