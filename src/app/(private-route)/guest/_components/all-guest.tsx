@@ -2,16 +2,18 @@
 import Link from "next/link";
 import useGetAllGuests from "../_hooks/use-get-all-guests";
 import Loader from "@/components/global/loader";
-import { format } from "date-fns";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import getStayingSince from "@/helpers/get-staying-since-date";
 import { Input } from "@/components/ui/input";
 import { Search } from "lucide-react";
 import { useEffect, useState } from "react";
+import ReactSelect from "@/components/ui/react-select";
 
 export default function AllGuest() {
   const [searchQuery, setSearchQuery] = useState("");
+  const [typeFilter, setTypeFilter] = useState<"Refund" | "Due" | "All">("All");
+
   const {
     data,
     isLoading,
@@ -19,7 +21,7 @@ export default function AllGuest() {
     isFetchingNextPage,
     hasNextPage,
     refetch,
-  } = useGetAllGuests(searchQuery);
+  } = useGetAllGuests(searchQuery, typeFilter);
 
   const handleSearch = () => {
     if (isLoading) return;
@@ -38,27 +40,56 @@ export default function AllGuest() {
     <section className="section-style">
       <div className="flex justify-between items-center flex-wrap">
         <h2>All Guests</h2>
-        <div className="flex  relative  ">
-          <Search
-            className="absolute left-1 top-2 text-muted-foreground  "
-            size={20}
-          />
-          <Input
-            placeholder="Search Guest"
-            className="pl-8  pr-24 lg:min-w-[450px]"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") handleSearch();
+        <div className="flex items-center gap-4">
+          <ReactSelect
+            className="min-w-32"
+            value={{
+              value: typeFilter,
+              label: typeFilter,
             }}
+            options={[
+              {
+                value: "Refund",
+                label: "Refund",
+              },
+              {
+                value: "Due",
+                label: "Due",
+              },
+              {
+                value: "All",
+                label: "All",
+              },
+            ]}
+            onChange={(e) => {
+              if (e && "value" in e) {
+                setTypeFilter(e.value as "Refund" | "Due" | "All");
+              }
+            }}
+            isClearable={false}
           />
-          <button
-            onClick={handleSearch}
-            disabled={searchQuery.length === 0}
-            className={`cursor-pointer absolute right-0 text-sm bg-accent-foreground text-accent h-full px-4 rounded-r-lg   ${searchQuery.length === 0 ? "opacity-50 cursor-not-allowed" : ""}`}
-          >
-            Search
-          </button>
+          <div className="flex  relative  ">
+            <Search
+              className="absolute left-1 top-2 text-muted-foreground  "
+              size={20}
+            />
+            <Input
+              placeholder="Search Guest"
+              className="pl-8  pr-24 lg:min-w-[450px]"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") handleSearch();
+              }}
+            />
+            <button
+              onClick={handleSearch}
+              disabled={searchQuery.length === 0}
+              className={`cursor-pointer absolute right-0 text-sm bg-accent-foreground text-accent h-full px-4 rounded-r-lg   ${searchQuery.length === 0 ? "opacity-50 cursor-not-allowed" : ""}`}
+            >
+              Search
+            </button>
+          </div>
         </div>
       </div>
 
@@ -66,7 +97,7 @@ export default function AllGuest() {
         <Loader />
       ) : (
         allGuests && (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 mt-8">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 xl:gap-8 mt-8">
             {allGuests.length === 0 ? (
               <div className="flex flex-col gap-2 border rounded-lg p-4 col-span-full text-center text-muted-foreground">
                 <p>No Guest Found :(</p>
@@ -102,20 +133,8 @@ export default function AllGuest() {
                         value: guest.name,
                       },
                       {
-                        title: "Room No.",
-                        value: guest.roomNumber,
-                      },
-                      {
-                        title: "Date of Joining",
-                        value: format(guest.dateOfJoining, "dd/MM/yyyy"),
-                      },
-                      {
                         title: "Staying Since",
                         value: getStayingSince(guest.dateOfJoining),
-                      },
-                      {
-                        title: "Total Due",
-                        value: `₹ ${guest.totalDue}`,
                       },
                     ].map(({ title, value }) => (
                       <div key={title} className="flex items-center gap-2">
@@ -128,6 +147,58 @@ export default function AllGuest() {
                         </p>
                       </div>
                     ))}
+
+                    {guest.refundAmount > 0 ? (
+                      <>
+                        {[
+                          {
+                            title: "Date of Leaving",
+                            value: new Date(guest.endDate || "").toLocaleDateString(),
+                          },
+                          {
+                            title: "Total Refund",
+                            value: guest.refundAmount,
+                          },
+                        ].map(({ title, value }) => (
+                          <div key={title} className="flex items-center gap-2">
+                            <p className="text-muted-foreground text-xs shrink-0">
+                              {title}
+                              {" :"}
+                            </p>
+                            <p
+                              className={`font-semibold text-sm truncate  ${title === "Total Refund" && "text-green-500"}`}
+                            >
+                           {title === "Total Refund" && "₹"}   {value}
+                            </p>
+                          </div>
+                        ))}
+                      </>
+                    ) : (
+                      <>
+                        {[
+                          {
+                            title: "Date of Joining",
+                            value: new Date(guest.dateOfJoining).toLocaleDateString(),
+                          },
+                          {
+                            title: "Total Due",
+                            value: guest.totalDue,
+                          },
+                        ].map(({ title, value }) => (
+                          <div key={title} className="flex items-center gap-2">
+                            <p className="text-muted-foreground text-xs shrink-0">
+                              {title}
+                              {" :"}
+                            </p>
+                            <p
+                              className={`font-semibold text-sm truncate ${title === "Total Due" && "text-red-500"}`}
+                            >
+                             {title === "Total Due" && "₹"} {value}
+                            </p>
+                          </div>
+                        ))}
+                      </>
+                    )}
                   </div>
                 </Link>
               ))

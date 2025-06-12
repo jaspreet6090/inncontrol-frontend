@@ -4,26 +4,32 @@ import request from "@/helpers/request";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
-interface UseLeaveGuestOptions {
-  _id: string;
-}
-
-export default function useLeaveGuest({ _id }: UseLeaveGuestOptions) {
+export default function useLeaveGuest(
+  _id: string,
+  setOpen: (open: boolean) => void
+) {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async () => {
+    mutationFn: async (adjust: boolean) => {
       await request({
         url: `/assigned-tenants/${_id}/close-stay`,
         method: "PATCH",
+        data: {
+          adjust,
+        },
       });
     },
-    onMutate: () => toast.loading("Processing guest removal..."),
+    onMutate: () => toast.loading("Please wait..."),
     onSuccess: () => {
       toast.dismiss();
+      toast.success("Guest removed successfully");
       queryClient.invalidateQueries({ queryKey: ["assignedTenants"] });
+      queryClient.invalidateQueries({ queryKey: ["beds"] });
+      setOpen(false);
     },
     onError: (error) => {
+      toast.dismiss();
       toast.error(parseError(error));
     },
   });

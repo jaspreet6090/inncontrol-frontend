@@ -52,6 +52,13 @@ export default function GuestTable() {
   const [guestToLeave, setGuestToLeave] = useState<string | null>(null);
   const [guestToEmail, setGuestToEmail] = useState<string | null>(null);
   const [guestId, setGuestId] = useState<string | null>(null);
+  const [amountDetails, setAmountDetails] = useState<{
+    security: number;
+    due: number;
+  }>({
+    security: 0,
+    due: 0,
+  });
 
   const getUser = useGetCurrentUser();
   const propertyId = getUser?.data?.propertyId || "";
@@ -74,7 +81,6 @@ export default function GuestTable() {
     paymentStatusFilter,
     appliedSearchQuery
   );
-
 
   console.log("Guest Data", obj);
   const handleSentMail = useCallback((email: string, userId: string) => {
@@ -189,6 +195,10 @@ export default function GuestTable() {
                   className="cursor-pointer text-red-500"
                   onClick={() => {
                     setGuestToLeave(props.row.original._id);
+                    setAmountDetails({
+                      security: props.row.original.securityAmount ?? 0,
+                      due: props.row.original.pendingAmount ?? 0,
+                    });
                     setLeaveDialogOpen(true);
                   }}
                 >
@@ -430,7 +440,8 @@ export default function GuestTable() {
         open={leaveDialogOpen}
         onOpenChange={setLeaveDialogOpen}
         guestId={guestToLeave || ""}
-        onSuccess={refetch}
+        security={amountDetails?.security || 0}
+        due={amountDetails?.due || 0}
       />
 
       <SentMailDialog

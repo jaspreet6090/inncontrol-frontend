@@ -8,35 +8,33 @@ import {
   DialogHeader,
   DialogTitle,
   DialogDescription,
-  DialogFooter,
+  DialogClose,
 } from "@/components/ui/dialog";
-import { toast } from "sonner";
 import useLeaveGuest from "../_hooks/use-leave-guest";
+import { useState } from "react";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 
 interface LeaveGuestDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   guestId: string;
-  onSuccess?: () => void;
+  security: number;
+  due: number;
 }
 
 export function LeaveGuestDialog({
   open,
   onOpenChange,
   guestId,
-  onSuccess,
+  security,
+  due,
 }: LeaveGuestDialogProps) {
-  const { mutate: leaveGuest, isPending } = useLeaveGuest({ _id: guestId });
-
-  const handleConfirm = () => {
-    leaveGuest(undefined, {
-      onSuccess: () => {
-        toast.success("Guest has left successfully");
-        onOpenChange(false);
-        onSuccess?.();
-      },
-    });
-  };
+  const { mutate: leaveGuest, isPending } = useLeaveGuest(
+    guestId,
+    onOpenChange
+  );
+  const [isAdjusted, setIsAdjusted] = useState(true);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -48,22 +46,79 @@ export function LeaveGuestDialog({
             action cannot be undone.
           </DialogDescription>
         </DialogHeader>
-        <DialogFooter>
-          <Button
-            variant="outline"
-            onClick={() => onOpenChange(false)}
-            disabled={isPending}
-          >
-            Cancel
-          </Button>
-          <Button
-            variant="destructive"
-            onClick={handleConfirm}
-            disabled={isPending}
-          >
-            {isPending ? "Processing..." : "Confirm"}
-          </Button>
-        </DialogFooter>
+        <form className="space-y-4 mt-2" onSubmit={(e) => e.preventDefault()}>
+          {[
+            {
+              label: "Total Due",
+              value: due,
+            },
+            {
+              label: "Security Deposit",
+              value: security,
+            },
+          ].map(({ label, value }) => (
+            <div
+              key={label}
+              className="flex items-center gap-4 text-lg border-b pb-1.5"
+            >
+              <p className="font-semibold">{label}:</p>
+              <p>₹{value}</p>
+            </div>
+          ))}
+
+          <>
+            <Label className="mb-1.5 text-lg font-semibold">
+              Adjust Amount
+            </Label>
+            <div className="flex items-center gap-2">
+              <Input
+                checked={isAdjusted}
+                id="adjust-amount"
+                type="checkbox"
+                onChange={() => setIsAdjusted(!isAdjusted)}
+                className="size-8"
+              />
+              <Label htmlFor="adjust-amount" className="text-sm">
+                Do you want adjust the remaing due amount with the security
+                amount
+              </Label>
+            </div>
+          </>
+
+          {isAdjusted ? (
+            <>
+              {due > security ? (
+                <div className="flex items-center gap-4 text-lg border-b pb-1.5">
+                  <p className="font-semibold">Remaing Due:</p>
+                  <p>₹{due - security}</p>
+                </div>
+              ) : (
+                <div className="flex items-center gap-4 text-lg border-b pb-1.5">
+                  <p className="font-semibold">Refund:</p>
+                  <p>₹{security - due}</p>
+                </div>
+              )}
+            </>
+          ) : (
+            <div className="flex items-center gap-4 text-lg border-b pb-1.5">
+              <p className="font-semibold">Remaing Due:</p>
+              <p>₹{due}</p>
+            </div>
+          )}
+
+          <div className="grid grid-cols-2 gap-2 mt-8">
+            <DialogClose asChild>
+              <Button variant="outline">Cancel</Button>
+            </DialogClose>
+            <Button
+              type="submit"
+              disabled={isPending}
+              onClick={() => leaveGuest(isAdjusted)}
+            >
+              Unassign
+            </Button>
+          </div>
+        </form>
       </DialogContent>
     </Dialog>
   );

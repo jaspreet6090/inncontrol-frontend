@@ -52,10 +52,12 @@ export const useAssignBed = ({
       toast.success("Bed assigned successfully");
       useAddTenantStore.getState().setTenant({} as TenantStore);
       queryClient.refetchQueries({ queryKey: ["beds", roomId] });
+      queryClient.refetchQueries({ queryKey: ["assignedTenants"] });
       queryClient.refetchQueries({ queryKey: ["rooms"] });
       setOpen(false);
     },
     onError: (error) => {
+      toast.dismiss();
       toast.error(parseError(error));
     },
   });

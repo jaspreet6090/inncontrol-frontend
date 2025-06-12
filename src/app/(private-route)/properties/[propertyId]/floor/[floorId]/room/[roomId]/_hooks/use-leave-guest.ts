@@ -23,6 +23,7 @@ export default function useLeaveGuest(_id: string,setOpen: React.Dispatch<React.
       toast.success("Guest removed successfully");
       queryClient.invalidateQueries({ queryKey: ["assignedTenants"] });
       queryClient.invalidateQueries({ queryKey: ["beds"] });
+      queryClient.invalidateQueries({ queryKey: ["all-guests"] });
       setOpen(false);
     },
     onError: (error) => {
