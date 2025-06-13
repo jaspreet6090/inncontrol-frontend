@@ -13,7 +13,7 @@ import useGetCustomExpenseCategories from "../_hooks/use-get-custom-expense-cate
 import { ArrowDown, LucidePlusCircle } from "lucide-react";
 import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 import AnimationLoader from "@/components/global/animation-loader";
-import { AddPropertySheet } from "../../properties/_components/add-property-sheet";
+import { AddPropertySheet } from "../../(property-layout)/properties/_components/add-property-sheet";
 import formatCurrency from "@/helpers/currency-formatter";
 
 export default function Main() {
@@ -35,7 +35,8 @@ export default function Main() {
           <h2>Expenses</h2>
           {currentUser.data?.propertyId && (
             <Badge className="text-sm">
-              Total Categories - <span>{expenseMetrics.categories.length-1}</span>
+              Total Categories -{" "}
+              <span>{expenseMetrics.categories.length - 1}</span>
             </Badge>
           )}
         </div>

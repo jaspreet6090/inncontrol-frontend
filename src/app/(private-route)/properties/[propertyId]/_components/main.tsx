@@ -1,6 +1,6 @@
 "use client";
 import { Button } from "@/components/ui/button";
-import useGetProperty from "../../_hooks/use-get-property";
+import useGetProperty from "../../../(property-layout)/properties/_hooks/use-get-property";
 import { ArrowLeft, PlusCircle } from "lucide-react";
 import Link from "next/link";
 import Divider from "@/components/ui/divider";

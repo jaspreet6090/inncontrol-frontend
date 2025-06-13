@@ -7,11 +7,11 @@ import { LucidePlusCircle } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { BsFillHouseHeartFill } from "react-icons/bs";
-import { AddPropertySheet } from "../../properties/_components/add-property-sheet";
+import { AddPropertySheet } from "../../(property-layout)/properties/_components/add-property-sheet";
 import Loader from "@/components/global/loader";
 import useGetDashboardMetrics from "../_hooks/use-get-dashboard";
 import { dashboardMetricsIcon } from "@/constants/config";
-import OccupancyPieChart from "../../properties/_components/occupany-pie-chart";
+import OccupancyPieChart from "../../(property-layout)/properties/_components/occupany-pie-chart";
 import BarGraph from "./bar-graph";
 import formatCurrency from "@/helpers/currency-formatter";
 

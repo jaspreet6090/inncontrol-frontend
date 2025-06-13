@@ -51,7 +51,7 @@ export default function OccupancyRoomTablePage({
         header: "Floor Name",
         cell: (info) => (
           <Link
-            href={`properties/${propertyId}/floor/${info.row.original.floorId}`}
+            href={`${propertyId}/floor/${info.row.original.floorId}`}
             className="text-blue-600 font-semibold hover:underline"
           >
             {info.getValue() as string}
@@ -63,7 +63,7 @@ export default function OccupancyRoomTablePage({
         header: "Room Number",
         cell: (info) => (
           <Link
-            href={`properties/${propertyId}/floor/${info.row.original.floorId}/room/${info.row.original.roomId}`}
+            href={`${propertyId}/floor/${info.row.original.floorId}/room/${info.row.original.roomId}`}
             className="text-blue-600 font-semibold hover:underline"
           >
             {info.getValue() as string}

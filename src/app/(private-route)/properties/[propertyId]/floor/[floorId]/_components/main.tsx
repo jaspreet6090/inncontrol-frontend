@@ -21,7 +21,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { MdBed } from "react-icons/md";
-import useGetProperty from "@/app/(private-route)/properties/_hooks/use-get-property";
+import useGetProperty from "@/app/(private-route)/(property-layout)/properties/_hooks/use-get-property";
 import ReactSelect from "@/components/ui/react-select";
 import { toast } from "sonner";
 import {
@@ -314,7 +314,14 @@ export default function Main({ floorId }: { floorId: string }) {
                           title="Are you sure you want to delete this room?"
                           description="This action cannot be undone. This will permanently delete your data from our servers."
                         >
-                          <button disabled={room.totalBeds !== room.availableBeds} className={cn('w-full cursor-pointer text-red-600 text-sm hover:bg-accent py-2 px-4 text-left  border-b', room.totalBeds !== room.availableBeds && 'pointer-events-none opacity-50')}>
+                          <button
+                            disabled={room.totalBeds !== room.availableBeds}
+                            className={cn(
+                              "w-full cursor-pointer text-red-600 text-sm hover:bg-accent py-2 px-4 text-left  border-b",
+                              room.totalBeds !== room.availableBeds &&
+                                "pointer-events-none opacity-50"
+                            )}
+                          >
                             Delete
                           </button>
                         </ConfirmationDialog>
