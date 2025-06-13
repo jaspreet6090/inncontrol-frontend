@@ -28,7 +28,7 @@ export default function BarGraph({
     );
 
   return (
-    <div className="border p-6 rounded-lg">
+    <div className="border py-4 sm:p-6 rounded-lg min-h-80">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart
           data={data}
