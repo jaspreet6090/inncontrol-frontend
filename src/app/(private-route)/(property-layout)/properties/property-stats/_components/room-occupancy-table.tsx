@@ -10,12 +10,14 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import Loader from "@/components/global/loader";
-import useGetRoomwiseOccupancy from "../_hooks/use-get-roomwise-occupancy";
+import useGetRoomwiseOccupancy from "../../_hooks/use-get-roomwise-occupancy";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import { MdBed } from "react-icons/md";
 import ReactTable from "@/components/react-table/table";
+import { Plus } from "lucide-react";
+import AssignTenantsSheet from "@/app/(private-route)/properties/[propertyId]/floor/[floorId]/room/[roomId]/_components/assign-tenants-sheet";
 
 type Room = {
   roomId: string;
@@ -92,11 +94,54 @@ export default function OccupancyRoomTablePage({
       {
         accessorKey: "availableBeds",
         header: "Available Beds",
-        cell: (info) => (
-          <Badge variant={"available"} className="font-bold">
-            {info.getValue() as number} <MdBed className="size-4!" />
-          </Badge>
-        ),
+        cell: (info) => {
+          if (info.getValue() === 0) {
+            return (
+              <Badge variant={"available"} className="font-bold">
+                {info.getValue() as number} <MdBed className="size-4!" />
+              </Badge>
+            );
+          } else {
+            if (info.row.original.availableBeds !== 1) {
+              return (
+                <Link
+                  href={`${propertyId}/floor/${info.row.original.floorId}/room/${info.row.original.roomId}`}
+                  className="flex items-center gap-2"
+                  title="Assign Tenants"
+                >
+                  <Badge variant={"available"} className="font-bold">
+                    {info.getValue() as number} <MdBed className="size-4!" />
+                  </Badge>
+                  <Plus className="size-4! bg-blue-600 text-white rounded-full" />
+                </Link>
+              );
+            } else {
+              return (
+
+                //TODO: add bedId and rentType and rentPerBed
+                <AssignTenantsSheet
+                  roomId={info.row.original.roomId}
+                  bedId={""}
+                  rentType={"shared"}
+                  rentPerBed={0}
+                  // bedId={info.row.original.bedId ?? ""}
+                  // rentType={info.row.original.rentType ?? "shared"}
+                  // rentPerBed={info.row.original.rentPerBed ?? 0}
+                >
+                  <div
+                    title="Assign Tenants"
+                    className="flex items-center gap-2 cursor-pointer"
+                  >
+                    <Badge variant={"available"} className="font-bold">
+                      {info.getValue() as number} <MdBed className="size-4!" />
+                    </Badge>
+                    <Plus className="size-4! bg-blue-600 text-white rounded-full" />
+                  </div>
+                </AssignTenantsSheet>
+              );
+            }
+          }
+        },
       },
     ],
     [propertyId]

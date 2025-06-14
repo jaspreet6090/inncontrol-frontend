@@ -11,7 +11,7 @@ import { AddPropertySheet } from "../../(property-layout)/properties/_components
 import Loader from "@/components/global/loader";
 import useGetDashboardMetrics from "../_hooks/use-get-dashboard";
 import { dashboardMetricsIcon } from "@/constants/config";
-import OccupancyPieChart from "../../(property-layout)/properties/_components/occupany-pie-chart";
+import OccupancyPieChart from "../../(property-layout)/properties/property-stats/_components/occupany-pie-chart";
 import BarGraph from "./bar-graph";
 import formatCurrency from "@/helpers/currency-formatter";
 

@@ -3,9 +3,9 @@
 import Loader from "@/components/global/loader";
 import AnimatedCounter from "@/components/global/animated-counter";
 import NoData from "@/components/global/no-data";
-import useGetPropertyOccupancy from "../../_hooks/use-get-property-occupancy";
-import OccupancyRoomTablePage from "../../_components/room-occupancy-table";
-import OccupancyPieChart from "../../_components/occupany-pie-chart";
+import useGetPropertyOccupancy from "../_hooks/use-get-property-occupancy";
+import OccupancyRoomTablePage from "./room-occupancy-table";
+import OccupancyPieChart from "./occupany-pie-chart";
 
 export default function Main() {
   const { data, isLoading } = useGetPropertyOccupancy();
