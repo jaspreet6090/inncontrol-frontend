@@ -1,5 +1,5 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Building2Icon, LockIcon, UserIcon } from "lucide-react";
+import { Building2Icon,  UserIcon } from "lucide-react";
 
 export default function Main() {
   return (
