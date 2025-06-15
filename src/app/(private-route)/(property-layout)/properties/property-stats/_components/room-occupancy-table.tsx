@@ -10,7 +10,9 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import Loader from "@/components/global/loader";
-import useGetRoomwiseOccupancy from "../../_hooks/use-get-roomwise-occupancy";
+import useGetRoomwiseOccupancy, {
+  TRoomOccupancy,
+} from "../_hooks/use-get-roomwise-occupancy";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
@@ -18,16 +20,6 @@ import { MdBed } from "react-icons/md";
 import ReactTable from "@/components/react-table/table";
 import { Plus } from "lucide-react";
 import AssignTenantsSheet from "@/app/(private-route)/properties/[propertyId]/floor/[floorId]/room/[roomId]/_components/assign-tenants-sheet";
-
-type Room = {
-  roomId: string;
-  roomNumber: string;
-  totalBeds: number;
-  availableBeds: number;
-  occupiedBeds: number;
-  floorId: string;
-  floorName: string;
-};
 
 export default function OccupancyRoomTablePage({
   propertyId,
@@ -46,7 +38,7 @@ export default function OccupancyRoomTablePage({
   );
 
   // Memoize the columns definition to prevent unnecessary re-renders
-  const columns = useMemo<ColumnDef<Room>[]>(
+  const columns = useMemo<ColumnDef<TRoomOccupancy>[]>(
     () => [
       {
         accessorKey: "floorName",
@@ -73,12 +65,37 @@ export default function OccupancyRoomTablePage({
         ),
       },
       {
+        accessorKey: "rentType",
+        header: "Rent Type",
+        cell: (info) => (
+          <Badge
+            variant={
+              info.row.original.rentType === "shared" ? "secondary" : "default"
+            }
+            className="font-bold capitalize"
+          >
+            {info.getValue() as string}
+          </Badge>
+        ),
+      },
+      {
+        accessorKey: "rentPerBed",
+        header: "Rent Per Bed",
+        cell: (info) => (
+          <p className="font-bold">₹ {info.getValue() as number}</p>
+        ),
+      },
+      {
         accessorKey: "totalBeds",
         header: "Total Beds",
         cell: (info) => (
-          <Badge variant={"secondary"} className="font-bold">
-            {info.getValue() as number} <MdBed className="size-4!" />
-          </Badge>
+          <Link
+            href={`${propertyId}/floor/${info.row.original.floorId}/room/${info.row.original.roomId}`}
+          >
+            <Badge variant={"secondary"} className="font-bold">
+              {info.getValue() as number} <MdBed className="size-4!" />
+            </Badge>
+          </Link>
         ),
       },
 
@@ -86,9 +103,13 @@ export default function OccupancyRoomTablePage({
         accessorKey: "occupiedBeds",
         header: "Occupied Beds",
         cell: (info) => (
-          <Badge variant={"occupied"} className="font-bold">
-            {info.getValue() as number} <MdBed className="size-4!" />
-          </Badge>
+          <Link
+            href={`${propertyId}/floor/${info.row.original.floorId}/room/${info.row.original.roomId}`}
+          >
+            <Badge variant={"occupied"} className="font-bold">
+              {info.getValue() as number} <MdBed className="size-4!" />
+            </Badge>
+          </Link>
         ),
       },
       {
@@ -117,16 +138,11 @@ export default function OccupancyRoomTablePage({
               );
             } else {
               return (
-
-                //TODO: add bedId and rentType and rentPerBed
                 <AssignTenantsSheet
                   roomId={info.row.original.roomId}
-                  bedId={""}
-                  rentType={"shared"}
-                  rentPerBed={0}
-                  // bedId={info.row.original.bedId ?? ""}
-                  // rentType={info.row.original.rentType ?? "shared"}
-                  // rentPerBed={info.row.original.rentPerBed ?? 0}
+                  bedId={info.row.original.bedId ?? ""}
+                  rentType={info.row.original.rentType}
+                  rentPerBed={info.row.original.rentPerBed}
                 >
                   <div
                     title="Assign Tenants"

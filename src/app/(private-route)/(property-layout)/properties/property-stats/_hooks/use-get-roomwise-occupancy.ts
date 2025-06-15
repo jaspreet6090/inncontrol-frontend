@@ -3,18 +3,21 @@ import request from "@/helpers/request";
 import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
+export type TRoomOccupancy = {
+  roomId: string;
+  roomNumber: string;
+  totalBeds: number;
+  availableBeds: number;
+  occupiedBeds: number;
+  floorId: string;
+  floorName: string;
+  rentType: 'shared' | 'private'
+  rentPerBed: number;
+  bedId?: string;
+}
 interface Response {
   data: {
-    rooms: {
-      
-      roomId: string;
-      roomNumber: string;
-      totalBeds: number;
-      availableBeds: number;
-      occupiedBeds: number;
-      floorId: string;
-      floorName: string;
-    }[];
+    rooms: TRoomOccupancy[];
     floors: {
       _id: string;
       floorNumber: number;
@@ -24,6 +27,7 @@ interface Response {
   currentPage: number;
   totalPages: number;
   totalRooms: number;
+  
 }
 export default function useGetRoomwiseOccupancy(
   floorId?: string,

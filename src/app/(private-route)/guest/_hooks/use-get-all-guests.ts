@@ -14,6 +14,7 @@ export default function useGetAllGuests(
       return (await request)<{ data: TAllGuest[]; cursor?: string }>({
         url: "assigned-tenants/all",
         params: {
+          limit: 12,
           search,
           ...(type !== "All" && { type }),
           propertyId: currentUser.data?.propertyId,

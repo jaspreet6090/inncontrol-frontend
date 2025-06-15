@@ -54,6 +54,7 @@ export const useAssignBed = ({
       queryClient.refetchQueries({ queryKey: ["beds", roomId] });
       queryClient.refetchQueries({ queryKey: ["assignedTenants"] });
       queryClient.refetchQueries({ queryKey: ["rooms"] });
+      queryClient.refetchQueries({ queryKey: ["roomwise-occupancy"] });
       setOpen(false);
     },
     onError: (error) => {
