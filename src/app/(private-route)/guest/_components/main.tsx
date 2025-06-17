@@ -42,7 +42,7 @@ export default function Main() {
                     ? "Total Guests"
                     : stat[0] === "activeTenants"
                       ? "Active Guests"
-                      : "Inactive Guests"}
+                      : "Past Guests"}
                 </p>
               </div>
             ))}

@@ -22,7 +22,7 @@ type TGuestUser = {
     fixedMonthlyRent: number;
     addRentOn: string;
     securityDeposit: number;
-    roomNumber: string;
+    roomNumber?: string;
     dateOfJoining: string;
     moveOutDate?: string;
     noticePeriodDays: string;
