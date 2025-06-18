@@ -25,7 +25,7 @@ const validator = z.object({
 });
 
 export default function useEditProperty(
-  setOpen: React.Dispatch<React.SetStateAction<boolean>>
+  setOpen?: React.Dispatch<React.SetStateAction<boolean>>
 ) {
   const queryClient = useQueryClient();
   return useMutation({
@@ -49,7 +49,7 @@ export default function useEditProperty(
       toast.dismiss();
       toast.success("Property updated successfully");
       queryClient.invalidateQueries({ queryKey: ["property"] });
-      setOpen(false);
+      setOpen?.(false);
     },
     onError: (error, _, id) => toast.error(parseError(error), { id }),
   });

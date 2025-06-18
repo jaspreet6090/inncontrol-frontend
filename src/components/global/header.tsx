@@ -81,7 +81,7 @@ export default function Header({ fullView = true }: { fullView?: boolean }) {
             width={100}
             priority
             height={100}
-            className="w-32 dark:invert"
+            className="w-32 h-8 dark:invert"
           />
         </Link>
 

@@ -27,7 +27,7 @@ export const navLinks = [
 
 export const floorOptions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
-export const propertyType = ["Hostel", "Pg", "Flat"];
+export const propertyType = ["Hostel", "PG", "Flat","Shopping Complex"];
 
 export const dashboardMetricsIcon = {
   "0": <FaMoneyBillTrendUp />,

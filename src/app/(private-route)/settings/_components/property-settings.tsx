@@ -1,0 +1,313 @@
+"use client";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+
+import { useEffect, useState } from "react";
+import { usePropertyStore } from "@/app/(private-route)/(property-layout)/properties/_hooks/use-property-store";
+import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { propertyType } from "@/constants/config";
+import RequiredStar from "@/components/ui/required-star";
+import { Textarea } from "@/components/ui/textarea";
+
+import { ScrollArea } from "@radix-ui/react-scroll-area";
+import useEditProperty from "../../(property-layout)/properties/_hooks/use-edit-property";
+import useGetProperty from "../../(property-layout)/properties/_hooks/use-get-property";
+import { useGetCurrentUser } from "@/hooks/use-get-current-user";
+
+export default function PropertySettings() {
+  const currentUser = useGetCurrentUser();
+  const store = usePropertyStore();
+  const editProperty = useEditProperty();
+  const { data: property } = useGetProperty(currentUser.data?._id ?? "");
+
+  useEffect(() => {
+    if (property) {
+      store.setProperty(property.property);
+    }
+  }, [property]);
+  return (
+    <main>
+      <h2 className="mt-6">Property Settings</h2>
+      <form
+        className="grid grid-cols-2 gap-4 mt-8"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (
+            !store.property.name ||
+            !store.property.type ||
+            !store.property.totalFloors
+          )
+            return;
+
+          if (editProperty.isPending) return;
+          editProperty.mutate();
+        }}
+        
+      >
+        <>
+          <div className="col-span-2">
+            <Label className=" mb-1.5" htmlFor="maintenance">
+              Under Maintaince <RequiredStar />
+            </Label>
+            <Select
+              value={store.property.maintenance?.isOngoing ? "Yes" : "No"}
+              onValueChange={(e) =>
+                store.setProperty({
+                  ...store.property,
+                  maintenance: {
+                    ...store.property.maintenance,
+                    isOngoing: e === "Yes" ? true : false,
+                  },
+                })
+              }
+            >
+              <SelectTrigger id="maintenance" className="w-full">
+                <SelectValue placeholder="Select Maintenance Status" />
+              </SelectTrigger>
+              <SelectContent>
+                <div className="grid ">
+                  {["Yes", "No"].map((item) => (
+                    <SelectItem
+                      className="hover:bg-muted"
+                      key={item}
+                      value={item}
+                    >
+                      {item}
+                    </SelectItem>
+                  ))}
+                </div>
+              </SelectContent>
+            </Select>
+          </div>
+
+          {store.property.maintenance?.isOngoing ? (
+            <div>
+              <Label htmlFor="maintenance-description" className=" mb-1.5">
+                Maintaince Description
+              </Label>
+              <Textarea
+                rows={2}
+                className="resize-none"
+                id="maintenance-description"
+                placeholder="Enter Maintaince Description"
+                value={store.property.maintenance?.description ?? ""}
+                onChange={(e) =>
+                  store.setProperty({
+                    ...store.property,
+                    maintenance: {
+                      ...store.property.maintenance,
+                      isOngoing: true,
+                      description: e.target.value,
+                    },
+                  })
+                }
+              />
+            </div>
+          ) : (
+            <>
+              <div>
+                <Label htmlFor="name" className=" mb-1.5">
+                  Property Name <RequiredStar />
+                </Label>
+                <Input
+                  required
+                  id="name"
+                  placeholder="Enter Property Name"
+                  value={store.property.name ?? ""}
+                  onChange={(e) =>
+                    store.setProperty({
+                      ...store.property,
+                      name: e.target.value,
+                    })
+                  }
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="description" className=" mb-1.5">
+                  Description
+                </Label>
+                <Textarea
+                  rows={2}
+                  className="resize-none"
+                  id="description"
+                  placeholder="Enter  Description"
+                  value={store.property.description ?? ""}
+                  onChange={(e) =>
+                    store.setProperty({
+                      ...store.property,
+                      description: e.target.value,
+                    })
+                  }
+                />
+              </div>
+
+              <div className="">
+                <Label className=" mb-1.5" htmlFor="type">
+                  Property Type <RequiredStar />
+                </Label>
+                <Select
+                  value={store.property.type}
+                  onValueChange={(e) =>
+                    store.setProperty({ ...store.property, type: e })
+                  }
+                >
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Select Property Type" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <div className="grid ">
+                      {propertyType.map((item) => (
+                        <SelectItem
+                          className="hover:bg-muted"
+                          key={item}
+                          value={item}
+                        >
+                          {item}
+                        </SelectItem>
+                      ))}
+                    </div>
+                  </SelectContent>
+                </Select>
+              </div>
+              {/* <div className="">
+                <Label className=" mb-1.5" htmlFor="totalFloors">
+                  Total No. of Floors <RequiredStar />
+                </Label>
+                <Select
+                  onValueChange={(e) =>
+                    store.setProperty({
+                      ...store.property,
+                      totalFloors: parseInt(e),
+                    })
+                  }
+                >
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Select Total No. of Floors" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <div className="grid">
+                      {floorOptions.map((item) => (
+                        <SelectItem
+                          className="hover:bg-muted"
+                          key={item}
+                          value={String(item)}
+                        >
+                          {item}
+                        </SelectItem>
+                      ))}
+                    </div>
+                  </SelectContent>
+                </Select>
+              </div> */}
+              <div>
+                <Label htmlFor="location" className=" mb-1.5">
+                  Property Location <RequiredStar />
+                </Label>
+                <Input
+                  id="location"
+                  placeholder="Enter Property Location"
+                  value={store.property.location ?? ""}
+                  onChange={(e) =>
+                    store.setProperty({
+                      ...store.property,
+                      location: e.target.value,
+                    })
+                  }
+                />
+              </div>
+              <div>
+                <Label htmlFor="address" className=" mb-1.5">
+                  Property Address
+                </Label>
+                <Input
+                  id="address"
+                  placeholder="Enter Property Address"
+                  value={store.property.address ?? ""}
+                  onChange={(e) =>
+                    store.setProperty({
+                      ...store.property,
+                      address: e.target.value,
+                    })
+                  }
+                />
+              </div>
+              <div>
+                <Label htmlFor="city" className=" mb-1.5">
+                  City
+                </Label>
+                <Input
+                  id="city"
+                  placeholder="Enter City"
+                  value={store.property.city ?? ""}
+                  onChange={(e) =>
+                    store.setProperty({
+                      ...store.property,
+                      city: e.target.value,
+                    })
+                  }
+                />
+              </div>
+              <div>
+                <Label htmlFor="pincode" className=" mb-1.5">
+                  Pincode
+                </Label>
+                <Input
+                  id="pincode"
+                  placeholder="Enter Pincode"
+                  value={store.property.pincode ?? ""}
+                  onChange={(e) =>
+                    store.setProperty({
+                      ...store.property,
+                      pincode: e.target.value,
+                    })
+                  }
+                />
+              </div>
+            </>
+          )}
+        </>
+
+        <div className="grid grid-cols-2  gap-4  border-t pt-4 col-span-2">
+          <Button
+            size={"lg"}
+            variant="outline"
+            
+            className="w-full"
+            type="button"
+            disabled={
+              editProperty.isPending ||
+              store.property === property?.property ||
+              !property?.property
+            }
+            onClick={() => {
+              store.setProperty(property?.property ?? ({} as TProperty));
+            }}
+          >
+            Cancel
+          </Button>
+
+          <Button
+            size={"lg"}
+            type="submit"
+            className="w-full"
+            disabled={
+              editProperty.isPending ||
+              store.property === property?.property ||
+              !property?.property
+            }
+          >
+            {editProperty.isPending ? "Updating..." : "Update Property"}
+          </Button>
+        </div>
+      </form>
+    </main>
+  );
+}

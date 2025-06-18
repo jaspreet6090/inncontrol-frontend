@@ -119,9 +119,9 @@ export default function Main() {
                       </button>
                     </EditPropertySheet>
 
-                    <p className="cursor-pointer text-red-600 text-sm hover:bg-accent  border-b  py-2 px-4 text-left">
+                    {/* <p className="cursor-pointer text-red-600 text-sm hover:bg-accent  border-b  py-2 px-4 text-left">
                       Delete
-                    </p>
+                    </p> */}
                   </PopoverContent>
                 </Popover>
               </div>
