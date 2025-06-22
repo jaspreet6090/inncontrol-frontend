@@ -6,6 +6,26 @@ import { useEffect, useState } from "react";
 import PropertySettings from "./property-settings";
 import AggreementSettings from "./aggreement-settings";
 import ProfileSettings from "./profile-settings";
+import ReactSelect from "@/components/ui/react-select";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+
+const tabs = [
+  {
+    label: "Account",
+    value: "account",
+    icon: <UserIcon className="size-4!" />,
+  },
+  {
+    label: "Property",
+    value: "property",
+    icon: <Building2Icon className="size-4!" />,
+  },
+  {
+    label: "Aggreement",
+    value: "aggreement",
+    icon: <NotebookPenIcon className="size-4!" />,
+  },
+]
 
 export default function Main() {
   const router = useRouter();
@@ -22,25 +42,35 @@ export default function Main() {
     <main className="container pb-16 pt-10">
       <div className="section-style">
         <h2>Settings</h2>
-        <Tabs defaultValue={value}>
-          <TabsList className="w-full sm:w-1/2 mt-4 space-x-2 bg-transparent">
-            {[
-              {
-                label: "Account",
-                value: "account",
-                icon: <UserIcon className="size-4!" />,
-              },
-              {
-                label: "Property",
-                value: "property",
-                icon: <Building2Icon className="size-4!" />,
-              },
-              {
-                label: "Aggreement",
-                value: "aggreement",
-                icon: <NotebookPenIcon className="size-4!" />,
-              },
-            ].map((item) => (
+
+        <Select value={value} onValueChange={(val) => {
+        setValue(val);
+        router.push(`/settings?tab=${val}`);
+       }}>
+        <SelectTrigger className="w-full md:w-1/2 mt-4 sm:hidden"> 
+          <SelectValue placeholder="Select an option" />
+        </SelectTrigger>
+        <SelectContent>
+          {tabs.map((item) => (
+            <SelectItem key={item.value} value={item.value}>
+              {item.icon}
+              {item.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+       </Select>
+
+
+        <Tabs
+          value={value}
+          onValueChange={(val) => {
+            setValue(val);
+            router.push(`/settings?tab=${val}`);
+          }}
+        >
+          <TabsList className="w-full md:w-1/2 mt-4 space-x-2 bg-transparent hidden sm:flex">
+            {
+            tabs.map((item) => (
               <TabsTrigger
                 className="data-[state=active]:bg-accent-foreground data-[state=active]:text-accent h-10 px-4"
                 key={item.value}
@@ -57,15 +87,17 @@ export default function Main() {
             ))}
           </TabsList>
           <TabsContent value="account">
-            <ProfileSettings/>
+            <ProfileSettings />
           </TabsContent>
           <TabsContent value="property">
-            <PropertySettings/>
+            <PropertySettings />
           </TabsContent>
           <TabsContent value="aggreement">
-              <AggreementSettings/>
+            <AggreementSettings />
           </TabsContent>
         </Tabs>
+
+       
       </div>
     </main>
   );

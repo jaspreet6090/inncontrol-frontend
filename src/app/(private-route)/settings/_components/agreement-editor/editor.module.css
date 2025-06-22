@@ -1,0 +1,462 @@
+/* TipTap Editor Styles */
+.proseMirror {
+    outline: none;
+    padding: 1rem;
+    min-height: 200px;
+    max-height: 600px;
+    overflow-y: auto;
+  }
+  
+  /* Text Formatting */
+  .proseMirror strong {
+    font-weight: 700;
+  }
+  
+  .proseMirror em {
+    font-style: italic;
+  }
+  
+  .proseMirror u {
+    text-decoration: underline;
+  }
+  
+  .proseMirror s {
+    text-decoration: line-through;
+  }
+  
+  .proseMirror code {
+    background-color: #f3f4f6;
+    padding: 0.125rem 0.25rem;
+    border-radius: 0.25rem;
+    font-family: "Courier New", monospace;
+    font-size: 0.875em;
+  }
+  
+  .proseMirror sub {
+    vertical-align: sub;
+    font-size: smaller;
+  }
+  
+  .proseMirror sup {
+    vertical-align: super;
+    font-size: smaller;
+  }
+  
+  /* Headings */
+  .proseMirror h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 1.5rem 0 1rem 0;
+    line-height: 1.2;
+  }
+  
+  .proseMirror h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 1.25rem 0 0.75rem 0;
+    line-height: 1.3;
+  }
+  
+  .proseMirror h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 1rem 0 0.5rem 0;
+    line-height: 1.4;
+  }
+  
+  /* Paragraphs and Line Breaks */
+  .proseMirror p {
+    margin: 0.5rem 0;
+    line-height: 1.6;
+  }
+  
+  .proseMirror p:empty {
+    min-height: 1.2em;
+  }
+  
+  .proseMirror br {
+    display: block;
+    margin: 0.5em 0;
+    content: "";
+  }
+  
+  /* Lists */
+  .proseMirror ul {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+    margin: 1rem 0;
+  }
+  
+  .proseMirror ol {
+    list-style-type: decimal;
+    padding-left: 1.5rem;
+    margin: 1rem 0;
+  }
+  
+  .proseMirror li {
+    margin: 0.25rem 0;
+    padding-left: 0.25rem;
+    line-height: 1.5;
+  }
+  
+  .proseMirror ul ul {
+    list-style-type: circle;
+    margin: 0.5rem 0;
+  }
+  
+  .proseMirror ol ol {
+    list-style-type: lower-alpha;
+    margin: 0.5rem 0;
+  }
+  
+  .proseMirror ul ol,
+  .proseMirror ol ul {
+    margin: 0.5rem 0;
+  }
+  
+  /* Ensure list markers are visible */
+  .proseMirror li::marker {
+    color: inherit;
+  }
+  
+  /* Tables */
+  .proseMirror table {
+    border-collapse: collapse;
+    border: 1px solid #d1d5db;
+    margin: 1rem 0;
+    width: 100%;
+    table-layout: fixed;
+  }
+  
+  .proseMirror td,
+  .proseMirror th {
+    border: 1px solid #d1d5db;
+    padding: 0.5rem;
+    vertical-align: top;
+    word-wrap: break-word;
+    min-width: 100px;
+  }
+  
+  .proseMirror th {
+    background-color: #f9fafb;
+    font-weight: 600;
+    text-align: left;
+  }
+  
+  .proseMirror tbody tr:nth-child(even) {
+    background-color: #fafafa;
+  }
+  
+  .proseMirror tbody tr:hover {
+    background-color: #f5f5f5;
+  }
+  
+  /* Table selection styles */
+  .proseMirror .selectedCell {
+    background-color: #e0f2fe;
+    position: relative;
+  }
+  
+  .proseMirror .column-resize-handle {
+    background-color: #3b82f6;
+    bottom: -2px;
+    position: absolute;
+    right: -2px;
+    top: 0;
+    width: 4px;
+    pointer-events: none;
+  }
+  
+  /* Blockquotes */
+  .proseMirror blockquote {
+    border-left: 4px solid #d1d5db;
+    padding-left: 1rem;
+    margin: 1rem 0;
+    font-style: italic;
+    color: #6b7280;
+    background-color: #f9fafb;
+    padding: 1rem;
+    border-radius: 0.25rem;
+  }
+  
+  .proseMirror blockquote p {
+    margin: 0.5rem 0;
+  }
+  
+  /* Links */
+  .proseMirror a {
+    color: #3b82f6;
+    text-decoration: underline;
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+  
+  .proseMirror a:hover {
+    color: #1d4ed8;
+  }
+  
+  /* Horizontal Rules */
+  .proseMirror hr {
+    border: none;
+    border-top: 2px solid #e5e7eb;
+    margin: 2rem 0;
+  }
+  
+  /* Code Blocks */
+  .proseMirror pre {
+    background-color: #f3f4f6;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin: 1rem 0;
+    overflow-x: auto;
+    font-family: "Courier New", monospace;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  
+  .proseMirror pre code {
+    background: none;
+    padding: 0;
+    border-radius: 0;
+    font-size: inherit;
+  }
+  
+  /* Text Alignment */
+  .proseMirror [style*="text-align: left"] {
+    text-align: left;
+  }
+  
+  .proseMirror [style*="text-align: center"] {
+    text-align: center;
+  }
+  
+  .proseMirror [style*="text-align: right"] {
+    text-align: right;
+  }
+  
+  .proseMirror [style*="text-align: justify"] {
+    text-align: justify;
+  }
+  
+  /* Highlight */
+  .proseMirror mark {
+    background-color: #fef08a;
+    padding: 0.125rem 0.25rem;
+    border-radius: 0.125rem;
+  }
+  
+  /* Placeholder */
+  .proseMirror p.is-editor-empty:first-child::before {
+    color: #9ca3af;
+    content: attr(data-placeholder);
+    float: left;
+    height: 0;
+    pointer-events: none;
+    font-style: italic;
+  }
+  
+  /* Focus styles */
+  .proseMirror:focus {
+    outline: none;
+  }
+  
+  /* Selection styles */
+  .proseMirror ::selection {
+    background-color: #dbeafe;
+  }
+  
+  .proseMirror ::-moz-selection {
+    background-color: #dbeafe;
+  }
+  
+  /* Drag and drop styles */
+  .proseMirror .ProseMirror-drop-cursor {
+    border-left: 2px solid #3b82f6;
+    margin-left: -1px;
+    margin-right: -1px;
+    pointer-events: none;
+    position: absolute;
+  }
+  
+  /* Gapcursor styles */
+  .proseMirror .ProseMirror-gapcursor {
+    display: none;
+    pointer-events: none;
+    position: absolute;
+  }
+  
+  .proseMirror .ProseMirror-gapcursor:after {
+    border-top: 1px solid #3b82f6;
+    content: "";
+    display: block;
+    position: absolute;
+    top: -1px;
+    width: 20px;
+  }
+  
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .proseMirror {
+      padding: 0.75rem;
+    }
+    
+    .proseMirror h1 {
+      font-size: 1.75rem;
+    }
+    
+    .proseMirror h2 {
+      font-size: 1.375rem;
+    }
+    
+    .proseMirror h3 {
+      font-size: 1.125rem;
+    }
+    
+    .proseMirror table {
+      font-size: 0.875rem;
+    }
+    
+    .proseMirror td,
+    .proseMirror th {
+      padding: 0.375rem;
+      min-width: 80px;
+    }
+  }
+  
+  /* Preview Styles */
+  .previewContent {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    line-height: 1.6;
+  }
+  
+  .previewContent br {
+    display: block;
+    margin: 0.5em 0;
+    content: "";
+  }
+  
+  .previewContent p {
+    margin: 0.5rem 0;
+    white-space: pre-wrap;
+  }
+  
+  .previewContent p:empty {
+    min-height: 1.2em;
+    display: block;
+  }
+  
+  .previewContent ul {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+    margin: 1rem 0;
+  }
+  
+  .previewContent ol {
+    list-style-type: decimal;
+    padding-left: 1.5rem;
+    margin: 1rem 0;
+  }
+  
+  .previewContent li {
+    margin: 0.25rem 0;
+    line-height: 1.5;
+  }
+  
+  .previewContent ul ul {
+    list-style-type: circle;
+    margin: 0.5rem 0;
+  }
+  
+  .previewContent ol ol {
+    list-style-type: lower-alpha;
+    margin: 0.5rem 0;
+  }
+  
+  .previewContent table {
+    border-collapse: collapse;
+    border: 1px solid #d1d5db;
+    margin: 1rem 0;
+    width: 100%;
+  }
+  
+  .previewContent td,
+  .previewContent th {
+    border: 1px solid #d1d5db;
+    padding: 0.5rem;
+    vertical-align: top;
+  }
+  
+  .previewContent th {
+    background-color: #f9fafb;
+    font-weight: 600;
+  }
+  
+  .previewContent blockquote {
+    border-left: 4px solid #d1d5db;
+    padding-left: 1rem;
+    margin: 1rem 0;
+    font-style: italic;
+    color: #6b7280;
+    background-color: #f9fafb;
+    padding: 1rem;
+    border-radius: 0.25rem;
+  }
+  
+  .previewContent code {
+    background-color: #f3f4f6;
+    padding: 0.125rem 0.25rem;
+    border-radius: 0.25rem;
+    font-family: "Courier New", monospace;
+    font-size: 0.875em;
+  }
+  
+  .previewContent pre {
+    background-color: #f3f4f6;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin: 1rem 0;
+    overflow-x: auto;
+    font-family: "Courier New", monospace;
+    font-size: 0.875rem;
+  }
+  
+  .previewContent a {
+    color: #3b82f6;
+    text-decoration: underline;
+  }
+  
+  .previewContent a:hover {
+    color: #1d4ed8;
+  }
+  
+  .previewContent h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 1.5rem 0 1rem 0;
+  }
+  
+  .previewContent h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 1.25rem 0 0.75rem 0;
+  }
+  
+  .previewContent h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 1rem 0 0.5rem 0;
+  }
+  
+  .previewContent hr {
+    border: none;
+    border-top: 2px solid #e5e7eb;
+    margin: 2rem 0;
+  }
+  
+  .previewContent mark {
+    background-color: #fef08a;
+    padding: 0.125rem 0.25rem;
+    border-radius: 0.125rem;
+  }
+  

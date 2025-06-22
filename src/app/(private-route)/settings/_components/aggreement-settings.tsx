@@ -1,11 +1,11 @@
-import Tiptap from "./editor";
+import AgreementEditor from "./agreement-editor";
 
 export default function AggreementSettings() {
     return (
-      <main>
+      <main className="grid">
         <h2 className="mt-6">Aggreement Settings</h2>
 
-        <Tiptap/>   
+        <AgreementEditor/>   
       </main>
     );
   }
