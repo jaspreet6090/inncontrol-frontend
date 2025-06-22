@@ -3,14 +3,7 @@
 import { useState } from "react";
 import TipTapEditor from "./_components/tip-tap-editor";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import styles from "./editor.module.css";
+import "./editor.module.css";
 import { useEditorStore } from "./store";
 import { PdfExporter } from "./_components/pdf-exporter";
 

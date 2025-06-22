@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import PropertySettings from "./property-settings";
 import AggreementSettings from "./aggreement-settings";
 import ProfileSettings from "./profile-settings";
-import ReactSelect from "@/components/ui/react-select";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const tabs = [
