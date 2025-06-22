@@ -49,7 +49,7 @@ export default function ReactTable<TData>({
   });
 
   return (
-    <div className="rounded-md border w-[82vw] sm:w-full">
+    <div className="rounded-md border w-full">
       <Table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (

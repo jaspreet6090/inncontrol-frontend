@@ -14,7 +14,13 @@ import {
 import { useTheme } from "next-themes";
 import { Button } from "../ui/button";
 import { LuChevronDown, LuMenu, LuMoon, LuSun } from "react-icons/lu";
-import { Sheet, SheetClose, SheetContent, SheetTrigger } from "../ui/sheet";
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetTitle,
+  SheetTrigger,
+} from "../ui/sheet";
 import { usePathname } from "next/navigation";
 import { navLinks } from "@/constants/config";
 import { useGetCurrentUser } from "@/hooks/use-get-current-user";
@@ -119,11 +125,9 @@ export default function Header({ fullView = true }: { fullView?: boolean }) {
             </Popover>
           )}
 
-          {
-            isClient &&  !currentUser.isLoading  && currentUser.data && (
-              <Notifications />
-            )
-          }
+          {isClient && !currentUser.isLoading && currentUser.data && (
+            <Notifications />
+          )}
 
           {!currentUser.data && view !== "small" && (
             <Button asChild>
@@ -190,9 +194,19 @@ export default function Header({ fullView = true }: { fullView?: boolean }) {
                 </Button>
               </SheetTrigger>
               <SheetContent className="grid w-full max-w-56 grid-rows-[auto_auto_1fr_auto] gap-0 p-2 data-[state=closed]:duration-200 data-[state=open]:duration-200 sm:max-w-56 transition-all duration-300 opacity-0 data-[state=open]:opacity-100 translate-y-2 data-[state=open]:translate-y-0 ">
+                <SheetTitle className="mt-4">
+                  <Image
+                    src="/logo.png"
+                    alt="logo"
+                    width={100}
+                    priority
+                    height={100}
+                    className="w-32 h-8 dark:invert"
+                  />
+                </SheetTitle>
                 <div
                   aria-label="Sidebar"
-                  className=" grid grid-cols-1 gap-4 mt-10"
+                  className=" grid grid-cols-1 gap-4 mt-6"
                 >
                   {currentUser.data ? (
                     <>
@@ -242,7 +256,7 @@ export default function Header({ fullView = true }: { fullView?: boolean }) {
                           </Button>
                         </SheetClose>
                       ))}
-                      <SheetClose asChild>
+                      <SheetClose asChild className="border-t">
                         <Logout />
                       </SheetClose>
                     </>

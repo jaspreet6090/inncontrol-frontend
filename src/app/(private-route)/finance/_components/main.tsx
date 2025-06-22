@@ -112,7 +112,7 @@ export default function Main() {
 
   const allEntries = entries?.pages.flatMap((page) => page.entries) || [];
   return (
-    <main className=" container pb-16 pt-8">
+    <main className=" container pb-16 pt-8 grid grid-cols-1">
       <section className="section-style ">
         <h2>Finance</h2>
 
