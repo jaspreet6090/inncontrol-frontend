@@ -5,11 +5,13 @@ import {
   LuSettings,
   LuUsers,
 } from "react-icons/lu";
+
 import { GiReceiveMoney, GiPayMoney } from "react-icons/gi";
 import {
   FaMoneyBillTransfer,
   FaMoneyBillTrendUp,
   FaMoneyCheck,
+  FaPeopleGroup
 } from "react-icons/fa6";
 import { MdBed, MdOutlineAutoGraph, MdOutlineSecurity } from "react-icons/md";
 import { TbTransactionRupee } from "react-icons/tb";
@@ -21,6 +23,7 @@ export const navLinks = [
   { label: "Guest", href: "/guest", icon: <LuUsers /> },
   { label: "Expenses", href: "/expenses", icon: <FaMoneyBillTransfer /> },
   { label: "Finance", href: "/finance", icon: <LuBadgeDollarSign /> },
+  { label: "CRM", href: "/crm", icon: <FaPeopleGroup /> },
   { label: "Settings", href: "/settings", icon: <LuSettings /> },
   // { label: "Analytics", href: "/analytics", icon: <LuChartNoAxesCombined /> },
 ];
