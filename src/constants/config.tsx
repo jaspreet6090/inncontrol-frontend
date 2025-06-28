@@ -11,11 +11,12 @@ import {
   FaMoneyBillTransfer,
   FaMoneyBillTrendUp,
   FaMoneyCheck,
-  FaPeopleGroup
+  FaPeopleGroup,
 } from "react-icons/fa6";
 import { MdBed, MdOutlineAutoGraph, MdOutlineSecurity } from "react-icons/md";
 import { TbTransactionRupee } from "react-icons/tb";
 import { CgArrowsBreakeH } from "react-icons/cg";
+import { GiForkKnifeSpoon } from "react-icons/gi";
 
 export const navLinks = [
   { label: "Dashboard", href: "/dashboard", icon: <LuLayoutDashboard /> },
@@ -25,12 +26,12 @@ export const navLinks = [
   { label: "Finance", href: "/finance", icon: <LuBadgeDollarSign /> },
   { label: "CRM", href: "/crm", icon: <FaPeopleGroup /> },
   { label: "Settings", href: "/settings", icon: <LuSettings /> },
-  // { label: "Analytics", href: "/analytics", icon: <LuChartNoAxesCombined /> },
+  { label: "Mess", href: "/mess", icon: <GiForkKnifeSpoon /> },
 ];
 
 export const floorOptions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
-export const propertyType = ["Hostel", "PG", "Flat","Shopping Complex"];
+export const propertyType = ["Hostel", "PG", "Flat", "Shopping Complex"];
 
 export const dashboardMetricsIcon = {
   "0": <FaMoneyBillTrendUp />,

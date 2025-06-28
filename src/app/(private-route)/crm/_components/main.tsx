@@ -6,6 +6,7 @@ import PastAnnouncements from "./past-announcements";
 import PastLeads from "./past-leads";
 import { useRouter, useSearchParams } from "next/navigation";
 import AddAnnouncements from "./add-announcements";
+import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 
 const tabs = [
   { label: "Announcements", value: "announcements" },
@@ -18,6 +19,7 @@ export default function CrmMain() {
   );
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { data: currentUser } = useGetCurrentUser();
   useEffect(() => {
     const tab = searchParams.get("tab");
     if (tab) {
@@ -37,7 +39,7 @@ export default function CrmMain() {
               <PlusIcon className="w-4 h-4" />
               Leads
             </Button>
-            <AddAnnouncements>
+            <AddAnnouncements propertyId={currentUser?.propertyId}>
               <Button>
                 <PlusIcon className="w-4 h-4" />
                 Announcements
@@ -95,7 +97,9 @@ export default function CrmMain() {
         ))}
       </div>
 
-      {activeTab === "announcements" && <PastAnnouncements />}
+      {activeTab === "announcements" && (
+        <PastAnnouncements propertyId={currentUser?.propertyId || ""} />
+      )}
       {activeTab === "leads" && <PastLeads />}
     </main>
   );

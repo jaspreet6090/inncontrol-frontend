@@ -10,7 +10,7 @@ const nextConfig: NextConfig = {
     }
     return config;
   },  
-  trailingSlash: true,
+  // trailingSlash: true,
   images: {
     remotePatterns: [
       {
