@@ -5,7 +5,6 @@ import { format } from "date-fns";
 import {
   Tooltip,
   TooltipContent,
-  TooltipDemo,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { TooltipProvider } from "@radix-ui/react-tooltip";

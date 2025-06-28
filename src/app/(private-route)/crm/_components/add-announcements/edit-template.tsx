@@ -1,13 +1,10 @@
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { useCRMStore } from "../../_store/use-crm-store";
-import { Template, templateSchema } from "../../_validator";
-import { Control, Controller, FieldErrors, useForm, UseFormRegister } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { Template } from "../../_validator";
+import { Control, Controller, FieldErrors, UseFormRegister } from "react-hook-form";
 import ErrorMessage from "@/components/global/error-message";
 import { DatePicker } from "@/components/ui/date-picker";
-import { useEffect } from "react";
 
 export default function EditTemplate({
   register,

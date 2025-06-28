@@ -18,7 +18,7 @@ export default function useGetAllAnnouncements(
       request<Response>({
         url: "/announcements",
         params: {
-          limit: 2,
+        //   limit: 2,
           page,
           propertyId,
         },

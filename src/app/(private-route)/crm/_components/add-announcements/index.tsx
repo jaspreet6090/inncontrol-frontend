@@ -10,7 +10,6 @@ import {
 import EditTemplate from "./edit-template";
 import { useCRMStore } from "../../_store/use-crm-store";
 import SelectTenants from "./select-tenants";
-import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 import { useState } from "react";
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
