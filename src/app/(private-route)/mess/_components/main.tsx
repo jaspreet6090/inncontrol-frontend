@@ -11,7 +11,7 @@ export default function Main() {
       .toLowerCase() as TDay
   );
   return (
-    <main className="container pb-16 pt-8">
+    <main className="container pb-16 pt-8 grid gap-4">
       <section className="section-style">
         <h2>Mess Management</h2>
       </section>
