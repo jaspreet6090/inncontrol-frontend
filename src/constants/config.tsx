@@ -25,8 +25,8 @@ export const navLinks = [
   { label: "Expenses", href: "/expenses", icon: <FaMoneyBillTransfer /> },
   { label: "Finance", href: "/finance", icon: <LuBadgeDollarSign /> },
   { label: "CRM", href: "/crm", icon: <FaPeopleGroup /> },
-  { label: "Settings", href: "/settings", icon: <LuSettings /> },
   { label: "Mess", href: "/mess", icon: <GiForkKnifeSpoon /> },
+  { label: "Settings", href: "/settings", icon: <LuSettings /> },
 ];
 
 export const floorOptions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
