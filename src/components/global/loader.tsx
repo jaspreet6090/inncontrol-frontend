@@ -1,18 +1,14 @@
 import { cn } from "@/lib/utils";
-import { LuLoaderCircle } from "react-icons/lu";
+import { Loader2 } from "lucide-react";
 
 export default function Loader({
-  parentClassName = "",
+  parentClassName,
 }: {
   parentClassName?: string;
 }) {
   return (
-    <div
-      className={
-        (cn("flex justify-center items-center h-screen"), parentClassName)
-      }
-    >
-      <LuLoaderCircle className="animate-spin h-8 w-8" />
+    <div className={cn("flex justify-center items-center", parentClassName)}>
+      <Loader2 className="animate-spin h-8 w-8" />
     </div>
   );
 }
