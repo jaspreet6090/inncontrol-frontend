@@ -39,7 +39,7 @@ export default function MealSchedule({ currentDay }: { currentDay: TDay }) {
     <div className="space-y-6 section-style mt-8">
       <div className="text-center mb-8">
         <h2 className="text-2xl font-bold  mb-2  capitalize">
-          Today's Menu - {currentDay}
+          Today&apos;s Menu - {currentDay}
         </h2>
         <p className="text-muted-foreground">Fresh meals prepared with care</p>
       </div>
