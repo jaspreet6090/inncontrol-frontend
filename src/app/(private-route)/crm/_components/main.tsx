@@ -3,18 +3,19 @@ import { Button } from "@/components/ui/button";
 import { BellIcon, PlusIcon, UserIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import PastAnnouncements from "./past-announcements";
-import PastLeads from "./past-leads";
 import { useRouter, useSearchParams } from "next/navigation";
 import AddAnnouncements from "./add-announcements";
 import { useGetCurrentUser } from "@/hooks/use-get-current-user";
+import LeadDialog from "./lead-dailog";
+import AllCustomers from "./all-customers";
 
 const tabs = [
   { label: "Announcements", value: "announcements" },
-  { label: "Leads", value: "leads" },
+  { label: "Customers", value: "customers" },
 ];
 
 export default function CrmMain() {
-  const [activeTab, setActiveTab] = useState<"announcements" | "leads">(
+  const [activeTab, setActiveTab] = useState<"announcements" | "customers">(
     "announcements"
   );
   const router = useRouter();
@@ -23,7 +24,7 @@ export default function CrmMain() {
   useEffect(() => {
     const tab = searchParams.get("tab");
     if (tab) {
-      setActiveTab(tab as "announcements" | "leads");
+      setActiveTab(tab as "announcements" | "customers");
     } else {
       setActiveTab("announcements");
     }
@@ -35,10 +36,12 @@ export default function CrmMain() {
         <div className="flex justify-between items-center mb-8 flex-wrap gap-4">
           <h2>Customer Relationship Management</h2>
           <div className="flex items-center gap-4">
-            <Button variant="outline">
-              <PlusIcon className="w-4 h-4" />
-              Leads
-            </Button>
+            <LeadDialog type="add" propertyId={currentUser?.propertyId}>
+              <Button variant="outline">
+                <PlusIcon className="w-4 h-4" />
+                Customer
+              </Button>
+            </LeadDialog>
             <AddAnnouncements propertyId={currentUser?.propertyId}>
               <Button>
                 <PlusIcon className="w-4 h-4" />
@@ -51,15 +54,16 @@ export default function CrmMain() {
         <div className="grid grid-cols-1 md:grid-cols-3  gap-4">
           {[
             {
-              label: "Leads",
-              value: 100,
-              icon: <UserIcon className="w-4 h-4 lg:w-6 lg:h-6" />,
-            },
-            {
               label: "Announcements",
               value: 100,
               icon: <BellIcon className="w-4 h-4 lg:w-6 lg:h-6" />,
             },
+            {
+              label: "Customers",
+              value: 100,
+              icon: <UserIcon className="w-4 h-4 lg:w-6 lg:h-6" />,
+            },
+
             {
               label: "Active Guests",
               value: 100,
@@ -88,7 +92,7 @@ export default function CrmMain() {
             title={item.label}
             variant={activeTab === item.value ? "default" : "outline"}
             onClick={() => {
-              setActiveTab(item.value as "announcements" | "leads");
+              setActiveTab(item.value as "announcements" | "customers");
               router.push(`/crm?tab=${item.value}`);
             }}
           >
@@ -100,7 +104,9 @@ export default function CrmMain() {
       {activeTab === "announcements" && (
         <PastAnnouncements propertyId={currentUser?.propertyId || ""} />
       )}
-      {activeTab === "leads" && <PastLeads />}
+      {activeTab === "customers" && (
+        <AllCustomers propertyId={currentUser?.propertyId || ""} />
+      )}
     </main>
   );
 }
