@@ -11,6 +11,7 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "InnControl",
   description: "InnControl is a platform for hostel management",
+  manifest: "/manifest.json",
 };
 
 export default function RootLayout({
