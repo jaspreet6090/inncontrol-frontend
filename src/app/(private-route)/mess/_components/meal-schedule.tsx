@@ -135,7 +135,7 @@ export default function MealSchedule({ propertyId }: { propertyId: string }) {
 
                             {entry.preferences?.length > 0 && (
                               <div className="flex flex-wrap gap-2 items-center">
-                                <span className="font-semibold text-gray-900 text-sm ">Prefrences:</span>  {entry.preferences.slice(0, 3).map((pref, idx) => (
+                                <span className="font-semibold text-gray-900 text-sm ">Preferences:</span>  {entry.preferences.slice(0, 3).map((pref, idx) => (
                                   <Badge key={idx} variant="outline" className="text-sm font-normal dark:invert">
                                     {pref}
                                   </Badge>

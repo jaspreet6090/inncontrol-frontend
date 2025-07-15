@@ -7,7 +7,7 @@ type TReposnse = {
     name: string;
     location: string;
   };
-  mess: {
+  menu: {
     weeklyMenu: TMessMenu["weeklyMenu"];
     pricing: TMessPricing;
     propertyId: string;
@@ -19,12 +19,13 @@ type TReposnse = {
 export default function useGetPublicMessMenu(propertyId: string) {
   return useQuery({
     queryKey: ["public-mess-menu", propertyId],
-    queryFn: () =>
-      request<TReposnse>({
+    queryFn: () => {
+      return request<TReposnse>({
         url: `/mess-menus/public`,
         params: {
           propertyId,
         },
-      }),
+      });
+    },
   });
 }
