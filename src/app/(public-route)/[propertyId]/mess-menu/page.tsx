@@ -7,7 +7,10 @@ export const metadata = {
 }
 
 
-export default function MessMenuPublic({params} : {params: {propertyId: string}}) {
-    const {propertyId} = params;
-    return <Main propertyId={propertyId}/>;
+export default async function MessMenuPublic({ params }: { params: Promise<{ propertyId: string }> }) {
+    {
+        const { propertyId } = await params;
+        return <Main propertyId={propertyId} />;
+
+    }
 }
