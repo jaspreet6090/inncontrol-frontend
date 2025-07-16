@@ -21,7 +21,7 @@ export default function useGetPublicMessMenu(propertyId: string) {
     queryKey: ["public-mess-menu", propertyId],
     queryFn: () => {
       return request<TReposnse>({
-        url: `/mess-menus/public`,
+        url: `/public`,
         params: {
           propertyId,
         },
