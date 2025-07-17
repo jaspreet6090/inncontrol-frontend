@@ -14,6 +14,7 @@ import { Badge } from "@/components/ui/badge";
 import { useEffect, useMemo, useState } from "react";
 import QRCodeDialog from "./qr-code-dialog";
 import Link from "next/link";
+import UpdatePricing from "./use-update-pricing";
 
 
 
@@ -86,7 +87,10 @@ export default function Main() {
 
       <div className="flex items-center justify-between gap-2">
         <h3>Pricing</h3>
-        <Button variant={"outline"} onClick={() => setShowPricing(!showPricing)}>{showPricing ? "Hide" : "Show"}</Button>
+        <div className="flex gap-2">
+          <UpdatePricing menuId={getMessMenu.data?._id || ""} prevPricing={getMessMenu.data?.pricing ? JSON.parse(JSON.stringify(getMessMenu.data?.pricing)) : {}} />
+          <Button variant={"outline"} onClick={() => setShowPricing(!showPricing)}>{showPricing ? "Hide" : "Show"}</Button>
+        </div>
       </div>
       {/* Pricing */}
       {

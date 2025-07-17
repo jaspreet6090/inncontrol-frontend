@@ -38,8 +38,8 @@ type TMessMenu = {
 };
 
 type TPricingOptions = {
-  monthly: number;
-  yearly: number;
+  monthly?: number;
+  yearly?: number;
 }
 
 
