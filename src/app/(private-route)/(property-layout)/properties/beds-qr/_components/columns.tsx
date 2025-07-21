@@ -1,7 +1,8 @@
 import { QRCodeDialog } from "@/components/global/qr-code";
 import { Button } from "@/components/ui/button";
 import { ColumnDef, createColumnHelper } from "@tanstack/react-table";
-import { Link, QrCode } from "lucide-react";
+import { ExternalLink, Link as LinkIcon, QrCode } from "lucide-react";
+import Link from "next/link";
 import { toast } from "sonner";
 
 type TBed = {
@@ -14,7 +15,7 @@ type TBed = {
 const columnHelper = createColumnHelper<TBed>();
 
 
-export function bedsColumn(propertyId: string,propertyName: string,) {
+export function bedsColumn(propertyId: string, propertyName: string,) {
 
 
     return [
@@ -39,10 +40,15 @@ export function bedsColumn(propertyId: string,propertyName: string,) {
                 const downloadName = `${floorName}_${roomNumber}_${bedNumber}.png`
                 return (
                     <div className="flex items-center gap-2">
+                        <Button variant="ghost" asChild>
+                            <Link href={URL} target="_blank" rel="noopener noreferrer" aria-label="Open external link">
+                                <ExternalLink className="w-4 h-4" />
+                            </Link>
+                        </Button>
                         <Button variant={"ghost"} onClick={() => {
                             navigator.clipboard.writeText(URL)
                             toast.success("Copied to clipboard", { id: "copy-link" })
-                        }}><Link /></Button>
+                        }}><LinkIcon /></Button>
 
 
                         <QRCodeDialog url={URL} heading={propertyName} downloadName={downloadName}>
