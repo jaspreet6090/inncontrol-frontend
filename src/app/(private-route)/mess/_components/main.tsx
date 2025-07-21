@@ -3,7 +3,7 @@
 import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 import EditMessMenu from "./edit-mess-menu";
 import { Button } from "@/components/ui/button";
-import { SquareMenu, Link as LinkIcon, Pencil, X } from "lucide-react";
+import { SquareMenu, Link as LinkIcon, Pencil, X, Download } from "lucide-react";
 import ReactSelect from "@/components/ui/react-select";
 import { useMessStore } from "../_hooks/use-mess-store";
 import { days } from "@/constants/mess-config";
@@ -12,9 +12,9 @@ import { toast } from "sonner";
 import useGetMess from "../_hooks/use-get-mess";
 import { Badge } from "@/components/ui/badge";
 import { useEffect, useMemo, useState } from "react";
-import QRCodeDialog from "./qr-code-dialog";
 import Link from "next/link";
 import UpdatePricing from "./use-update-pricing";
+import { QRCodeDialog } from "@/components/global/qr-code";
 
 
 
@@ -27,7 +27,7 @@ export default function Main() {
   const { isEditing, setIsEditing, selectedDay, setSelectedDay } = useMessStore();
 
   const publicMessMenuLink = useMemo(() => {
-    return `https://app.inncontrol.in/${currentUser?.propertyId}/mess-menu`;
+    return `${process.env.NEXT_PUBLIC_HOSTED_URL}/${currentUser?.propertyId}/mess-menu`;
   }, [currentUser?.propertyId]);
 
 
@@ -64,7 +64,9 @@ export default function Main() {
 
         <div className="flex flex-wrap items-center justify-between gap-2  mt-4 ">
           <div className="space-x-2 space-y-2">
-            <QRCodeDialog value={publicMessMenuLink} propertyId={currentUser?.propertyId} />
+            <QRCodeDialog url={publicMessMenuLink} heading="Share Mess Menu" downloadName="mess-menu.png"  >
+             <Button variant={"outline"}><Download /> Download QR</Button>
+            </QRCodeDialog>
             <Button variant={"outline"} onClick={() => handleCopyLink(publicMessMenuLink)}><LinkIcon /> Copy Link</Button>
             <Button variant={"outline"} asChild><Link href={publicMessMenuLink} target="_blank">
               <span className="flex items-center gap-2">
