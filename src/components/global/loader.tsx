@@ -7,7 +7,7 @@ export default function Loader({
   parentClassName?: string;
 }) {
   return (
-    <div className={cn("flex justify-center items-center", parentClassName)}>
+    <div className={cn("flex justify-center items-center min-h-screen", parentClassName)}>
       <Loader2 className="animate-spin h-8 w-8" />
     </div>
   );

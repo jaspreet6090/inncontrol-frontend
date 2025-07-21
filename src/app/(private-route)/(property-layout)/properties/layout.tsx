@@ -7,6 +7,20 @@ import { LucidePlusCircle } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+const tabs = [
+  {
+    name: "All Properties",
+    href: "/properties",
+  },
+  {
+    name: "Property Stats",
+    href: "/properties/property-stats",
+  },
+  {
+    name: "Beds QR",
+    href: "/properties/beds-qr",
+  },
+]
 export default function PropertiesLayout({
   children,
 }: {
@@ -51,23 +65,14 @@ export default function PropertiesLayout({
         </div>
       </div>
 
-      <div className=" gap-4 border p-2 bg-background w-full md:w-[40%] rounded-lg grid grid-cols-2  mt-4">
-        {[
-          {
-            name: "All Properties",
-            href: "/properties",
-          },
-          {
-            name: "Property Stats",
-            href: "/properties/property-stats",
-          },
-        ].map(({ name, href }) => (
+      <div className=" gap-4 border p-2 bg-background  rounded-lg flex items-center flex-wrap mt-4">
+        {tabs.map(({ name, href }) => (
           <Button
             key={name}
             title={name}
             asChild
             variant={pathname === href ? "default" : "ghost"}
-            className="text-base h-12"
+            className="text-base h-12 flex-1"
           >
             <Link href={href}>{name}</Link>
           </Button>
