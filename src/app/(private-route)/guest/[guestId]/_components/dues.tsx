@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import Loader from "@/components/global/loader";
 
 const columnHelper = createColumnHelper<TTransaction>();
-export default function Transactions({ guestId }: { guestId: string }) {
+export default function Dues({ guestId }: { guestId: string }) {
   const [page, setPage] = useState(1);
   const { data: transactionsData, isLoading } = useGetAllTransactions(
     page,

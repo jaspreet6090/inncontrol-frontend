@@ -4,57 +4,65 @@ import { toast } from "sonner";
 import { useGuestStore } from "./use-guest-store";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-
 export const useUpdateVerificationDocuments = () => {
   const queryClient = useQueryClient();
   const { guestData } = useGuestStore();
 
   return useMutation({
-    mutationFn: async (userId : string) => {
-      // Get the current files from the store
+    mutationFn: async (userId: string) => {
       const { agreementFile, idFrontImageFile, idBackImageFile } = guestData;
 
-      // Create FormData for file uploads
-      const formData = new FormData();
+      const agreementFormData = new FormData();
+      const documentsFormData = new FormData();
 
-      // Only append files that have been newly selected (have a file object)
       if (agreementFile.file) {
-        formData.append("agreementFile", agreementFile.file);
+        agreementFormData.append("agreementFile", agreementFile.file);
       }
 
       if (idFrontImageFile.file) {
-        formData.append("idFrontImageFile", idFrontImageFile.file);
+        documentsFormData.append("idFrontImageFile", idFrontImageFile.file);
       }
 
       if (idBackImageFile.file) {
-        formData.append("idBackImageFile", idBackImageFile.file);
+        documentsFormData.append("idBackImageFile", idBackImageFile.file);
       }
 
-      // If no files were changed, return early to avoid unnecessary API call
-      if (formData.entries().next().done) {
-        toast.info("No changes to save");
+      const hasAgreement = !agreementFormData.entries().next().done;
+      const hasDocuments = !documentsFormData.entries().next().done;
+
+      if (!hasAgreement && !hasDocuments) {
+        toast.info("No changes to save", { id: "upload-documents" });
         return null;
       }
 
-      // Send the form data to the server
-      return await request({
-        method: "PATCH",
-        url: `/profile/user/upload-documents/${userId}`,
-        data: formData,
+      await Promise.all([
+        hasDocuments &&
+          request({
+            method: "PATCH",
+            url: `/profile/user/upload-documents/${userId}`,
+            data: documentsFormData,
+          }),
+        hasAgreement &&
+          request({
+            method: "PATCH",
+            url: `/profile/user/upload-agreement/${userId}`,
+            data: agreementFormData,
+          }),
+      ]);
+    },
+
+    onMutate: () =>
+      toast.loading("Uploading documents...", { id: "upload-documents" }),
+
+    onSuccess: () => {
+      toast.success("Documents uploaded successfully", {
+        id: "upload-documents",
       });
+      queryClient.refetchQueries({ queryKey: ["guest"] });
     },
-    onMutate: () => toast.loading("Uploading documents..."),
-    onSuccess: (data) => {
-      toast.dismiss();
-      if (data) {
-        toast.success("Documents updated successfully");
-        // Refresh guest data
-        queryClient.refetchQueries({ queryKey: ["guest"] });
-      }
-    },
+
     onError: (error) => {
-      toast.dismiss();
-      toast.error(parseError(error));
+      toast.error(parseError(error), { id: "upload-documents" });
     },
   });
 };

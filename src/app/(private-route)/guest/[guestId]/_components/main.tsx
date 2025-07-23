@@ -14,7 +14,7 @@ import { useGuestStore } from "../_hooks/use-guest-store";
 import { useUpdateProfileImage } from "../_hooks/use-update-guest";
 import ProfileForm from "./profile-form";
 import DocumentForm from "./document-form";
-import Transactions from "./transactions";
+import Dues from "./dues";
 import { format } from "date-fns";
 import getStayingSince from "@/helpers/get-staying-since-date";
 
@@ -26,12 +26,12 @@ export default function Main({ guestId }: { guestId: string }) {
   const { updateGuest, guestData } = useGuestStore();
   const updateProfileImage = useUpdateProfileImage();
 
-  const tabs = ["Profile", "Documents", "Transactions"];
+  const tabs = ["Profile", "Documents", "Dues"];
 
   if (isLoading) return <Loader />;
   else if (!guest) return <NoData />;
 
-  console.log("Guest Data", guest);
+ 
 
   const profileData = [
     {
@@ -75,7 +75,7 @@ export default function Main({ guestId }: { guestId: string }) {
     },
   ];
 
-  console.log("Guest Data", guestData);
+
   return (
     <main className=" container pb-16 pt-8">
       <section className="section-style">
@@ -138,7 +138,7 @@ export default function Main({ guestId }: { guestId: string }) {
       <section className="section-style mt-8 grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="border rounded-md p-4">
           <h3 className="text-xl font-semibold">Financial Summary</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2  gap-4 mt-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3  gap-4 mt-4">
             {[
               {
                 key: "Total Rent",
@@ -147,6 +147,10 @@ export default function Main({ guestId }: { guestId: string }) {
               {
                 key: "Security Deposit",
                 value: `₹ ${guest.rentalDetails?.securityDeposit}`,
+              },
+              {
+                key: "Total Due",
+                value: `₹ ${guest.rentalDetails?.totalDues}`,
               },
             ].map(({ key, value }, index) => (
               <div
@@ -228,7 +232,7 @@ export default function Main({ guestId }: { guestId: string }) {
       <section className="section-style mt-8">
         {selectedTab === "Profile" && <ProfileForm guestId={guestId} />}
         {selectedTab === "Documents" && <DocumentForm guestId={guestId} />}
-        {selectedTab === "Transactions" && <Transactions guestId={guestId} />}
+        {selectedTab === "Dues" && <Dues guestId={guestId} />}
       </section>
     </main>
   );

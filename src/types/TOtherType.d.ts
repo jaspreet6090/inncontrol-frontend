@@ -19,6 +19,7 @@ type TGuestUser = {
   user: NewUserType;
   rentalDetails: {
     fullName: string;
+    totalDues: number;
     fixedMonthlyRent: number;
     addRentOn: string;
     securityDeposit: number;
