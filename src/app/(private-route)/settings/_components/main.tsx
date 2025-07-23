@@ -1,12 +1,13 @@
 "use client";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Building2Icon, NotebookPenIcon, UserIcon } from "lucide-react";
+import { Building2Icon, NotebookPenIcon, QrCode, UserIcon } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import PropertySettings from "./property-settings";
 import AggreementSettings from "./aggreement-settings";
 import ProfileSettings from "./profile-settings";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import BedsQR from "./beds-qr/main";
 
 const tabs = [
   {
@@ -23,6 +24,11 @@ const tabs = [
     label: "Aggreement",
     value: "aggreement",
     icon: <NotebookPenIcon className="size-4!" />,
+  },
+  {
+    label: "Beds QR",
+    value: "beds-qr",
+    icon: <QrCode className="size-4!" />,
   },
 ]
 
@@ -93,6 +99,9 @@ export default function Main() {
           </TabsContent>
           <TabsContent value="aggreement">
             <AggreementSettings />
+          </TabsContent>
+          <TabsContent value="beds-qr">
+            <BedsQR />
           </TabsContent>
         </Tabs>
 

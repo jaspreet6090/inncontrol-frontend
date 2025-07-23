@@ -1,16 +1,16 @@
 "use client";
 
 import { useGetCurrentUser } from "@/hooks/use-get-current-user";
-import useGetBedsInfo from "../_hooks/use-get-beds-info";
+import useGetBedsInfo from "./_hooks/use-get-beds-info";
 import ReactTable from "@/components/react-table/table";
-import { bedsColumn } from "./columns";
+import { bedsColumn } from "./_components/columns";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import ReactSelect from "@/components/ui/react-select";
 import Loader from "@/components/global/loader";
 
-export default function Main() {
+export default function BedsQR() {
     const [page, setPage] = useState(1);
     const [roomId, setRoomId] = useState<string | null>(null);
     const { data: currentUser } = useGetCurrentUser();
@@ -50,7 +50,7 @@ export default function Main() {
                     <div className="h-[400px] flex items-center justify-center"><Loader /></div>
                 ) : bedsInfo && (
                     <>
-                        <ReactTable data={bedsInfo?.beds} columns={bedsColumn(propertyId,bedsInfo.property.name)} />
+                        <ReactTable data={bedsInfo?.beds} columns={bedsColumn(propertyId, bedsInfo.property.name)} />
                         <div className="flex items-center gap-4 justify-center mt-6">
                             <Button size={"sm"} onClick={() => setPage(page - 1)} disabled={page === 1 || bedsInfo.pagination.totalPages === 1} >Previous</Button>
                             <Badge className="text-sm" variant={"secondary"} >1/1</Badge>

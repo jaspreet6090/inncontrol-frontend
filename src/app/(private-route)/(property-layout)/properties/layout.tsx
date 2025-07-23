@@ -16,10 +16,7 @@ const tabs = [
     name: "Property Stats",
     href: "/properties/property-stats",
   },
-  {
-    name: "Beds QR",
-    href: "/properties/beds-qr",
-  },
+
 ]
 export default function PropertiesLayout({
   children,

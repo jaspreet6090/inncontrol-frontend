@@ -310,6 +310,8 @@ export default function GuestTable() {
     );
   }
 
+
+
   return (
     <>
       <div className="section-style">
