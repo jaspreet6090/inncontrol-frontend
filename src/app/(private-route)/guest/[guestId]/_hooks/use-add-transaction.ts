@@ -32,16 +32,14 @@ export default function useAddTransaction(
         data: { ...validatedData, propertyId: currentUser.data?.propertyId },
       });
     },
-    onMutate: () => toast.loading("Please wait..."),
+    onMutate: () => toast.loading("Please wait...", { id: "add-transaction" }),
     onSuccess: () => {
-      toast.dismiss();
-      toast.success("Transaction Added Successfully");
-      queryClient.refetchQueries({ queryKey: ["transactions"] });
+      toast.success("Transaction Added Successfully", { id: "add-transaction" });
+      queryClient.refetchQueries({ queryKey: ["dues"] });
       setOpen(false);
     },
     onError: (error) => {
-      toast.dismiss();
-      toast.error(parseError(error));
+      toast.error(parseError(error), { id: "add-transaction" });
     },
   });
 }

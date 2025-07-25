@@ -1,4 +1,4 @@
-type TTransaction = {
+type TDue = {
   amount: number;
   categoryName: string;
   dueDate: Date;
@@ -8,4 +8,5 @@ type TTransaction = {
   _id: string;
   createdAt: Date;
   updatedAt: Date;
+  
 };

@@ -55,4 +55,8 @@ export const dueCategories = [
     _id: "6849a45c148bea9900364dcb",
     name: "Adjusted from deposit",
   },
+  {
+    _id: "687fd1da375ece1f8e12329c",
+    name: "Rent Due",
+  }
 ];

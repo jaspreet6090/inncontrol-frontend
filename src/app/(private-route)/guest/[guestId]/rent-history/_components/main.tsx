@@ -11,7 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { ArrowLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
 
-export default function Main({ guestId }: { guestId: string }) {
+export default function RentHistory({ guestId }: { guestId: string }) {
   const [page, setPage] = useState(1);
   const router = useRouter();
 

@@ -28,5 +28,6 @@ type TGuestUser = {
     moveOutDate?: string;
     noticePeriodDays: string;
     agreementPeriodMonths: string;
+    assignedTenantId?: string;
   };
 };

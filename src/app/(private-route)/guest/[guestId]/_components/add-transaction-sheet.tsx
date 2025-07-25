@@ -26,7 +26,7 @@ export default function AddTransactionSheet({
   const params = useParams();
   const guestId = params.guestId as string;
   const [open, setOpen] = useState(false);
-  const { transaction, updateTransactionField, resetTransaction } =
+  const { transaction, updateTransactionField, reseTDue } =
     useTransactionStore();
   const addTransaction = useAddTransaction(setOpen);
 
@@ -35,13 +35,13 @@ export default function AddTransactionSheet({
       open={open}
       onOpenChange={(e) => {
         setOpen(e);
-        resetTransaction();
+        reseTDue();
       }}
     >
       <SheetTrigger asChild>{children}</SheetTrigger>
       <SheetContent className="py-4">
         <SheetHeader>
-          <SheetTitle>Add Transaction</SheetTitle>
+          <SheetTitle>Add Due</SheetTitle>
         </SheetHeader>
 
         <div className="p-4">
@@ -59,6 +59,7 @@ export default function AddTransactionSheet({
                 Category <RequiredStar />
               </Label>
               <ReactSelect
+                required
                 placeholder="Select Category"
                 id="category"
                 options={dueCategories.map((cat) => ({
@@ -110,6 +111,7 @@ export default function AddTransactionSheet({
                 Amount <RequiredStar />
               </Label>
               <Input
+                required
                 id="amount"
                 type="number"
                 placeholder="Enter Amount"

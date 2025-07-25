@@ -17,6 +17,7 @@ import DocumentForm from "./document-form";
 import Dues from "./dues";
 import { format } from "date-fns";
 import getStayingSince from "@/helpers/get-staying-since-date";
+import RentHistory from "../rent-history/_components/main";
 
 export default function Main({ guestId }: { guestId: string }) {
   const [selectedTab, setSelectedTab] = useState("Profile");
@@ -26,7 +27,7 @@ export default function Main({ guestId }: { guestId: string }) {
   const { updateGuest, guestData } = useGuestStore();
   const updateProfileImage = useUpdateProfileImage();
 
-  const tabs = ["Profile", "Documents", "Dues"];
+  const tabs = ["Profile", "Documents", "Dues", "Passbook"];
 
   if (isLoading) return <Loader />;
   else if (!guest) return <NoData />;
@@ -77,7 +78,7 @@ export default function Main({ guestId }: { guestId: string }) {
 
 
   return (
-    <main className=" container pb-16 pt-8">
+    <main className=" container pb-16 pt-8 grid grid-cols-1 gap-8">
       <section className="section-style">
         <div className="flex items-center">
           <Button variant={"ghost"} size={"icon"} onClick={() => router.back()}>
@@ -232,7 +233,8 @@ export default function Main({ guestId }: { guestId: string }) {
       <section className="section-style mt-8">
         {selectedTab === "Profile" && <ProfileForm guestId={guestId} />}
         {selectedTab === "Documents" && <DocumentForm guestId={guestId} />}
-        {selectedTab === "Dues" && <Dues guestId={guestId} />}
+        {selectedTab === "Dues" && <Dues guestId={guestId}  assignedTenantId={guest.rentalDetails.assignedTenantId ?? ""}/>}
+        {selectedTab === "Passbook" && <RentHistory guestId={guest.rentalDetails.assignedTenantId ?? ""} />}
       </section>
     </main>
   );

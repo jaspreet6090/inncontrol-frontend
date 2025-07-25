@@ -9,7 +9,7 @@ import { FaRegUser, FaUser, FaUsers } from "react-icons/fa6";
 export default function Main() {
   const { data: guestStats, isLoading } = useGetGuestStats();
   return (
-    <main className="container pb-16 pt-8">
+    <main className="container pb-16 pt-8  grid grid-cols-1 gap-8">
       <div className="section-style">
         <h2>Guest</h2>
 

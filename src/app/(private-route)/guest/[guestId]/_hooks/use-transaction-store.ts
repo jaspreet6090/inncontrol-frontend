@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-type TTransactionStore = {
+type TDueStore = {
   amount?: number;
   categoryId: string;
   categoryName: string;
@@ -10,16 +10,16 @@ type TTransactionStore = {
 };
 
 type TransactionStore = {
-  transaction: TTransactionStore;
-  setTransaction: (data: TTransactionStore) => void;
-  updateTransactionField: <K extends keyof TTransactionStore>(
+  transaction: TDueStore;
+  seTDue: (data: TDueStore) => void;
+  updateTransactionField: <K extends keyof TDueStore>(
     key: K,
-    value: TTransactionStore[K]
+    value: TDueStore[K]
   ) => void;
-  resetTransaction: () => void;
+  reseTDue: () => void;
 };
 
-const defaultTransaction: TTransactionStore = {
+const defaulTDue: TDueStore = {
   categoryId: "",
   categoryName: "",
   dueDate: new Date(),
@@ -27,10 +27,9 @@ const defaultTransaction: TTransactionStore = {
 };
 
 export const useTransactionStore = create<TransactionStore>((set) => ({
-  transaction: defaultTransaction,
+  transaction: defaulTDue,
 
-  setTransaction: (data: TTransactionStore) =>
-    set(() => ({ transaction: data })),
+  seTDue: (data: TDueStore) => set(() => ({ transaction: data })),
 
   updateTransactionField: (key, value) =>
     set((state) => ({
@@ -40,5 +39,5 @@ export const useTransactionStore = create<TransactionStore>((set) => ({
       },
     })),
 
-  resetTransaction: () => set({ transaction: defaultTransaction }),
+  reseTDue: () => set({ transaction: defaulTDue }),
 }));

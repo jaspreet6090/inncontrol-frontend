@@ -6,7 +6,7 @@ interface ResponseType {
   page: number;
   totalPages: number;
   totalDues: number;
-  data: TTransaction[];
+  data: TDue[];
 }
 export default function useGetAllTransactions(
   page: number,
@@ -15,15 +15,15 @@ export default function useGetAllTransactions(
 ) {
   const currentUser = useGetCurrentUser();
   return useQuery({
-    queryKey: ["transactions", page, limit, tenantId],
+    queryKey: ["dues", page, limit, tenantId],
     queryFn: async () => {
       const response = await request<ResponseType>({
-        url: `get/dues`,
+        url: `get/dues`, 
         params: {
           page,
           limit: limit || 10,
           tenantId,
-          propertyId: currentUser.data?.propertyId
+          propertyId: currentUser.data?.propertyId,
         },
       });
 
