@@ -13,10 +13,19 @@ import { Label } from "@/components/ui/label";
 import Link from "next/link";
 import { useAuthStore } from "@/app/(auth-route)/_hooks/auth-store";
 import { useSignUp } from "../../_hooks/use-sign-up";
+import { useEffect } from "react";
 
 export default function Main() {
   const store = useAuthStore();
   const signUp = useSignUp();
+
+
+  useEffect(() => {
+    // Reset the signup state when the component mounts
+    store.resetSignup();
+
+  }
+    , []);
 
   return (
     <main className="flex min-h-[calc(var(--screen-dvh)-var(--header-height))] items-center justify-center p-4">

@@ -62,7 +62,7 @@ export default function PropertiesLayout({
         </div>
       </div>
 
-      <div className=" gap-4 border p-2 bg-background  rounded-lg flex items-center flex-wrap mt-4">
+      <div className=" gap-4 border p-2 bg-background  rounded-lg sm:w-1/2 grid grid-cols-2 mt-4">
         {tabs.map(({ name, href }) => (
           <Button
             key={name}

@@ -50,7 +50,7 @@ export default function RootHeaderComponent({ currentUser, view }: { currentUser
                                 className="size-7 rounded-full object-cover object-center"
                             />
 
-                            <p className="text-sm ">
+                            <p className="text-sm  w-[10ch] truncate">
                                 {currentUser.name
                                     ? currentUser.name
                                     : currentUser.email}
@@ -72,7 +72,7 @@ export default function RootHeaderComponent({ currentUser, view }: { currentUser
                                 height={28}
                                 className="size-7 rounded-full object-cover object-center"
                             />
-                            <p className="text-sm break-all">
+                            <p className="text-sm break-all w-[30ch]">
                                 {currentUser.name
                                     ? currentUser.name
                                     : currentUser.email}

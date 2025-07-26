@@ -1,14 +1,41 @@
+"use client";
 import Footer from "@/components/global/footer";
 import Header from "@/components/global/header"
 
-export default function Layout({children}: {children: React.ReactNode}) {
+import { useParams, useRouter } from "next/navigation";
+import { useEffect } from "react";
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+
+    const { propertyId } = useParams() as { propertyId: string };
     return (
-      <>
-      <Header varient="public-property-route"/>
-        <main className="bg-background min-h-[calc(var(--screen-dvh)-var(--header-height))]  py-12 ">
-            {children}
-        </main>
-        <Footer/>
+        <>
+            {
+
+                propertyId ? <Navigate route={`/`} /> :
+
+                    <>
+                        <Header varient="public-property-route" />
+                        <main className="bg-background min-h-[calc(var(--screen-dvh)-var(--header-height))]  py-12 ">
+                            {children}
+                        </main>
+                        <Footer />
+
+                    </>
+
+            }
         </>
     );
 }
+
+
+
+const Navigate = ({ route }: { route?: string }) => {
+    const router = useRouter();
+
+    useEffect(() => {
+        router.replace(route || `/sign-in?state=${window.location.href}`);
+    }, [router, route]);
+
+    return null;
+};

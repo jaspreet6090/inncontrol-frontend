@@ -80,10 +80,12 @@ export default function VerifyOTP() {
         </Card>
 
         <p className="text-sm ">
-          Didn’t get the email? Check your spam folder or
+          Didn’t get the email? Check your spam folder 
+          
+          {/* or
           <span className="text-blue-600 cursor-pointer ml-1 hover:underline">
             resend OTP
-          </span>
+          </span> */}
           .
         </p>
 

@@ -118,18 +118,18 @@ export default function GuestTable() {
         header: "Guest Name",
       }),
       columnHelper.accessor("totalAmount", {
-        cell: (info) => <p className="font-bold">₹{info.getValue()}</p>,
+        cell: (info) => <p className="font-bold">₹{info.getValue() ?? "0"}</p>,
         header: "Total",
       }),
       columnHelper.accessor("paidAmount", {
         cell: (info) => (
-          <p className="font-bold text-green-600">₹{info.getValue()}</p>
+          <p className="font-bold text-green-600">₹{info.getValue() ?? "0"}</p>
         ),
         header: "Paid",
       }),
       columnHelper.accessor("pendingAmount", {
         cell: (info) => (
-          <p className="font-bold text-red-500">₹{info.getValue()}</p>
+          <p className="font-bold text-red-500">₹{info.getValue() ?? "0"}</p>
         ),
         header: "Dues",
       }),

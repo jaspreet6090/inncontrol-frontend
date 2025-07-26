@@ -1,7 +1,7 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 import request from "@/helpers/request";
 
-export default function useGetLeads(propertyId: string, limit: number = 10) {
+export default function useGetLeads(propertyId: string, limit: number = 9) {
   return useInfiniteQuery({
     queryKey: ["leads", propertyId],
     queryFn: ({ pageParam }) => {

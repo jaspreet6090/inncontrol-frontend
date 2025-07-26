@@ -45,7 +45,7 @@ export function ConfirmationDialog({
             <AlertDialogCancel>Cancel</AlertDialogCancel>
             {
               buttonComponent ? (
-                <AlertDialogAction onClick={handleConfirm} className="min-w-full">{buttonComponent}</AlertDialogAction>
+                <AlertDialogAction onClick={handleConfirm} className="w-full" asChild>{buttonComponent}</AlertDialogAction>
               ) : (
                 <AlertDialogAction onClick={handleConfirm}>Continue</AlertDialogAction>
               )

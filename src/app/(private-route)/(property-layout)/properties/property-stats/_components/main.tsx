@@ -12,11 +12,13 @@ export default function Main() {
 
   if (isLoading) return <Loader />;
 
-  if (!data) return <NoData />;
+  if (!data) return <div className="mt-8">
+    <NoData />
+  </div>;
 
   return (
     <>
-      <div className="mt-4 bg-background shadow border p-4 lg:p-8 rounded-lg">
+      <div className="mt-4 bg-background shadow border p-4 lg:p-8 rounded-lg ">
         <h2>Property Stats</h2>
         <div className="grid lg:grid-cols-2 gap-8 mt-6 ">
           <div className="p-4 grid sm:grid-cols-2  items-center  gap-6 border rounded-lg">

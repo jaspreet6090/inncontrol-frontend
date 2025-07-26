@@ -23,7 +23,7 @@ const Logout = <T extends string>({
       title="Are you sure you want to logout?"
       description=" "
       buttonComponent={
-        <Button variant={"destructive"} className="w-full">
+        <Button variant={"destructive"} className="w-full block">
           Logout
         </Button>
       }
