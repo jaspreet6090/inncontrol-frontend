@@ -25,7 +25,7 @@ export default function ProfileForm({ guestId }: { guestId: string }) {
   const { guestData, updateGuest } = useGuestStore();
   const { data: guest } = useGetGuest(guestId);
 
-  const updateProfile = useUpdateProfile(guestId);
+  const updateProfile = useUpdateProfile(guestId, setEditable);
 
   function setDataToStore() {
     updateGuest({
@@ -33,9 +33,6 @@ export default function ProfileForm({ guestId }: { guestId: string }) {
       phoneNumber: guest?.user.phoneNumber,
       gender: guest?.user.gender,
       tenantType: guest?.user.tenantType,
-      dateOfBirth: guest?.user.dateOfBirth
-        ? new Date(guest?.user.dateOfBirth)
-        : undefined,
       bloodGroup: guest?.user.bloodGroup,
       courseYear: guest?.user.courseYear,
       officeOrCollegeName: guest?.user.officeOrCollegeName,
@@ -256,7 +253,7 @@ export default function ProfileForm({ guestId }: { guestId: string }) {
                 <Input
                   type={field.type}
                   id={field.id}
-                  readOnly={!editable}
+                  readOnly={field.id === "phoneNumber" ? true : !editable}
                   className={cn(!editable && "cursor-not-allowed")}
                   placeholder={field.placeholder}
                   value={field.value}
@@ -277,9 +274,9 @@ export default function ProfileForm({ guestId }: { guestId: string }) {
               })),
               value: guestData.gender
                 ? {
-                    label: guestData.gender,
-                    value: guestData.gender,
-                  }
+                  label: guestData.gender,
+                  value: guestData.gender,
+                }
                 : undefined,
               required: true,
             },
@@ -292,9 +289,9 @@ export default function ProfileForm({ guestId }: { guestId: string }) {
               })),
               value: guestData.tenantType
                 ? {
-                    label: guestData.tenantType,
-                    value: guestData.tenantType,
-                  }
+                  label: guestData.tenantType,
+                  value: guestData.tenantType,
+                }
                 : undefined,
 
               required: true,
@@ -325,7 +322,8 @@ export default function ProfileForm({ guestId }: { guestId: string }) {
             </Label>
             <DatePicker
               isDisabled={!editable}
-              initialDate={guestData.dateOfBirth}
+              
+              initialDate={guest?.user.dateOfBirth ? new Date(guest?.user.dateOfBirth) : undefined}
               onDateChange={(date) => {
                 updateGuest({
                   dateOfBirth: date,
@@ -430,7 +428,7 @@ export default function ProfileForm({ guestId }: { guestId: string }) {
                   {field.label} {field.required && <RequiredStar />}
                 </Label>
                 {field.id === "currentAddress" ||
-                field.id === "permanentAddress" ? (
+                  field.id === "permanentAddress" ? (
                   <Textarea
                     readOnly={!editable}
                     className={cn(!editable && "cursor-not-allowed")}

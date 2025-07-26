@@ -2,14 +2,14 @@ import { create } from "zustand";
 
 export interface TenantStore {
   name: string;
-  email: string;
-  userId: string;
+  email?: string;
   bedId: string;
   paidAmount: number;
   paymentMethod: "Online" | "Cash" | "UPI";
   discountAmount: number;
   joinDate: Date;
   securityAmount: number;
+  phoneNumber: string;
 }
 type AddTenantStore = {
   tenant: TenantStore;

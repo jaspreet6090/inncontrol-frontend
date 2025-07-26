@@ -8,8 +8,10 @@ import { TenantStore, useAddTenantStore } from "./add-tenant-store";
 import { handleDateAdjustment } from "@/helpers/date-adjustment";
 
 interface TData {
-  userId: string;
   bedId: string;
+  name: string;
+  email?: string;
+  phoneNumber: string;
   paidAmount: number;
   paymentMethod: "Online" | "Cash" | "UPI";
   discountAmount: number;
@@ -18,13 +20,15 @@ interface TData {
 }
 
 const validator = z.object({
-  userId: z.string(),
   bedId: z.string(),
   paidAmount: z.coerce.number(),
   paymentMethod: z.enum(["Cash", "Online", "UPI"]),
   discountAmount: z.coerce.number().optional(),
   joinDate: z.date(),
   securityAmount: z.coerce.number().optional(),
+  phoneNumber: z.string().min(1, "Phone number is required"),
+  name: z.string().min(1, "Name is required"),
+  email: z.string().email("Invalid email format").optional(),
 });
 
 export const useAssignBed = ({
@@ -42,7 +46,7 @@ export const useAssignBed = ({
       const adjustedDate = handleDateAdjustment(data.joinDate);
 
       const res = await request<ApiResponse<TBed>>({
-        url: `/assign-bed`,
+        url: `/add-tenant`,
         method: "POST",
         data: { ...validatedData, joinDate: adjustedDate.toISOString() },
       });

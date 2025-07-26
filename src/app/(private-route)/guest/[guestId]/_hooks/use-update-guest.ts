@@ -33,7 +33,7 @@ const validator = z.object({
     .optional(),
 });
 
-export const useUpdateProfile = (userId: string) => {
+export const useUpdateProfile = (userId: string,setEditable: React.Dispatch<React.SetStateAction<boolean>>) => {
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -61,6 +61,7 @@ export const useUpdateProfile = (userId: string) => {
       toast.dismiss();
       toast.success("Update Guest Details Succesfully");
       queryClient.refetchQueries({ queryKey: ["guest"] });
+      setEditable(false);
     },
     onError: (error) => {
       toast.dismiss();

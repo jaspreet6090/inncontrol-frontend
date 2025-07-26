@@ -19,7 +19,7 @@ export default function useGetNotification() {
     },
     getNextPageParam: (lastPage) => lastPage.cursor,
     initialPageParam: "",
-    refetchInterval: 2 * 60 * 1000, //  2 min
+    refetchInterval: 60 * 60 * 1000, // refetch every hour
     enabled: !!propertyId, // only run when propertyId is available
   });
 }

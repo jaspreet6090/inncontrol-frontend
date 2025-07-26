@@ -60,23 +60,25 @@ function TooltipContent({
   )
 }
 
-const TooltipDemo = ({text,className}:{text:string,className?:string}) => {
+const TooltipDemo = ({ text, className }: { text: string, className?: string }) => {
   return (
-    <TooltipProvider>
-    <Tooltip>
-      <TooltipTrigger>
-        <BsFillQuestionCircleFill />
-      </TooltipTrigger>
-      <TooltipContent align="start" className={className}>
-        {text}
-      </TooltipContent>
-    </Tooltip>
-  </TooltipProvider>
-  
+    <TooltipProvider >
+      <Tooltip  >
+        <TooltipTrigger asChild>
+          <span className="cursor-pointer">
+            <BsFillQuestionCircleFill />
+          </span>
+        </TooltipTrigger>
+        <TooltipContent align="start" className={className}>
+          {text}
+        </TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
+
   )
 }
 
 
 
 
-export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider ,TooltipDemo}
+export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider, TooltipDemo }

@@ -8,7 +8,7 @@ export default function useDeleteDue() {
   return useMutation({
     mutationFn: async (dueId: string) => {
       return await request({
-        url: `delete/due`,
+        url: `/due`,
         method: "DELETE",
         params: {
           dueId,

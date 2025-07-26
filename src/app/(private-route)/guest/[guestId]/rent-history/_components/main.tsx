@@ -11,7 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { ArrowLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
 
-export default function RentHistory({ guestId }: { guestId: string }) {
+export default function RentHistory({ guestId , insideGuestProfile }: { guestId: string , insideGuestProfile?: boolean}) {
   const [page, setPage] = useState(1);
   const router = useRouter();
 
@@ -77,16 +77,24 @@ export default function RentHistory({ guestId }: { guestId: string }) {
 
   return (
     <main className=" container pb-16 pt-8">
-      <section className="bg-background p-4 lg:p-8 border rounded-lg">
-        <div className="flex item-center">
+      <section className={`${!insideGuestProfile ? "bg-background p-4 lg:p-8 border rounded-lg" : ""}`}>
+       {
+        !insideGuestProfile ? (
+           <div className="flex item-center">
           <Button variant={"ghost"} size={"icon"} onClick={() => router.back()}>
             <ArrowLeft />
           </Button>
           <h2 className="ml-2">Rent History</h2>
         </div>
-        <p className="text-lg mt-6">
-          Guest Name : <span className="font-semibold">{data.data.name}</span>
-        </p>
+        ) : (
+         <h2>Passbook</h2>
+        )
+       }
+        {
+          data.data.name && <p className="text-lg mt-6">
+            Guest Name : <span className="font-semibold">{data.data.name}</span>
+          </p>
+        }
 
         <div className="mt-6">
           <ReactTable

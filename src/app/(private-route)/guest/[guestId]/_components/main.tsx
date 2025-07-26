@@ -143,15 +143,15 @@ export default function Main({ guestId }: { guestId: string }) {
             {[
               {
                 key: "Total Rent",
-                value: `₹ ${guest.rentalDetails?.fixedMonthlyRent}`,
+                value: `₹ ${guest.rentalDetails?.fixedMonthlyRent || 0}`,
               },
               {
                 key: "Security Deposit",
-                value: `₹ ${guest.rentalDetails?.securityDeposit}`,
+                value: `₹ ${guest.rentalDetails?.securityDeposit || 0}`,
               },
               {
                 key: "Total Due",
-                value: `₹ ${guest.rentalDetails?.totalDues}`,
+                value: `₹ ${guest.rentalDetails?.totalDues || 0}`,
               },
             ].map(({ key, value }, index) => (
               <div
@@ -234,7 +234,7 @@ export default function Main({ guestId }: { guestId: string }) {
         {selectedTab === "Profile" && <ProfileForm guestId={guestId} />}
         {selectedTab === "Documents" && <DocumentForm guestId={guestId} />}
         {selectedTab === "Dues" && <Dues guestId={guestId}  assignedTenantId={guest.rentalDetails.assignedTenantId ?? ""}/>}
-        {selectedTab === "Passbook" && <RentHistory guestId={guest.rentalDetails.assignedTenantId ?? ""} />}
+        {selectedTab === "Passbook" && <RentHistory guestId={guest.rentalDetails.assignedTenantId ?? ""} insideGuestProfile />}
       </section>
     </main>
   );
