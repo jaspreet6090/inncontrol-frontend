@@ -8,11 +8,13 @@ import { useEffect } from "react";
 export default function Layout({ children }: { children: React.ReactNode }) {
 
     const { propertyId } = useParams() as { propertyId: string };
+
+    console.log("Property ID:", propertyId);
     return (
         <>
             {
 
-                propertyId ? <Navigate route={`/`} /> :
+                !propertyId ? <Navigate route={`/`} /> :
 
                     <>
                         <Header varient="public-property-route" />

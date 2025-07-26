@@ -27,5 +27,6 @@ export default function useGetPublicMessMenu(propertyId: string) {
         },
       });
     },
+   
   });
 }

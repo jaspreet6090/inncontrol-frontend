@@ -60,7 +60,7 @@ export default function MealSchedule({ propertyId }: { propertyId: string }) {
   if (!getMessMenu.isLoading && !currentDaySchedule) {
     return (
       <div className="section-style flex flex-col items-center justify-center py-12 text-center mt-8 text-red-500">
-        Something went wrong, please try again later
+        No Mess Menu Created Create a menu to view the schedule.
       </div>
     );
   }

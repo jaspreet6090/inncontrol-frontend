@@ -11,16 +11,17 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import ReactSelect from "@/components/ui/react-select";
 import { Button } from "@/components/ui/button";
 import Loader from "@/components/global/loader";
+import NoData from "@/components/global/no-data";
 
 export default function Main({ propertyId }: { propertyId: string }) {
     const [selectedDay, setSelectedDay] = useState<TDay>(format(new Date(), "EEEE").toLowerCase() as TDay);
-    const { data, isLoading } = useGetPublicMessMenu(propertyId);
+    const { data, isLoading, error } = useGetPublicMessMenu(propertyId);
 
-    console.log("data", data);
+
     const getMessMenu = data?.menu;
     const currentDaySchedule = getMessMenu?.weeklyMenu?.[selectedDay];
 
-    console.log("currentDaySchedule", currentDaySchedule);
+
 
     const getMealTypeIcon = (type: "veg" | "nonVeg") => {
         return type === "veg" ? (
@@ -38,8 +39,18 @@ export default function Main({ propertyId }: { propertyId: string }) {
 
 
 
-    if(isLoading) return <Loader parentClassName="min-h-[calc(var(--screen-dvh)-var(--header-height))]"/>
-    return ( 
+    if (isLoading) return <Loader parentClassName="min-h-[calc(var(--screen-dvh)-var(--header-height))]" />
+
+
+    if (error || !data || !getMessMenu) {
+        return (
+            <div className="section-style flex flex-col items-center justify-center py-12 text-center mt-8 container" >
+                <h2></h2>
+                <NoData description={"Mess Menu Not Found"} />
+            </div>
+        )
+    }
+    return (
         <main className="mx-auto max-w-7xl p-4 lg:p-8 mb-16 border rounded-2xl shadow ">
             <div className="text-center">
                 <h2>{
@@ -47,6 +58,8 @@ export default function Main({ propertyId }: { propertyId: string }) {
                 } Mess Menu</h2>
 
             </div>
+
+
             <div className="my-4 border-t pt-4">
                 <ReactSelect isClearable={false} isSearchable={false} onChange={(selectedValue) => selectedValue && 'value' in selectedValue && setSelectedDay(selectedValue.value as TDay)} className="md:hidden" options={days.map((day) => ({ label: day.charAt(0).toUpperCase() + day.slice(1), value: day }))} value={{ label: selectedDay.charAt(0).toUpperCase() + selectedDay.slice(1), value: selectedDay }} />
                 <div className=" flex-wrap justify-center hidden md:flex">

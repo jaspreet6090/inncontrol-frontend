@@ -21,39 +21,41 @@ export default function BedsQR() {
         <main className="mt-8 space-y-4 grid grid-cols-1 ">
             <h2>Beds QR</h2>
 
+            <ReactSelect
+                label="Select Room"
+                className="w-40"
+                value={
+                    roomId
+                        ? bedsInfo?.rooms
+                            .map((room) => ({
+                                value: room._id,
+                                label: room.roomNumber,
+                            }))
+                            .find((option) => option.value === roomId) ?? null
+                        : null
+                }
+                onChange={(e) => {
+                    if (!e) {
+                        setRoomId(null); // when cleared
+                    } else if ("value" in e) {
+                        setRoomId(e.value); // when selected
+                    }
+                }}
+                options={bedsInfo?.rooms.map((room) => ({
+                    value: room._id,
+                    label: room.roomNumber,
+                }))}
+                placeholder="Select Room"
+            />
+
             {
-                bedsInfo ? <>
-                    <ReactSelect
-                        label="Select Room"
-                        className="w-40"
-                        value={
-                            roomId
-                                ? bedsInfo?.rooms
-                                    .map((room) => ({
-                                        value: room._id,
-                                        label: room.roomNumber,
-                                    }))
-                                    .find((option) => option.value === roomId) ?? null
-                                : null
-                        }
-                        onChange={(e) => {
-                            if (!e) {
-                                setRoomId(null); // when cleared
-                            } else if ("value" in e) {
-                                setRoomId(e.value); // when selected
-                            }
-                        }}
-                        options={bedsInfo?.rooms.map((room) => ({
-                            value: room._id,
-                            label: room.roomNumber,
-                        }))}
-                        placeholder="Select Room"
-                    />
+                <>
+
 
                     {
                         isLoading ? (
                             <div className="h-[400px] flex items-center justify-center"><Loader /></div>
-                        ) : bedsInfo && (
+                        ) : bedsInfo ? (
                             <>
                                 <ReactTable data={bedsInfo?.beds} columns={bedsColumn(propertyId, bedsInfo.property.name)} />
                                 <div className="flex items-center gap-4 justify-center mt-6">
@@ -61,10 +63,14 @@ export default function BedsQR() {
                                     <Badge className="text-sm" variant={"secondary"} >1/1</Badge>
                                     <Button size={"sm"} onClick={() => setPage(page + 1)} disabled={page === bedsInfo.pagination.totalPages || bedsInfo.pagination.totalPages === 1}>Next</Button>
                                 </div>
-                            </>
+                            </>) : (
+                            <NoData
+                                description="No Beds Found"
+                            />
                         )
+
                     }
-                </> : <NoData />
+                </>
             }</main>
 
     );
