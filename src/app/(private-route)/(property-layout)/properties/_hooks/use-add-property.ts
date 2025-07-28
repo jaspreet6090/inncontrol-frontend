@@ -36,6 +36,7 @@ export default function useAddProperty(setOpen: React.Dispatch<React.SetStateAct
       toast.dismiss();
       toast.success("Property added successfully");
       queryClient.invalidateQueries({ queryKey: ["current-user"] });
+      queryClient.invalidateQueries({ queryKey: ["property"] });
       
       usePropertyStore.getState().setProperty({
         name: "",

@@ -8,15 +8,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const tabs = [
-  {
-    name: "All Properties",
-    href: "/properties",
-  },
+
   {
     name: "Property Stats",
     href: "/properties/property-stats",
   },
-
+  {
+    name: "All Properties",
+    href: "/properties",
+  },
 ]
 export default function PropertiesLayout({
   children,

@@ -39,9 +39,11 @@ export const useSignUp = () => {
       });
 
       router.push("/verify-otp");
+      store.resetSignup();
     },
     onError: (error, _, id) => {
-      store.resetSignup();
+      toast.dismiss();
+
       toast.error(parseError(error), { id });
     },
   });

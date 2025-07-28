@@ -18,6 +18,14 @@ export default function Main() {
 
   return (
     <>
+
+
+      {data.totalRooms !== 0 ? (
+        <div className="mt-4  bg-background shadow border p-4 lg:p-8 rounded-lg">
+          <OccupancyRoomTablePage propertyId={data.propertyId} />
+        </div>
+      ) : null}
+
       <div className="mt-4 bg-background shadow border p-4 lg:p-8 rounded-lg ">
         <h2>Property Stats</h2>
         <div className="grid lg:grid-cols-2 gap-8 mt-6 ">
@@ -48,12 +56,6 @@ export default function Main() {
           />
         </div>
       </div>
-
-      {data.totalRooms !== 0 ? (
-        <div className="mt-4  bg-background shadow border p-4 lg:p-8 rounded-lg">
-          <OccupancyRoomTablePage propertyId={data.propertyId} />
-        </div>
-      ) : null}
     </>
   );
 }

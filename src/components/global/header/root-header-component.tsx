@@ -50,7 +50,7 @@ export default function RootHeaderComponent({ currentUser, view }: { currentUser
                                 className="size-7 rounded-full object-cover object-center"
                             />
 
-                            <p className="text-sm  w-[10ch] truncate*">
+                            <p className="text-sm  w-[10ch] truncate">
                                 {currentUser.name
                                     ? currentUser.name
                                     : currentUser.email}

@@ -54,11 +54,13 @@ export default function ReactTable<TData>({
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
             <TableRow key={headerGroup.id}>
-              {headerGroup.headers.map((header) => (
+              {headerGroup.headers.map((header, index) => (
                 <TableHead
                   key={header.id}
                   className={cn(
                     "font-bold bg-neutral-100 dark:bg-neutral-900 border-b-2 border-primary",
+                    index === 0 && "sticky left-0 z-20 bg-neutral-100 dark:bg-neutral-900 shadow-md",
+                    index === 1 && "sticky left-[100px]  z-20 bg-neutral-100 dark:bg-neutral-900 shadow-md",
                     headerClassName
                   )}
                 >
@@ -83,8 +85,9 @@ export default function ReactTable<TData>({
                   rowClassName
                 )}
               >
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell key={cell.id} className={cn(cellClassName)}>
+                {row.getVisibleCells().map((cell, cellIndex) => (
+                  <TableCell key={cell.id} className={cn(cellClassName, cellIndex === 0 && "sticky left-0 z-10 bg-white dark:bg-neutral-900 shadow-md",
+                    cellIndex === 1 && "sticky left-[100px] z-10 bg-white dark:bg-neutral-900 shadow-md")}>
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </TableCell>
                 ))}

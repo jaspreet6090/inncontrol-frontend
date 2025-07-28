@@ -37,11 +37,10 @@ export default function AssignTenantsSheet({
 
   const assignBedFn = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!store.tenant.email) return;
     if (assignBed.isPending) return;
     assignBed.mutate({
       name: store.tenant.name ?? "",
-      email: store.tenant.email ?? "",
+      email: store.tenant.email ?? undefined,
       phoneNumber: store.tenant.phoneNumber.slice(1) ?? "",
       bedId: bedId ?? "",
       paidAmount: store.tenant.paidAmount ?? 0,
@@ -217,6 +216,7 @@ export default function AssignTenantsSheet({
 
           <div className="grid grid-cols-2 gap-4">
             <Button
+              disabled={assignBed.isPending}
               variant={"outline"}
               onClick={() => {
                 store.setTenant({} as TenantStore);
@@ -226,7 +226,7 @@ export default function AssignTenantsSheet({
               Cancel
             </Button>
 
-            <Button type="submit">Save</Button>
+            <Button type="submit" disabled={assignBed.isPending}>{assignBed.isPending ? "Saving..." : "Save"}</Button>
           </div>
         </form>
 

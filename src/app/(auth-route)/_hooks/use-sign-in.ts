@@ -37,7 +37,7 @@ export const useSignIn = () => {
       router.push("/dashboard");
     },
     onError: (error, _, id) => {
-      store.resetSignin();
+      toast.dismiss();
       toast.error(parseError(error), { id });
     },
   });

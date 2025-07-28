@@ -26,7 +26,12 @@ const validator = z.object({
   discountAmount: z.coerce.number().optional(),
   joinDate: z.date(),
   securityAmount: z.coerce.number().optional(),
-  phoneNumber: z.string().min(1, "Phone number is required"),
+  phoneNumber: z
+    .string()
+    .min(1, "Phone number is required")
+    .regex(/^91[6-9][0-9]{9}$/, {
+      message: "Please enter a valid phone number",
+    }),
   name: z.string().min(1, "Name is required"),
   email: z.string().email("Invalid email format").optional(),
 });
@@ -53,6 +58,7 @@ export const useAssignBed = ({
       return res;
     },
     onSuccess: () => {
+      toast.dismiss();
       toast.success("Bed assigned successfully");
       useAddTenantStore.getState().setTenant({} as TenantStore);
       queryClient.refetchQueries({ queryKey: ["beds", roomId] });
