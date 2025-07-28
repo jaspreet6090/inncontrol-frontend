@@ -44,7 +44,7 @@ export default function Main() {
   }, [searchParams]);
 
   return (
-    <main className="container pb-16 pt-10">
+    <main className="container pb-16 pt-10 grid grid-cols-1">
       <div className="section-style">
         <h2>Settings</h2>
 
@@ -73,7 +73,7 @@ export default function Main() {
             router.push(`/settings?tab=${val}`);
           }}
         >
-          <TabsList className="w-full md:w-1/2 mt-4 space-x-2 bg-transparent hidden sm:flex">
+          <TabsList className="w-full mt-4 space-x-2 bg-transparent hidden sm:flex">
             {
             tabs.map((item) => (
               <TabsTrigger
