@@ -1,0 +1,81 @@
+"use client";
+import Image from "next/image";
+import useGetBedInfo from "../_hooks/use-get-bed-info";
+import { Skeleton } from "@/components/ui/skeleton";
+
+
+export default function Main({ bedId }: { bedId: string }) {
+    const { data: publicBedInfo, isLoading } = useGetBedInfo(bedId)
+    return (
+        <main className="container max-w-7xl pb-16 pt-8 grid grid-cols-1 gap-8">
+            {
+                isLoading ? <div>
+                    {
+                        new Array(5).fill(0).map((_, index) => (
+                            <Skeleton key={index} className="h-36 rounded mb-8"></Skeleton>
+                        ))
+                    }
+                </div> :
+                    publicBedInfo && <>
+                        <h2>Tenant Details</h2>
+                        <section className="section-style grid grid-cols-1 gap-8 sm:grid-cols-[auto_1fr] justify-items-center sm:justify-items-normal">
+                            <div className="">
+                                <Image src={publicBedInfo?.tenant?.profileImgUrl ?? ""} width={1000} height={1000} alt={"Tenant Profile"} className="size-24 sm:size-36 rounded-full shadow border " />
+                            </div>
+                            <div className="grid grid-cols-2 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                                {
+                                    [
+                                        {
+                                            label: "Tenant Name",
+                                            value: publicBedInfo?.tenant?.name ?? "N/A"
+                                        },
+                                        {
+                                            label: "Tenant Phone",
+                                            value: publicBedInfo?.tenant?.phoneNumber ?? "N/A"
+                                        },
+                                        {
+                                            label: "Bed Number",
+                                            value: publicBedInfo?.bed?.bedNumber ?? "N/A"
+                                        },
+                                        {
+                                            label: "Room Number",
+                                            value: publicBedInfo?.room?.roomNumber ?? "N/A"
+                                        },
+                                        {
+                                            label: "Floor",
+                                            value: publicBedInfo?.floor?.floorName ?? "N/A"
+                                        },
+                                        // {
+                                        //     label: "Property",
+                                        //     value: publicBedInfo?.property?.name ?? "N/A"
+                                        // },
+                                        {
+                                            label: "Rent Type",
+                                            value: publicBedInfo?.room?.rentType ?? "N/A"
+                                        },
+                                        {
+                                            label: "Rent Status",
+                                            value: publicBedInfo?.rentStatus ?? "N/A"
+                                        },
+                                        {
+                                            label: "Join Date",
+                                            value: new Date(publicBedInfo?.joinDate ?? "").toLocaleDateString() ?? "N/A"
+                                        },
+                                    ].map((item, index) => (
+                                        <div key={index} className="flex flex-col gap-1">
+                                            <span className="text-sm lg:text-base text-gray-500">{item.label}</span>
+                                            <span className="text-base  lg:text-xl font-semibold capitalize">{item.value}</span>
+                                        </div>
+                                    ))
+                                }
+
+                            </div>
+                        </section>
+
+                    </>
+            }
+
+
+        </main>
+    );
+}
