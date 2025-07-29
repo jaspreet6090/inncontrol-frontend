@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import ReactSelect from "@/components/ui/react-select";
+import AddGuestDialog from "./use-add-guest-dailog";
 
 export default function AllGuest() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -41,6 +42,7 @@ export default function AllGuest() {
       <div className="flex justify-between items-center flex-wrap">
         <h2>All Guests</h2>
         <div className="flex items-center gap-4">
+          <AddGuestDialog />
           <ReactSelect
             className="min-w-32"
             value={{
@@ -168,7 +170,7 @@ export default function AllGuest() {
                             <p
                               className={`font-semibold text-sm truncate  ${title === "Total Refund" && "text-green-500"}`}
                             >
-                           {title === "Total Refund" && "₹"}   {value}
+                              {title === "Total Refund" && "₹"}   {value}
                             </p>
                           </div>
                         ))}
@@ -193,7 +195,7 @@ export default function AllGuest() {
                             <p
                               className={`font-semibold text-sm truncate ${title === "Total Due" && "text-red-500"}`}
                             >
-                             {title === "Total Due" && "₹"} {value}
+                              {title === "Total Due" && "₹"} {value}
                             </p>
                           </div>
                         ))}
