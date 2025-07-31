@@ -35,7 +35,7 @@ export function bedsColumn(propertyId: string, propertyName: string,) {
             id: "actions",
             header: "Actions",
             cell: (info) => {
-                const URL = `${process.env.NEXT_PUBLIC_HOSTED_URL}/${propertyId}/bed-info/${info.row.original._id}`
+                const URL = `/${propertyId}/bed-info/${info.row.original._id}`
                 const { floorName, roomNumber, bedNumber } = info.row.original
                 const downloadName = `${floorName}_${roomNumber}_${bedNumber}.png`
                 return (

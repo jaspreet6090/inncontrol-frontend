@@ -41,80 +41,28 @@ export default function OccupancyRoomTablePage({
   const columns = useMemo<ColumnDef<TRoomOccupancy>[]>(
     () => [
       {
-        accessorKey: "floorName",
-        header: "Floor Name",
+        header: "Floor - Room",
         cell: (info) => (
-          <Link
-            href={`${propertyId}/floor/${info.row.original.floorId}`}
-            className="text-blue-600 font-semibold hover:underline"
-          >
-            {info.getValue() as string}
-          </Link>
-        ),
-      },
-      {
-        accessorKey: "roomNumber",
-        header: "Room Number",
-        cell: (info) => (
-          <Link
-            href={`${propertyId}/floor/${info.row.original.floorId}/room/${info.row.original.roomId}`}
-            className="text-blue-600 font-semibold hover:underline"
-          >
-            {info.getValue() as string}
-          </Link>
-        ),
-      },
-      {
-        accessorKey: "rentType",
-        header: "Rent Type",
-        cell: (info) => (
-          <Badge
-            variant={
-              info.row.original.rentType === "shared" ? "secondary" : "default"
-            }
-            className="font-bold capitalize"
-          >
-            {info.getValue() as string}
-          </Badge>
-        ),
-      },
-      {
-        accessorKey: "rentPerBed",
-        header: "Rent Per Bed",
-        cell: (info) => (
-          <p className="font-bold">₹ {info.getValue() as number}</p>
-        ),
-      },
-      {
-        accessorKey: "totalBeds",
-        header: "Total Beds",
-        cell: (info) => (
-          <Link
-            href={`${propertyId}/floor/${info.row.original.floorId}/room/${info.row.original.roomId}`}
-          >
-            <Badge variant={"secondary"} className="font-bold">
-              {info.getValue() as number} <MdBed className="size-4!" />
-            </Badge>
-          </Link>
-        ),
-      },
-
-      {
-        accessorKey: "occupiedBeds",
-        header: "Occupied Beds",
-        cell: (info) => (
-          <Link
-            href={`${propertyId}/floor/${info.row.original.floorId}/room/${info.row.original.roomId}`}
-          >
-            <Badge variant={"occupied"} className="font-bold">
-              {info.getValue() as number} <MdBed className="size-4!" />
-            </Badge>
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link
+              href={`${propertyId}/floor/${info.row.original.floorId}`}
+              className="text-blue-600 font-semibold hover:underline"
+            >
+              F{info.row.original.floorNumber}
+            </Link>
+            <span>-</span>
+            <Link
+              href={`${propertyId}/floor/${info.row.original.floorId}/room/${info.row.original.roomId}`}
+              className="text-blue-600 font-semibold hover:underline"
+            >
+              R{info.row.original.roomNumber}
+            </Link>
+          </div>
         ),
       },
       {
         accessorKey: "availableBeds",
-        header: "Available Beds",
+        header: "Avail. Beds",
         cell: (info) => {
           if (info.getValue() === 0) {
             return (
@@ -159,6 +107,58 @@ export default function OccupancyRoomTablePage({
           }
         },
       },
+
+
+
+      {
+        accessorKey: "occupiedBeds",
+        header: "Occ. Beds",
+        cell: (info) => (
+          <Link
+            href={`${propertyId}/floor/${info.row.original.floorId}/room/${info.row.original.roomId}`}
+          >
+            <Badge variant={"occupied"} className="font-bold">
+              {info.getValue() as number} <MdBed className="size-4!" />
+            </Badge>
+          </Link>
+        ),
+      },
+      {
+        accessorKey: "totalBeds",
+        header: "Total Beds",
+        cell: (info) => (
+          <Link
+            href={`${propertyId}/floor/${info.row.original.floorId}/room/${info.row.original.roomId}`}
+          >
+            <Badge variant={"secondary"} className="font-bold">
+              {info.getValue() as number} <MdBed className="size-4!" />
+            </Badge>
+          </Link>
+        ),
+      },
+      {
+        accessorKey: "rentType",
+        header: "Rent Type",
+        cell: (info) => (
+          <Badge
+            variant={
+              info.row.original.rentType === "shared" ? "secondary" : "default"
+            }
+            className="font-bold capitalize"
+          >
+            {info.getValue() as string}
+          </Badge>
+        ),
+      },
+
+      {
+        accessorKey: "rentPerBed",
+        header: "Rent Per Bed",
+        cell: (info) => (
+          <p className="font-bold">₹ {info.getValue() as number}</p>
+        ),
+      },
+
     ],
     [propertyId]
   );

@@ -17,7 +17,6 @@ import { LuMoon, LuSun } from "react-icons/lu";
 import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 import Notifications from "../../notifications";
 import RootHeaderComponent from "./root-header-component";
-import PublicPropertyHeader from "./public-property-header-component";
 
 const themes = [
   {
@@ -72,7 +71,7 @@ export default function Header({ fullView = true, varient }: { fullView?: boolea
           fullView ? "container" : "px-4 sm:px-6 lg:px-8"
         )}
       >
-        <Link href={"/"} className="shrink-0 mr-auto ">
+        <Link href={currentUser.data ? "/dashboard" : "/"} className="shrink-0 mr-auto ">
           <Image
             src="/logo.png"
             alt="logo"
@@ -125,9 +124,6 @@ export default function Header({ fullView = true, varient }: { fullView?: boolea
           {
             varient !== 'public-property-route' && <RootHeaderComponent view={view} currentUser={currentUser.data as TUser} />}
 
-          {
-            varient === 'public-property-route' && <PublicPropertyHeader />
-          }
 
         </div>
       </div>

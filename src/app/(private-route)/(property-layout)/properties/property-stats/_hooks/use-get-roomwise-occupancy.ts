@@ -10,24 +10,25 @@ export type TRoomOccupancy = {
   availableBeds: number;
   occupiedBeds: number;
   floorId: string;
+  floorNumber: number;
   floorName: string;
-  rentType: 'shared' | 'private'
+  rentType: "shared" | "private";
   rentPerBed: number;
   bedId?: string;
-}
+};
 interface Response {
   data: {
     rooms: TRoomOccupancy[];
     floors: {
       _id: string;
       floorNumber: number;
+      floorName: string;
     }[];
   };
-  
+
   currentPage: number;
   totalPages: number;
   totalRooms: number;
-  
 }
 export default function useGetRoomwiseOccupancy(
   floorId?: string,

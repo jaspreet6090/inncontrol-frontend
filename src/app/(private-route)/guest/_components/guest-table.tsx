@@ -98,14 +98,6 @@ export default function GuestTable() {
 
   const columns = useMemo(
     () => [
-      columnHelper.accessor("floorNumber", {
-        cell: (info) => info.getValue(),
-        header: "Floor",
-      }),
-      columnHelper.accessor("roomNumber", {
-        cell: (info) => info.getValue(),
-        header: "Room",
-      }),
       columnHelper.accessor("username", {
         cell: (info) => (
           <Link
@@ -117,6 +109,19 @@ export default function GuestTable() {
         ),
         header: "Guest Name",
       }),
+      columnHelper.display({
+        header: "Floor - Room",
+        cell: (info) => {
+          const { floorNumber, roomNumber } = info.row.original;
+          return (
+            <p>
+              <span className="font-semibold">F{floorNumber}</span> -  <span className="font-semibold">R{roomNumber}</span>
+            </p>
+          );
+        },
+      }),
+
+
       columnHelper.accessor("totalAmount", {
         cell: (info) => <p className="font-bold">₹{info.getValue() ?? "0"}</p>,
         header: "Total",
