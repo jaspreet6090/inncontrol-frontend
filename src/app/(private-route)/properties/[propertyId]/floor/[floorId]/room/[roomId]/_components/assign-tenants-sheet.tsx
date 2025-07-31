@@ -61,10 +61,10 @@ export default function AssignTenantsSheet({
       }}
     >
       <SheetTrigger asChild>{children}</SheetTrigger>
-      <SheetContent className="p-4">
+      <SheetContent className="p-4 ">
         <SheetTitle>Assign Tenants</SheetTitle>
 
-        <form onSubmit={assignBedFn} className="space-y-4">
+        <form onSubmit={assignBedFn} className="space-y-4 overflow-y-auto">
           <div>
             <Label className="mb-1.5">
               <TooltipDemo text="Tenant name is required" />  Name{" "}
