@@ -5,9 +5,13 @@ import AllGuest from "./all-guest";
 import GuestTable from "./guest-table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { FaRegUser, FaUser, FaUsers } from "react-icons/fa6";
+import AdvanceBookings from "./advance-bookings";
+import { useState } from "react";
+import ReactSelect from "@/components/ui/react-select";
 
 export default function Main() {
   const { data: guestStats, isLoading } = useGetGuestStats();
+  const [tab, setTab] = useState("Guest Table");
   return (
     <main className="container pb-16 pt-8  grid grid-cols-1 gap-8">
       <div className="section-style">
@@ -50,26 +54,49 @@ export default function Main() {
         ) : null}
       </div>
 
-      <Tabs defaultValue="guest-table" className="mt-8">
-        <TabsList className="h-16 p-2 border bg-background w-full md:w-[40%] space-x-4">
+      <Tabs defaultValue="Guest-Table" className="mt-8" onValueChange={setTab} value={tab}>
+        <TabsList className="h-16 p-2 border bg-background space-x-4 hidden sm:block">
           <TabsTrigger
-            value="guest-table"
+            value="Guest Table"
             className="p-4 text-base font-semibold  data-[state=active]:bg-foreground data-[state=active]:text-background dark:data-[state=active]:bg-foreground dark:data-[state=active]:text-background "
           >
             Active Guests
           </TabsTrigger>
           <TabsTrigger
-            value="all-guests"
+            value="All Guests"
             className="p-4 text-base font-semibold  data-[state=active]:bg-foreground data-[state=active]:text-background dark:data-[state=active]:bg-foreground dark:data-[state=active]:text-background"
           >
             All Guests
           </TabsTrigger>
+          <TabsTrigger
+            value="Advance Bookings"
+            className="p-4 text-base font-semibold  data-[state=active]:bg-foreground data-[state=active]:text-background dark:data-[state=active]:bg-foreground dark:data-[state=active]:text-background"
+          >
+            Advance Bookings
+          </TabsTrigger>
         </TabsList>
-        <TabsContent value="guest-table" className="mt-4">
+
+        <ReactSelect value={{ value: tab, label: tab }} name="tab" options={[
+          { value: "Guest Table", label: "Active Guests" },
+          { value: "All Guests", label: "All Guests" },
+          { value: "Advance Bookings", label: "Advance Bookings" },
+        ]} onChange={(selectedValue) => {
+          if (selectedValue && 'value' in selectedValue) {
+            setTab(selectedValue.value);
+          }
+        }}
+        isClearable={false}
+        isSearchable
+        className="sm:hidden " />
+
+        <TabsContent value="Guest Table" className="mt-4">
           <GuestTable />
         </TabsContent>
-        <TabsContent value="all-guests" className="mt-4">
+        <TabsContent value="All Guests" className="mt-4">
           <AllGuest />
+        </TabsContent>
+        <TabsContent value="Advance Bookings" className="mt-4">
+          <AdvanceBookings />
         </TabsContent>
       </Tabs>
     </main>

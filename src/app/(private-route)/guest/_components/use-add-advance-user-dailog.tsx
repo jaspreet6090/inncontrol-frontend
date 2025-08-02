@@ -12,23 +12,27 @@ import {
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Plus } from "lucide-react"
-import { useAddTenant } from "../_hooks/use-add-tenant"
+import { useAddAdvanceUser } from "../_hooks/use-add-advance-user"
 import { useState } from "react"
 import { PhoneInput } from "@/components/ui/phone-input"
 
-export default function AddGuestDialog() {
+export default function AddAdvanceUserDialog({ propertyId }: { propertyId: string }) {
     const [data, setData] = useState({
         open: false,
         name: "",
         email: "",
         phoneNumber: "",
+        advancePaidAmount: 0,
+        notes: "",
     });
-    const addGuest = useAddTenant(() => {
+    const addGuest = useAddAdvanceUser(() => {
         setData({
             open: false,
             name: "",
             email: "",
             phoneNumber: "",
+            advancePaidAmount: 0,
+            notes: "",
         });
     });
 
@@ -38,6 +42,9 @@ export default function AddGuestDialog() {
             name: data.name,
             email: data.email ? data.email : undefined,
             phoneNumber: data.phoneNumber.slice(1),
+            advancePaidAmount: data.advancePaidAmount,
+            notes: data.notes ? data.notes : undefined,
+            propertyId
         });
 
     }
@@ -50,6 +57,9 @@ export default function AddGuestDialog() {
                     name: "",
                     email: "",
                     phoneNumber: "",
+                    advancePaidAmount: 0,
+                    notes: "",
+
                 });
             }
         }}>
@@ -103,6 +113,29 @@ export default function AddGuestDialog() {
                                 placeholder="Enter guest email"
                             />
                         </div>
+                        <div className="grid gap-2">
+                            <Label htmlFor="advancePaidAmount">Advance Paid Amount</Label>
+                            <Input
+                                disabled={addGuest.isPending}
+                                id="advancePaidAmount"
+                                type="number"
+                                value={data.advancePaidAmount}
+                                onChange={(e) => setData((prev) => ({ ...prev, advancePaidAmount: parseFloat(e.target.value) }))}
+                                placeholder="Enter advance paid amount"
+                                required
+                            />
+                        </div>
+                        <div className="grid gap-2">
+                            <Label htmlFor="notes">Notes (Optional)</Label>
+                            <Input
+                                disabled={addGuest.isPending}
+                                id="notes"
+                                value={data.notes}
+                                onChange={(e) => setData((prev) => ({ ...prev, notes: e.target.value }))}
+                                placeholder="Enter notes"
+                            />
+                        </div>
+
 
                     </div>
                     <DialogFooter className="grid grid-cols-2 gap-4">

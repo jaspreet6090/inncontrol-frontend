@@ -9,6 +9,9 @@ interface TData {
   name: string;
   email?: string;
   phoneNumber: string;
+  notes?: string;
+  advancePaidAmount: number;
+  propertyId: string;
 }
 
 const validator = z.object({
@@ -20,30 +23,35 @@ const validator = z.object({
     }),
   name: z.string().min(1, "Name is required"),
   email: z.string().email("Invalid email format").optional(),
+  notes: z.string().min(1, "Notes are required").optional(),
+  advancePaidAmount: z
+    .number()
+    .min(0, "Advance paid amount must be a positive number"),
+  propertyId: z.string().min(1, "Property ID is required"),
 });
 
-export const useAddTenant = (setData: () => void) => {
+export const useAddAdvanceUser = (setData: () => void) => {
   const queryClient = useQueryClient();
+
   return useMutation({
     mutationFn: async (data: TData) => {
       const validatedData = await validator.parseAsync(data);
 
       const res = await request<ApiResponse<TBed>>({
-        url: `/add-tenant`,
+        url: `advance-user/add`,
         method: "POST",
         data: validatedData,
       });
       return res;
     },
-    onMutate: () => toast.loading("Please wait...", { id: "add-tenant" }),
+    onMutate: () => toast.loading("Please wait...", { id: "add-advance-user" }),
     onSuccess: () => {
-      toast.success("Guest added successfully", { id: "add-tenant" });
-      queryClient.refetchQueries({ queryKey: ["assignedTenants"] });
-      queryClient.refetchQueries({ queryKey: ["all-guests"] });
+      toast.success("Guest added successfully", { id: "add-advance-user" });
+      queryClient.refetchQueries({ queryKey: ["advance-users"] });
       setData();
     },
     onError: (error) => {
-      toast.error(parseError(error), { id: "add-tenant" });
+      toast.error(parseError(error), { id: "add-advance-user" });
     },
   });
 };
