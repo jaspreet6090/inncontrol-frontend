@@ -2,6 +2,7 @@
 import Image from "next/image";
 import useGetBedInfo from "../_hooks/use-get-bed-info";
 import { Skeleton } from "@/components/ui/skeleton";
+import NoData from "@/components/global/no-data";
 
 
 export default function Main({ bedId }: { bedId: string }) {
@@ -16,7 +17,7 @@ export default function Main({ bedId }: { bedId: string }) {
                         ))
                     }
                 </div> :
-                    publicBedInfo && <>
+                    publicBedInfo ? <>
                         <h2>Tenant Details</h2>
                         <section className="section-style grid grid-cols-1 gap-8 sm:grid-cols-[auto_1fr] justify-items-center sm:justify-items-normal">
                             <div className="">
@@ -31,7 +32,9 @@ export default function Main({ bedId }: { bedId: string }) {
                                         },
                                         {
                                             label: "Tenant Phone",
-                                            value: publicBedInfo?.tenant?.phoneNumber ?? "N/A"
+                                            value: publicBedInfo?.tenant?.phoneNumber
+                                                ? `${"*".repeat(publicBedInfo.tenant.phoneNumber.length - 4)}${publicBedInfo.tenant.phoneNumber.slice(-4)}`
+                                                : "N/A"
                                         },
                                         {
                                             label: "Bed Number",
@@ -64,7 +67,7 @@ export default function Main({ bedId }: { bedId: string }) {
                                     ].map((item, index) => (
                                         <div key={index} className="flex flex-col gap-1">
                                             <span className="text-sm lg:text-base text-gray-500">{item.label}</span>
-                                            <span className="text-base  lg:text-xl font-semibold capitalize">{item.value}</span>
+                                            <span className={`text-base  lg:text-xl font-semibold capitalize ${item.value === "N/A" ? "text-red-500" : ""} ${item.label === "Tenant Phone" ? "font-serif" : ""}`}>{item.value}</span>
                                         </div>
                                     ))
                                 }
@@ -72,7 +75,14 @@ export default function Main({ bedId }: { bedId: string }) {
                             </div>
                         </section>
 
-                    </>
+                    </> :
+                        <>
+                            <div className="text-center">
+                                <h2 className="text-2xl font-semibold">No Bed Information Found</h2>
+                                <p className="text-gray-500">Please check the bed ID or contact support.</p>
+                                <NoData description="OOPs! No Bed Information Found" />
+                            </div>
+                        </>
             }
 
 
