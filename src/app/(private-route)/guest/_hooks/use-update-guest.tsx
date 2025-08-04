@@ -47,7 +47,7 @@ export default function useUpdateGuest({
       toast.success("Transaction added successfully");
       setOpen(false);
       queryClient.invalidateQueries({ queryKey: ["assignedTenants"] });
-      queryClient.invalidateQueries({ queryKey: ["rent-history"] });
+      queryClient.refetchQueries({ queryKey: ["rent-history"] });
     },
     onError: (error, _, id) => toast.error(parseError(error), { id }),
   });

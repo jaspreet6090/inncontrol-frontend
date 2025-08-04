@@ -20,7 +20,7 @@ import { GiForkKnifeSpoon } from "react-icons/gi";
 
 export const navLinks = [
   { label: "Dashboard", href: "/dashboard", icon: <LuLayoutDashboard /> },
-  { label: "Properties", href: "/properties", icon: <LuHouse /> },
+  { label: "Properties", href: "/properties/property-stats", icon: <LuHouse /> },
   { label: "Guest", href: "/guest", icon: <LuUsers /> },
   { label: "Expenses", href: "/expenses", icon: <FaMoneyBillTransfer /> },
   { label: "Finance", href: "/finance", icon: <LuBadgeDollarSign /> },

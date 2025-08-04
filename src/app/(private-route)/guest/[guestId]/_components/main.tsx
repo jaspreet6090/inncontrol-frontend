@@ -17,7 +17,7 @@ import DocumentForm from "./document-form";
 import Dues from "./dues";
 import { format } from "date-fns";
 import getStayingSince from "@/helpers/get-staying-since-date";
-import RentHistory from "../rent-history/_components/main";
+import GuestPassbookTable from "./guest-passbook-table";
 
 export default function Main({ guestId }: { guestId: string }) {
   const [selectedTab, setSelectedTab] = useState("Profile");
@@ -234,7 +234,7 @@ export default function Main({ guestId }: { guestId: string }) {
         {selectedTab === "Profile" && <ProfileForm guestId={guestId} />}
         {selectedTab === "Documents" && <DocumentForm guestId={guestId} />}
         {selectedTab === "Dues" && <Dues guestId={guestId}  assignedTenantId={guest.rentalDetails.assignedTenantId ?? ""}/>}
-        {selectedTab === "Passbook" && <RentHistory guestId={guest.rentalDetails.assignedTenantId ?? ""} insideGuestProfile />}
+        {selectedTab === "Passbook" && <GuestPassbookTable tenantId={guest.user._id ?? ""} />}
       </section>
     </main>
   );
