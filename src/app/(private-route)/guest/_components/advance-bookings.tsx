@@ -5,6 +5,7 @@ import Loader from "@/components/global/loader";
 import { Button } from "@/components/ui/button";
 import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
 import useDeleteAdvanceUser from "../_hooks/use-delete-advance-user";
+import QuickAssignTenantDialog from "@/components/quick-assign-tenant";
 
 export default function AdvanceBookings() {
     const currentUser = useGetCurrentUser();
@@ -70,7 +71,17 @@ export default function AdvanceBookings() {
                                         }}>
                                             <Button size={"sm"} disabled={deleteAdvanceUser.isPending} variant="destructive" >Delete</Button>
                                         </ConfirmationDialog>
-                                        <Button size={"sm"} variant="outline" onClick={() => alert("Under Development")}>Assign Bed</Button>
+                                        <QuickAssignTenantDialog propertyId={currentUser.data?.propertyId || ""} userDetails={
+                                            {
+                                                name: user.name,
+                                                email: user.email,
+                                                phoneNumber: user.phoneNumber,
+                                                advancePaidAmount: user.advancePaidAmount,
+
+                                            }
+                                        }>
+                                            <Button size={"sm"} variant="outline">Assign Bed</Button>
+                                        </QuickAssignTenantDialog>
 
                                     </div>
                                 </div>

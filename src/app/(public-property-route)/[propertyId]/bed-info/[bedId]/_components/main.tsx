@@ -3,9 +3,10 @@ import Image from "next/image";
 import useGetBedInfo from "../_hooks/use-get-bed-info";
 import { Skeleton } from "@/components/ui/skeleton";
 import NoData from "@/components/global/no-data";
+import PassbookTable from "./passbook";
 
 
-export default function Main({ bedId }: { bedId: string }) {
+export default function Main({ bedId, propertyId }: { bedId: string, propertyId: string }) {
     const { data: publicBedInfo, isLoading } = useGetBedInfo(bedId)
     return (
         <main className="container max-w-7xl pb-16 pt-8 grid grid-cols-1 gap-8">
@@ -75,6 +76,8 @@ export default function Main({ bedId }: { bedId: string }) {
                             </div>
                         </section>
 
+
+                        <PassbookTable tenantId={publicBedInfo?.tenant?._id ?? ""} propertyId={propertyId} />
                     </> :
                         <>
                             <div className="text-center">

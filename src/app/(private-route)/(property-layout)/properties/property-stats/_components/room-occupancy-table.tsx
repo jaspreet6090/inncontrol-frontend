@@ -55,7 +55,7 @@ export default function OccupancyRoomTablePage({
               href={`${propertyId}/floor/${info.row.original.floorId}/room/${info.row.original.roomId}`}
               className="text-blue-600 font-semibold hover:underline"
             >
-              R{info.row.original.roomNumber}
+              {info.row.original.roomNumber}
             </Link>
           </div>
         ),

@@ -1,19 +1,19 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { ForkKnife, Home, Megaphone, WashingMachine } from "lucide-react";
+import { ForkKnife, Home, } from "lucide-react";
 import { useEffect, useState } from "react";
-import { FaMoneyBill } from "react-icons/fa6";
+// import { FaMoneyBill } from "react-icons/fa6";
 
 const tabs = [
     { label: "Home", icon: <Home />, tab: "home" },
-    { label: "Passbook", icon: <FaMoneyBill />, tab: "passbook" },
-    { label: "Laundry", icon: <WashingMachine />, tab: "laundry" },
-    { label: "Announcements", icon: <Megaphone />, tab: "announcements" },
+    // { label: "Passbook", icon: <FaMoneyBill />, tab: "passbook" },
+    // { label: "Laundry", icon: <WashingMachine />, tab: "laundry" },
+    // { label: "Announcements", icon: <Megaphone />, tab: "announcements" },
     { label: "Mess", icon: <ForkKnife />, tab: "mess" },
 ];
 
-export default function AsideMenu() {
+export default function AsideMenu({ propertyId }: { propertyId: string }) {
     const [currentTab, setCurrentTab] = useState("home");
 
     useEffect(() => {
@@ -23,6 +23,8 @@ export default function AsideMenu() {
     }, []);
 
     function handleTabChange(tab: string) {
+
+        if (tab === 'mess') window.location.href = `${window.location.origin}/${propertyId}/mess-menu`;
         const url = new URL(window.location.href);
         url.searchParams.set("tab", tab);
         window.history.pushState({}, "", url.toString());
