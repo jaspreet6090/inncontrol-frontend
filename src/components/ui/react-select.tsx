@@ -91,6 +91,7 @@ export default function ReactSelect({
         ...provided,
         borderRadius: "8px",
         padding: "4px",
+        zIndex: 9999,
         background: isDarkMode ? "#1C1C1C" : "#ffffff",
       }),
       option: (provided, state) => ({
