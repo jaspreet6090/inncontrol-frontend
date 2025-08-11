@@ -115,7 +115,7 @@ export default function GuestTable() {
           const { floorNumber, roomNumber } = info.row.original;
           return (
             <p>
-              <span className="font-semibold">F{floorNumber}</span> -  <span className="font-semibold">R{roomNumber}</span>
+              <span className="font-semibold">F{floorNumber}</span> -  <span className="font-semibold">{roomNumber}</span>
             </p>
           );
         },
