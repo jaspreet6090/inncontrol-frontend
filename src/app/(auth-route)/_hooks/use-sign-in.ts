@@ -26,19 +26,17 @@ export const useSignIn = () => {
         data,
       });
     },
-    onMutate: () => toast.loading("Please wait"),
+    onMutate: () => toast.loading("Please wait", { id: "sign-in" }),
     onSuccess: () => {
-      toast.dismiss();
-      toast.success("Account logged in successfully");
+      toast.success("Account logged in successfully", { id: "sign-in" });
 
       store.resetSignin();
 
       queryClient.refetchQueries({ queryKey: ["current-user"] });
       router.push("/dashboard");
     },
-    onError: (error, _, id) => {
-      toast.dismiss();
-      toast.error(parseError(error), { id });
+    onError: (error) => {
+      toast.error(parseError(error), { id: "sign-in" });
     },
   });
 };

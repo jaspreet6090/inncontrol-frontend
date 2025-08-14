@@ -13,10 +13,13 @@ import { Label } from "@/components/ui/label";
 import Link from "next/link";
 import { useSignIn } from "../../_hooks/use-sign-in";
 import { useAuthStore } from "@/app/(auth-route)/_hooks/auth-store";
+import { useState } from "react";
+import { Eye, EyeClosed } from "lucide-react";
 
 export default function Main() {
   const SignIn = useSignIn();
   const { signin, setSignin } = useAuthStore();
+  const [showPassword, setShowPassword] = useState(false);
   return (
     <main className="flex  min-h-[calc(var(--screen-dvh)-var(--header-height))] items-center justify-center p-4">
       <Card className="w-full max-w-sm lg:max-w-md ">
@@ -32,10 +35,7 @@ export default function Main() {
               if (signin) {
                 SignIn.mutate(signin);
               }
-              setSignin({
-                email: "",
-                password: "",
-              });
+
             }}
           >
             <div className="grid w-full items-center gap-4">
@@ -44,6 +44,8 @@ export default function Main() {
                 <Input
                   id="email"
                   type="email"
+                  disabled={SignIn.isPending}
+                  placeholder="Enter your email here..."
                   value={signin.email}
                   onChange={(e) =>
                     setSignin({ ...signin, email: e.target.value })
@@ -52,14 +54,21 @@ export default function Main() {
               </div>
               <div className="flex flex-col space-y-1.5">
                 <Label htmlFor="password">Password</Label>
-                <Input
-                  id="password"
-                  type="password"
-                  value={signin.password}
-                  onChange={(e) =>
-                    setSignin({ ...signin, password: e.target.value })
-                  }
-                />
+                <div className="relative">
+                  <Input
+                    id="password"
+                    disabled={SignIn.isPending}
+                    placeholder="Enter your password here..."
+                    type={showPassword ? "text" : "password"}
+                    value={signin.password}
+                    className="pr-10"
+                    onChange={(e) =>
+                      setSignin({ ...signin, password: e.target.value })
+                    }
+                  />
+                  <Button type="button" variant="ghost" size="icon" className="absolute right-2 top-1/2 -translate-y-1/2" onClick={() => setShowPassword(!showPassword)}>{showPassword ? <Eye /> : <EyeClosed />}</Button>
+
+                </div>
               </div>
 
               <span className="text-sm">

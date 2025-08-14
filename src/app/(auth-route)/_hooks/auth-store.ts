@@ -4,6 +4,7 @@ type SignupState = {
   name: string;
   email: string;
   password: string;
+  phoneNumber: string;
   confirmpassword: string;
 };
 
@@ -40,12 +41,14 @@ export const useAuthStore = create<AuthState>()((set) => ({
     name: "",
     email: "",
     password: "",
+    phoneNumber: "",
     confirmpassword: "",
   },
   setSignup: (signup) => set({ signup }),
   resetSignup: () =>
     set({
       signup: {
+        phoneNumber: "",
         name: "",
         email: "",
         password: "",

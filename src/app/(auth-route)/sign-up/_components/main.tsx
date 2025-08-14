@@ -13,11 +13,17 @@ import { Label } from "@/components/ui/label";
 import Link from "next/link";
 import { useAuthStore } from "@/app/(auth-route)/_hooks/auth-store";
 import { useSignUp } from "../../_hooks/use-sign-up";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { Eye, EyeClosed } from "lucide-react";
+import { PhoneInput } from "@/components/ui/phone-input";
 
 export default function Main() {
   const store = useAuthStore();
   const signUp = useSignUp();
+  const [show, setShow] = useState({
+    password: false,
+    confirmpassword: false
+  });
 
 
   useEffect(() => {
@@ -40,7 +46,10 @@ export default function Main() {
               e.preventDefault();
               if (signUp.isPending) return;
               if (store.signup) {
-                signUp.mutate(store.signup);
+                signUp.mutate({
+                  ...store.signup,
+                  phoneNumber: store.signup.phoneNumber.slice(1),
+                });
               }
             }}
           >
@@ -50,6 +59,8 @@ export default function Main() {
                 <Input
                   id="name"
                   type="name"
+                  disabled={signUp.isPending}
+                  placeholder="Enter your name here..."
                   value={store.signup.name}
                   onChange={(e) =>
                     store.setSignup({ ...store.signup, name: e.target.value })
@@ -60,40 +71,72 @@ export default function Main() {
                 <Label htmlFor="email">Email</Label>
                 <Input
                   id="email"
+                  required
                   type="email"
+                  disabled={signUp.isPending}
+                  placeholder="Enter your email here..."
                   value={store.signup.email}
                   onChange={(e) =>
                     store.setSignup({ ...store.signup, email: e.target.value })
                   }
                 />
               </div>
+              {/* Phone Number */}
               <div className="flex flex-col space-y-1.5">
-                <Label htmlFor="password">Password</Label>
-                <Input
-                  id="password"
-                  type="password"
-                  value={store.signup.password}
+                <Label htmlFor="phone">Phone Number</Label>
+                <PhoneInput
+                  id="phone"
+                  required
+                  defaultCountry="IN"
+                  disabled={signUp.isPending}
+                  placeholder="Enter your phone number here..."
+                  value={store.signup.phoneNumber}
                   onChange={(e) =>
-                    store.setSignup({
-                      ...store.signup,
-                      password: e.target.value,
-                    })
+                    store.setSignup({ ...store.signup, phoneNumber: e })
                   }
                 />
               </div>
               <div className="flex flex-col space-y-1.5">
-                <Label htmlFor="password">Confirm Password</Label>
-                <Input
-                  id="password"
-                  type="password"
-                  value={store.signup.confirmpassword}
-                  onChange={(e) =>
-                    store.setSignup({
-                      ...store.signup,
-                      confirmpassword: e.target.value,
-                    })
-                  }
-                />
+                <Label htmlFor="password">Password</Label>
+                <div className="relative">
+                  <Input
+                    id="password"
+                    required
+                    type={show.password ? "text" : "password"}
+                    disabled={signUp.isPending}
+                    placeholder="Enter your password here..."
+                    className="pr-10"
+                    value={store.signup.password}
+                    onChange={(e) =>
+                      store.setSignup({
+                        ...store.signup,
+                        password: e.target.value,
+                      })
+                    }
+                  />
+                  <Button type="button" variant="ghost" size="icon" className="absolute right-2 top-1/2 -translate-y-1/2" onClick={() => setShow({ ...show, password: !show.password })}>{show.password ? <Eye /> : <EyeClosed />}</Button>
+                </div>
+              </div>
+              <div className="flex flex-col space-y-1.5">
+                <Label htmlFor="confirmpassword">Confirm Password</Label>
+                <div className="relative">
+                  <Input
+                    id="confirmpassword"
+                    required
+                    type={show.confirmpassword ? "text" : "password"}
+                    value={store.signup.confirmpassword}
+                    disabled={signUp.isPending}
+                    placeholder="Confirm your password here..."
+                    className="pr-10"
+                    onChange={(e) =>
+                      store.setSignup({
+                        ...store.signup,
+                        confirmpassword: e.target.value,
+                      })
+                    }
+                  />
+                  <Button type="button" variant="ghost" size="icon" className="absolute right-2 top-1/2 -translate-y-1/2" onClick={() => setShow({ ...show, confirmpassword: !show.confirmpassword })}>{show.confirmpassword ? <Eye /> : <EyeClosed />}</Button>
+                </div>
               </div>
               <Button type="submit">Sign Up</Button>
             </div>

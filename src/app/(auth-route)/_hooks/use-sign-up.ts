@@ -13,6 +13,7 @@ const validator = z
     email: z.string().email(),
     password: z.string().min(8),
     confirmpassword: z.string().min(8),
+    phoneNumber: z.string().min(10),
   })
   .refine((data) => data.password === data.confirmpassword, {
     message: "Passwords do not match",
@@ -28,23 +29,26 @@ export const useSignUp = () => {
       return request<TUser>({
         url: "auth/signup",
         method: "POST",
-        data: { email: data.email, password: data.password, name: data.name },
+        data: {
+          email: data.email,
+          password: data.password,
+          name: data.name,
+          phoneNumber: data.phoneNumber,
+        },
       });
     },
-    onMutate: () => toast.loading("Please wait"),
+    onMutate: () => toast.loading("Please wait", { id: "sign-up" }),
     onSuccess: () => {
-      toast.dismiss();
       toast.success("Account created successfully", {
         description: "Redirecting to verify your account...",
+        id: "sign-up",
       });
 
       router.push("/verify-otp");
       store.resetSignup();
     },
-    onError: (error, _, id) => {
-      toast.dismiss();
-
-      toast.error(parseError(error), { id });
+    onError: (error) => {
+      toast.error(parseError(error), { id: "sign-up" });
     },
   });
 };
