@@ -1,36 +1,10 @@
-import { ColumnDef, createColumnHelper } from "@tanstack/react-table";
 
 import { format } from "date-fns";
-import ReactTable from "@/components/react-table/table";
 import Loader from "@/components/global/loader";
 import useGetPublicGuestPassbook from "../_hooks/use-get-public-guest-passbook";
+import { cn } from "@/lib/utils";
 
 
-const columnHelper = createColumnHelper<TGuestPassbook>();
-
-const columns = [
-    columnHelper.accessor("date", {
-        header: "Date",
-        cell: (info) => info.getValue() ? format(new Date(info.getValue()), "dd-MM-yyyy") : "-",
-    }),
-    columnHelper.accessor("type", {
-        header: "Type",
-        cell: (info) =>
-            info.getValue().charAt(0).toUpperCase() + info.getValue().slice(1),
-    }),
-    columnHelper.accessor("method", {
-        header: "Method",
-        cell: (info) => <p className="capitalize">{info.getValue()}</p>,
-    }),
-    columnHelper.accessor("amount", {
-        header: "Amount",
-        cell: (info) => <p className="font-semibold">₹ {info.getValue()}</p>,
-    }),
-    columnHelper.accessor("note", {
-        header: "Note",
-        cell: (info) => info.getValue() ?? "-",
-    })
-] as ColumnDef<TGuestPassbook>[]
 
 export default function PassbookTable({ tenantId, propertyId }: { tenantId: string, propertyId: string }) {
     const { data, isLoading } = useGetPublicGuestPassbook(tenantId, propertyId);
@@ -40,7 +14,26 @@ export default function PassbookTable({ tenantId, propertyId }: { tenantId: stri
             {
                 isLoading ? <div className="h-72">
                     <Loader />
-                </div> : <ReactTable columns={columns} data={data?.pages.flatMap((page) => page) ?? []} />
+                </div> : <section className="space-y-4">
+                    {
+                        data?.pages.flatMap(page => (
+                            page.map((passbook, index) => (
+                                <div key={index} className="flex flex-wrap justify-between items-center  py-2 border-b border-muted-foreground">
+                                    <div className="flex flex-col ">
+                                        <p className="text-sm sm:text-base font-medium">{passbook.note ?? "No Note"}</p>
+                                        <p className="text-xs md:text-sm text-muted-foreground">{passbook.method}</p>
+                                    </div>
+                                    <div className="flex flex-col shrink-0">
+                                      
+                                        <p className={cn(passbook.type === "Credit" ? "text-green-500" : "text-red-500", 'font-semibold text-base sm:text-xl')}> <span className="text-xs">  {passbook.type}</span> ₹{passbook.amount}</p>
+                                        <p className="text-xs md:text-sm">{format(new Date(passbook.date), "dd-MM-yyyy")}</p>
+
+                                    </div>
+                                </div>
+                            ))
+                        ))
+                    }
+                </section>
             }
 
         </section>

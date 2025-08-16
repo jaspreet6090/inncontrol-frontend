@@ -9,7 +9,7 @@ import PassbookTable from "./passbook";
 export default function Main({ bedId, propertyId }: { bedId: string, propertyId: string }) {
     const { data: publicBedInfo, isLoading } = useGetBedInfo(bedId)
     return (
-        <main className="container max-w-7xl pb-16 pt-8 grid grid-cols-1 gap-8">
+        <main className="container max-w-7xl pb-16  grid grid-cols-1 gap-8">
             {
                 isLoading ? <div>
                     {
@@ -24,7 +24,7 @@ export default function Main({ bedId, propertyId }: { bedId: string, propertyId:
                             <div className="">
                                 <Image src={publicBedInfo?.tenant?.profileImgUrl ?? ""} width={1000} height={1000} alt={"Tenant Profile"} className="size-24 sm:size-36 rounded-full shadow border " />
                             </div>
-                            <div className="grid grid-cols-2 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                            <div className="grid grid-cols-2 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                                 {
                                     [
                                         {
@@ -67,8 +67,8 @@ export default function Main({ bedId, propertyId }: { bedId: string, propertyId:
                                         },
                                     ].map((item, index) => (
                                         <div key={index} className="flex flex-col gap-1">
-                                            <span className="text-sm lg:text-base text-gray-500">{item.label}</span>
-                                            <span className={`text-base  lg:text-xl font-semibold capitalize ${item.value === "N/A" ? "text-red-500" : ""} ${item.label === "Tenant Phone" ? "font-serif" : ""}`}>{item.value}</span>
+                                            <span className="text-xs sm:text-sm lg:text-base text-gray-500">{item.label}</span>
+                                            <span className={`text-sm sm:tex-base  lg:text-xl font-semibold capitalize ${item.value === "N/A" ? "text-red-500" : ""} ${item.label === "Tenant Phone" ? "font-serif" : ""}`}>{item.value}</span>
                                         </div>
                                     ))
                                 }

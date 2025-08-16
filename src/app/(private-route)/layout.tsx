@@ -7,13 +7,18 @@ import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 import Loader from "@/components/global/loader";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import { FaWhatsapp } from "react-icons/fa6";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import Link from "next/link";
 
+const phoneNumber = `919795997070`
 const Layout = ({ children }: { children: React.ReactNode }) => {
   const currentUser = useGetCurrentUser();
   console.log(currentUser.data);
   return (
     <>
-      <Header  fullView={false}/>
+      <Header fullView={false} />
       <div className="flex items-start ">
         {currentUser.data && <Aside />}
         <div className="flex-1">
@@ -26,6 +31,18 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
               <main className="min-h-[calc(var(--screen-dvh)-var(--header-height))] mb-24">
                 {children}
               </main>
+              <TooltipProvider>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button className="fixed bottom-4 right-4 w-fit z-50 size-12 sm:hover:scale-110
+               rounded-full bg-[#25d366] hover:bg-[#25d366] " size={"icon"} >
+                      <Link href={`https://wa.me/${phoneNumber}`} target="_blank" rel="noopener noreferrer" ><FaWhatsapp className="text-white size-6" /></Link>
+                    </Button>
+
+                  </TooltipTrigger>
+                  <TooltipContent>Contact on WhatsApp</TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
               <Footer />
             </>
           ) : (
