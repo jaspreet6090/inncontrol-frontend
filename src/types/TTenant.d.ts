@@ -1,4 +1,6 @@
 type TTenant = {
+  _id: string;
+  userId:string
   propertyId: Types.ObjectId;
   floorId: Types.ObjectId;
   roomId: Types.ObjectId;

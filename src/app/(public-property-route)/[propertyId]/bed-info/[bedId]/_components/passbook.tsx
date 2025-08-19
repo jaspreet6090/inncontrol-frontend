@@ -10,7 +10,7 @@ export default function PassbookTable({ tenantId, propertyId }: { tenantId: stri
     const { data, isLoading } = useGetPublicGuestPassbook(tenantId, propertyId);
     return (
         <section className="section-style">
-            <h2 className="mb-6">Passbook</h2>
+            <h2 className="mb-6">Last Three Month&apos;s Passbook</h2>
             {
                 isLoading ? <div className="h-72">
                     <Loader />

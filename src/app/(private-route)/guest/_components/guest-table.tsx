@@ -35,6 +35,7 @@ import { LeaveGuestDialog } from "./leave-guest";
 import { SentMailDialog } from "./sent-mail";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import ChangeRentDateSheet from "./change-rent-date-sheet";
 
 export default function GuestTable() {
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
@@ -195,6 +196,11 @@ export default function GuestTable() {
                 >
                   Rent History
                 </DropdownMenuItem>
+
+                <DropdownMenuSeparator />
+                <DropdownMenuItem asChild>
+                  <ChangeRentDateSheet tenantId={props.row.original._id}  prevStartDate={props.row.original.startDate ?? ""}/>
+                </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
                   className="cursor-pointer text-red-500"
@@ -209,6 +215,7 @@ export default function GuestTable() {
                 >
                   Leave
                 </DropdownMenuItem>
+
               </DropdownMenuContent>
             </DropdownMenu>
 

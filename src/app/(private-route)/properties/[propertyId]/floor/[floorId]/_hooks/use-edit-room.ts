@@ -10,12 +10,26 @@ import { useRoomStore } from "./room-store";
 //  'isActive',
 //  'roomNumber'
 
-const validator = z.object({
-  roomNumber: z.string(),
-  rentType: z.enum(["shared", "private"]),
-  amenities: z.array(z.string()),
-  isActive: z.boolean(),
-});
+const validator = z
+  .object({
+    roomNumber: z.string(),
+    rentType: z.enum(["shared", "private"]),
+    amenities: z.array(z.string()),
+    isActive: z.boolean(),
+    sharedRentPerBed: z.number().optional(),
+    privateRoomRent: z.number().optional(),
+  })
+  .refine((data) => {
+    if (data.rentType === "shared") {
+      //clear privateRoomRent
+      data.privateRoomRent = undefined;
+      return data.sharedRentPerBed !== undefined;
+    } else {
+      //clear sharedRentPerBed
+      data.sharedRentPerBed = undefined;
+      return data.privateRoomRent !== undefined;
+    }
+  });
 
 export default function useEditRoom(
   setOpen: React.Dispatch<React.SetStateAction<boolean>>,

@@ -6,6 +6,7 @@ interface Response {
     _id: string;
     email: string;
     username: string;
+    startDate: string;
     floorNumber: number;
     roomNumber: string;
     paymentMethod: PaymentMethod;

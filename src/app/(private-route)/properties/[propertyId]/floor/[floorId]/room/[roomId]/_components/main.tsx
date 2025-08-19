@@ -138,7 +138,7 @@ export default function Main({
                   return bed.rentStatus === "occupied";
                 }
               })
-              ?.map((bed) => {
+              ?.map((bed, index) => {
                 return (
                   <div
                     key={bed._id}
@@ -183,23 +183,23 @@ export default function Main({
                         )}
 
                         {index === 0 &&
-                        bed.rentStatus === "occupied" &&
-                        bed.assignedTenant?.pendingAmount
+                          bed.rentStatus === "occupied" &&
+                          bed.assignedTenant?.pendingAmount
                           ? bed.assignedTenant.pendingAmount > 0 && (
-                              <Badge variant={"default"} className="ml-auto">
-                                Due :{" "}
-                                <span className="font-semibold">
-                                  ₹ {bed.assignedTenant.pendingAmount}
-                                </span>
-                              </Badge>
-                            )
+                            <Badge variant={"default"} className="ml-auto">
+                              Due :{" "}
+                              <span className="font-semibold">
+                                ₹ {bed.assignedTenant.pendingAmount}
+                              </span>
+                            </Badge>
+                          )
                           : index === 0 &&
-                            bed.rentStatus === "occupied" &&
-                            bed.assignedTenant?.pendingAmount === 0 && (
-                              <Badge className="ml-auto">
-                                <span className="font-semibold">Paid </span>
-                              </Badge>
-                            )}
+                          bed.rentStatus === "occupied" &&
+                          bed.assignedTenant?.pendingAmount === 0 && (
+                            <Badge className="ml-auto">
+                              <span className="font-semibold">Paid </span>
+                            </Badge>
+                          )}
                       </div>
                     ))}
                     {bed.rentStatus === "occupied" ? (
@@ -233,7 +233,7 @@ export default function Main({
                         roomId={roomDetails._id ?? ""}
                         bedId={bed._id ?? ""}
                       >
-                        <Button className="mt-2 w-full h-10">
+                        <Button className="mt-2 w-full h-10" disabled={(roomDetails.rentType === 'private' && index !== 0) ? true : false}>
                           Assign Tenants
                         </Button>
                       </AssignTenantsSheet>
@@ -252,8 +252,8 @@ export default function Main({
                             </Button>
                           </PopoverTrigger>
                           <PopoverContent className="w-28 py-2 px-0">
-                            <UnassignTenantSheet 
-                            _id={bed.assignedTenant?._id ?? ""} security={bed.assignedTenant?.securityAmount ?? 0} due={bed.assignedTenant?.pendingAmount ?? 0}>
+                            <UnassignTenantSheet
+                              _id={bed.assignedTenant?._id ?? ""} security={bed.assignedTenant?.securityAmount ?? 0} due={bed.assignedTenant?.pendingAmount ?? 0}>
                               <button
                                 className={cn(
                                   "w-full cursor-pointer text-red-600 text-sm hover:bg-accent py-2 px-4 text-left  border-b"

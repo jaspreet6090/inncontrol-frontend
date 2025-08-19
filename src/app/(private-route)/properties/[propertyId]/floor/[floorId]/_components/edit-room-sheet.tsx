@@ -112,6 +112,46 @@ export default function EditRoomDialog({
             </div>
           </div>
 
+
+          {/* Rent according to rent type */}
+          {store.room.rentType === "shared" && (
+            <div>
+              <Label className="mb-1.5">
+                Shared Rent Per Bed <RequiredStar />
+              </Label>
+              <Input
+                type="number"
+                placeholder="Enter Shared Rent Per Bed"
+                value={store.room.sharedRentPerBed ?? ""}
+                onChange={(e) => {
+                  store.setRoom({
+                    ...store.room,
+                    sharedRentPerBed: parseInt(e.target.value),
+                  });
+                }}
+              />
+            </div>
+          )}
+
+          {store.room.rentType === "private" && (
+            <div>
+              <Label className="mb-1.5">
+                Private Room Rent <RequiredStar />
+              </Label>
+              <Input
+                type="number"
+                placeholder="Enter Private Room Rent"
+                value={store.room.privateRoomRent ?? ""}
+                onChange={(e) => {
+                  store.setRoom({
+                    ...store.room,
+                    privateRoomRent: parseInt(e.target.value),
+                  });
+                }}
+              />
+            </div>
+          )}
+
           <div className="">
             <Label className="mb-1.5">
               Amenities <RequiredStar />

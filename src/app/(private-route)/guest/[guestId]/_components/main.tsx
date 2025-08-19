@@ -18,6 +18,7 @@ import Dues from "./dues";
 import { format } from "date-fns";
 import getStayingSince from "@/helpers/get-staying-since-date";
 import GuestPassbookTable from "./guest-passbook-table";
+import ChangeRentDateSheet from "../../_components/change-rent-date-sheet";
 
 export default function Main({ guestId }: { guestId: string }) {
   const [selectedTab, setSelectedTab] = useState("Profile");
@@ -32,7 +33,7 @@ export default function Main({ guestId }: { guestId: string }) {
   if (isLoading) return <Loader />;
   else if (!guest) return <NoData />;
 
- 
+
 
   const profileData = [
     {
@@ -80,11 +81,16 @@ export default function Main({ guestId }: { guestId: string }) {
   return (
     <main className=" container pb-16 pt-8 grid grid-cols-1 gap-8">
       <section className="section-style">
-        <div className="flex items-center">
-          <Button variant={"ghost"} size={"icon"} onClick={() => router.back()}>
-            <ArrowLeft />
+        <div className="flex items-center justify-between flex-wrap gap-4">
+          <div className="flex items-center">
+            <Button variant={"ghost"} size={"icon"} onClick={() => router.back()}>
+              <ArrowLeft />
+            </Button>
+            <h2>Profile </h2>
+          </div>
+          <Button variant={"outline"} >
+            <ChangeRentDateSheet  tenantId={guest.rentalDetails.assignedTenantId ?? ""} prevStartDate={guest.rentalDetails?.dateOfJoining} title="Action" />
           </Button>
-          <h2>Profile </h2>
         </div>
 
         <div className="mt-4 border rounded-md p-4 flex flex-col      lg:items-center lg:flex-row gap-6">
@@ -233,7 +239,7 @@ export default function Main({ guestId }: { guestId: string }) {
       <section className="section-style mt-8">
         {selectedTab === "Profile" && <ProfileForm guestId={guestId} />}
         {selectedTab === "Documents" && <DocumentForm guestId={guestId} />}
-        {selectedTab === "Dues" && <Dues guestId={guestId}  assignedTenantId={guest.rentalDetails.assignedTenantId ?? ""}/>}
+        {selectedTab === "Dues" && <Dues guestId={guestId} assignedTenantId={guest.rentalDetails.assignedTenantId ?? ""} />}
         {selectedTab === "Passbook" && <GuestPassbookTable tenantId={guest.user._id ?? ""} />}
       </section>
     </main>
