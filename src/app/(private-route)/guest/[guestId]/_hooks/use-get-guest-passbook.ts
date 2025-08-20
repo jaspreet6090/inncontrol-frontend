@@ -1,11 +1,16 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 import request from "@/helpers/request";
 
+type Response = {
+  data?: TGuestPassbook[];
+  nextCursor?: string;
+  hasMore?: boolean;
+};
 export default function useGetGuestPassbook(tenantId: string) {
   return useInfiniteQuery({
     queryKey: ["guest-passbook", tenantId],
     queryFn: async ({ pageParam }: { pageParam: string }) => {
-      return request<TGuestPassbook[]>({
+      return request<Response>({
         url: `assigned-tenants/passbook`,
         method: "GET",
         params: {
@@ -15,8 +20,6 @@ export default function useGetGuestPassbook(tenantId: string) {
       });
     },
     initialPageParam: "",
-    getNextPageParam: () => {
-      return undefined;
-    },
+    getNextPageParam: ({ nextCursor }) => nextCursor,
   });
 }

@@ -3,6 +3,7 @@ import useGetGuestPassbook from "../_hooks/use-get-guest-passbook";
 import { format } from "date-fns";
 import ReactTable from "@/components/react-table/table";
 import Loader from "@/components/global/loader";
+import { Button } from "@/components/ui/button";
 
 
 const columnHelper = createColumnHelper<TGuestPassbook>();
@@ -10,12 +11,17 @@ const columnHelper = createColumnHelper<TGuestPassbook>();
 const columns = [
     columnHelper.accessor("date", {
         header: "Date",
-        cell: (info) => info.getValue() ? format(new Date(info.getValue()), "dd-MM-yyyy") : "-",
+        cell: (info) => {
+            const value = info.getValue();
+            return value ? format(new Date(value), "dd-MM-yyyy") : "-";
+        }
+
     }),
     columnHelper.accessor("type", {
         header: "Type",
+
         cell: (info) =>
-            info.getValue().charAt(0).toUpperCase() + info.getValue().slice(1),
+            <p>{info.getValue()}</p>
     }),
     columnHelper.accessor("method", {
         header: "Method",
@@ -32,13 +38,21 @@ const columns = [
 ] as ColumnDef<TGuestPassbook>[]
 
 export default function GuestPassbookTable({ tenantId }: { tenantId: string }) {
-    const { data, isLoading } = useGetGuestPassbook(tenantId);
+    const { data, isLoading, hasNextPage, isFetchingNextPage, fetchNextPage } = useGetGuestPassbook(tenantId);
+
+    const allPassbookEntries = data?.pages.flatMap((page) => page.data) ?? [];
     return (
         <div>
             {
                 isLoading ? <div className="h-72">
                     <Loader />
-                </div> : <ReactTable columns={columns} data={data?.pages.flatMap((page) => page) ?? []} />
+                </div> : <>
+
+                    <ReactTable columns={columns} data={allPassbookEntries as TGuestPassbook[]} />
+                    {
+                        hasNextPage && <Button onClick={() => fetchNextPage()} className="block mx-auto mt-4">{isFetchingNextPage ? "Loading..." : "Load More"}</Button>
+                    }
+                </>
             }
 
         </div>

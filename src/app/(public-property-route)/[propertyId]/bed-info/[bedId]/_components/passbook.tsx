@@ -16,7 +16,7 @@ export default function PassbookTable({ tenantId, propertyId }: { tenantId: stri
                     <Loader />
                 </div> : <section className="space-y-4">
                     {
-                        data?.pages.flatMap(page => (
+                        data ? data.pages?.flatMap(page => (
                             page.map((passbook, index) => (
                                 <div key={index} className="flex flex-wrap justify-between items-center  py-2 border-b border-muted-foreground">
                                     <div className="flex flex-col ">
@@ -24,14 +24,14 @@ export default function PassbookTable({ tenantId, propertyId }: { tenantId: stri
                                         <p className="text-xs md:text-sm text-muted-foreground">{passbook.method}</p>
                                     </div>
                                     <div className="flex flex-col shrink-0">
-                                      
-                                        <p className={cn(passbook.type === "Credit" ? "text-green-500" : "text-red-500", 'font-semibold text-base sm:text-xl')}> <span className="text-xs">  {passbook.type}</span> ₹{passbook.amount}</p>
-                                        <p className="text-xs md:text-sm">{format(new Date(passbook.date), "dd-MM-yyyy")}</p>
+
+                                        <p className={cn(passbook.type === "Paid" ? "text-green-500" : "text-red-500", 'font-semibold text-base sm:text-xl')}> <span className="text-xs">  {passbook.type}</span> ₹{passbook.amount}</p>
+                                        <p className="text-xs md:text-sm">{format(new Date(passbook.date ?? ""), "dd-MM-yyyy")}</p>
 
                                     </div>
                                 </div>
                             ))
-                        ))
+                        )) : <p>No Record Found</p>
                     }
                 </section>
             }
