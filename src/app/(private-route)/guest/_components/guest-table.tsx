@@ -343,7 +343,7 @@ export default function GuestTable() {
               />
               <Button
                 onClick={applySearch}
-                className="absolute right-0 top-1/2 -translate-y-1/2 h-10 px-3 bg-black hover:bg-gray-800 text-white rounded-none rounded-tr-md rounded-br-md"
+                className="absolute right-0 top-1/2 -translate-y-1/2 h-10 px-3  rounded-none rounded-tr-md rounded-br-md"
                 disabled={!searchQuery.trim()}
               >
                 Search
@@ -357,7 +357,7 @@ export default function GuestTable() {
                   handleFloorChange(floor?._id || "");
                 }}
               >
-                <SelectTrigger className="w-full border-accent-foreground/40">
+                <SelectTrigger className="w-full border-accent-foreground">
                   <SelectValue placeholder="Floor" />
                 </SelectTrigger>
                 <SelectContent>
@@ -376,7 +376,7 @@ export default function GuestTable() {
                 onValueChange={handleRoomChange}
                 disabled={!selectedFloorId}
               >
-                <SelectTrigger className="w-full border-accent-foreground/40">
+                <SelectTrigger className="w-full border-accent-foreground">
                   <SelectValue placeholder="Room" />
                 </SelectTrigger>
                 <SelectContent>
@@ -400,7 +400,7 @@ export default function GuestTable() {
                   setPage(1);
                 }}
               >
-                <SelectTrigger className="w-full border-accent-foreground/40">
+                <SelectTrigger className="w-full border-accent-foreground">
                   <SelectValue placeholder="Status" />
                 </SelectTrigger>
                 <SelectContent>
