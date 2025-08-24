@@ -55,7 +55,7 @@ type TUser = {
   subscription?: Subscription;
   propertyId?: Types.ObjectId | null;
   documentsUploadedAt?: Date;
-  createdAt?: Date;
-  updatedAt?: Date;
+  createdAt?: string;
+  updatedAt?: string;
   
 };

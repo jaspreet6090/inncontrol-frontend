@@ -186,7 +186,7 @@ export default function AddExpenseSheet({
 
             <>
               <Label htmlFor="collectionMode" className="mb-1.5">
-                Collection Mode <RequiredStar />
+                Payment Mode <RequiredStar />
               </Label>
 
               <Select

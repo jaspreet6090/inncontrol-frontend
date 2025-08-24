@@ -3,7 +3,7 @@ import ReactTable from "@/components/react-table/table";
 import { Button } from "@/components/ui/button";
 import { ColumnDef, createColumnHelper } from "@tanstack/react-table";
 import { PlusCircle, Trash2 } from "lucide-react";
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
 import AddFinanceSheet from "../_components/add-finance-sheet";
 import useGetAllFinances from "../_hooks/use-get-all-finances";
 import Loader from "@/components/global/loader";
@@ -18,10 +18,12 @@ import {
 import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
 import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 import { useGetFinanceSummary } from "../_hooks/use-get-finance-summary";
+import MonthlyTransactionTable from "./monthly-transaction-table";
 
 const columnHelper = createColumnHelper<TFinance>();
 
 export default function Main() {
+  const [currentTab, setCurrentTab] = useState(0);
   const currentUser = useGetCurrentUser();
   const propertyId = currentUser.data?.propertyId ?? "";
   const {
@@ -151,42 +153,60 @@ export default function Main() {
           )}
         </div>
       </section>
-      <div className="section-style mt-8">
-        <div className="flex items-center justify-between">
-          <h2>All Finance</h2>
-          <AddFinanceSheet>
-            <Button>
-              <PlusCircle />
-              Add Entry
+      <div className="my-6">
+        {
+          [
+            "All Finance Entries",
+            "Monthly Summary",
+          ].map((tab, index) => (
+            <Button key={index} onClick={() => setCurrentTab(index)} variant={currentTab === index ? "default" : "outline"} size={"lg"} className=" mr-2">
+              {tab}
             </Button>
-          </AddFinanceSheet>
-        </div>
-
-        <div className="mt-8">
-          {isLoading ? (
-            <Loader />
-          ) : (
-            <>
-              <ReactTable columns={columns} data={allEntries} />
-
-              {hasNextPage && (
-                <div className="flex justify-center mt-4">
-                  <Button
-                    onClick={() => fetchNextPage()}
-                    disabled={isFetchingNextPage}
-                  >
-                    {isFetchingNextPage
-                      ? "Loading more..."
-                      : hasNextPage
-                        ? "Load More"
-                        : "Nothing more to load"}
-                  </Button>
-                </div>
-              )}
-            </>
-          )}
-        </div>
+          ))
+        }
       </div>
+      {
+        currentTab === 0 && <div className="section-style ">
+          <div className="flex items-center justify-between">
+
+            <AddFinanceSheet>
+              <Button>
+                <PlusCircle />
+                Add Entry
+              </Button>
+            </AddFinanceSheet>
+          </div>
+
+          <div className="mt-8">
+            {isLoading ? (
+              <Loader />
+            ) : (
+              <>
+                <ReactTable columns={columns} data={allEntries} />
+
+                {hasNextPage && (
+                  <div className="flex justify-center mt-4">
+                    <Button
+                      onClick={() => fetchNextPage()}
+                      disabled={isFetchingNextPage}
+                    >
+                      {isFetchingNextPage
+                        ? "Loading more..."
+                        : hasNextPage
+                          ? "Load More"
+                          : "Nothing more to load"}
+                    </Button>
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+        </div>
+      }
+
+      {
+        currentTab === 1 && <MonthlyTransactionTable currentUser={currentUser.data as TUser} />
+      }
     </main>
   );
 }

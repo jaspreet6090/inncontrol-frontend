@@ -1,0 +1,120 @@
+import ReactSelect from "@/components/ui/react-select";
+import getMonthYearOptions, { extractMonthYear, getMonthNameFromNumber } from "@/helpers/getMonthsYearOptions";
+import { useCallback, useMemo, useState } from "react";
+import useGetMonthlyTransactions from "../../_hooks/use-get-monthly-transactions";
+import { MultiValue, SingleValue } from "react-select";
+import Loader from "@/components/global/loader";
+import ReactTable from "@/components/react-table/table";
+import { colunmns } from "./columns";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+
+
+type TFilterOptions = {
+    month?: number;
+    year?: number;
+    limit?: number;
+    guestName?: string;
+};
+type Option = {
+    value: string;
+    label: string;
+};
+export default function MonthlyTransactionTable({ currentUser }: { currentUser: TUser }) {
+    const { createdAt, propertyId } = currentUser;
+    const [queryName, setQueryName] = useState<string>("");
+    const [filterOptions, setFilterOptions] = useState<TFilterOptions>({
+        limit: 10,
+        month: undefined,
+        year: undefined,
+        guestName: undefined,
+    });
+    const [showGuestDetails, setShowGuestDetails] = useState<boolean>(false);
+    const { data, isLoading, isError, fetchNextPage, hasNextPage, isFetchingNextPage, } = useGetMonthlyTransactions(filterOptions, propertyId);
+    const monthYearOptions = useMemo(() => {
+        return getMonthYearOptions(createdAt ?? "");
+    }
+        , [createdAt]);
+
+
+    const handleMonthChange = useCallback((newValue: SingleValue<Option> | MultiValue<Option>) => {
+        if (newValue && 'value' in newValue) {
+            const { month, year } = extractMonthYear(newValue.value);
+            setFilterOptions((prev) => ({
+                ...prev,
+                month,
+                year,
+            })
+            );
+        }
+    }, []);
+
+
+    const allTransactions = useMemo(() => {
+        return data?.pages.flatMap((page) => page.data) ?? [];
+    }, [data]);
+
+    return (
+        <section className="section-style ">
+            <div className="mb-6 flex flex-wrap gap-4 items-center justify-between">
+                <div className="flex items-center  gap-4 ">
+                    <h2>{getMonthNameFromNumber(data?.pages[0]?.month ?? 0)}&apos;{data?.pages[0]?.year}</h2> <span>-</span>  <h2>Monthly Transactions</h2>
+                </div>
+                <div className=" text-muted-foreground">
+                    Total Amount: <span className="font-semibold text-primary">₹ {data?.pages[0]?.totalAmount.toLocaleString()}</span> | Total Transactions: <span className="font-medium  text-primary">{data?.pages[0]?.data.length ?? 0}</span> 
+                </div>
+            </div>
+
+
+            <div className="flex flex-wrap md:items-center md:justify-end gap-4 mb-4">
+                {
+                    (filterOptions.guestName || filterOptions.month || filterOptions.year) && <Button
+                        className="w-fit" onClick={() => {
+                            setFilterOptions({
+                                limit: 10,
+                                month: undefined,
+                                year: undefined,
+                                guestName: undefined,
+                            });
+                            setQueryName("");
+                        }}>Clear Filter</Button>
+                }
+                <div className="flex gap-2 items-center flex-wrap">
+                    <Input type="text" className="w-64 " placeholder="Search by Guest Name" value={queryName} onChange={(e) => setQueryName(e.target.value)} />
+                    <Button onClick={() => setFilterOptions((prev) => ({ ...prev, guestName: queryName }))}>Search</Button>
+                </div>
+                <ReactSelect isClearable={false} value={filterOptions.month ? { label: `${getMonthNameFromNumber(filterOptions.month)} ${filterOptions.year}`, value: `${filterOptions.month}-${filterOptions.year}` } : undefined} options={monthYearOptions.map((option) => ({ value: option, label: option }))} placeholder="Select Month & Year" className="max-w-64" onChange={handleMonthChange} />
+                <Button variant={showGuestDetails ? "default" : "outline"} onClick={() => setShowGuestDetails((prev) => !prev)} className="whitespace-nowrap">
+                    {showGuestDetails ? "Hide" : "Show"} Guest Details
+                </Button>
+            </div>
+
+
+
+
+            {
+                isLoading ? (
+                    <div className="">
+                        <Loader parentClassName="min-h-72" />
+                    </div>
+                ) : isError ? (
+                    <div className="text-red-500">Error loading transactions.</div>
+                ) : data && (
+                    <div className="">
+                        <ReactTable columns={colunmns(showGuestDetails)} data={allTransactions} />
+
+                        {
+                            hasNextPage ? (
+                                <Button onClick={() => fetchNextPage()} disabled={isFetchingNextPage} className="mt-4 mx-auto block">
+                                    {isFetchingNextPage
+                                        ? "Loading more..."
+                                        : "Load More"}
+                                </Button>
+                            ) : <p className="text-center mt-8 text-xs text-muted-foreground">End of data</p>
+                        }
+                    </div>
+                )
+            }
+        </section>
+    );
+}
