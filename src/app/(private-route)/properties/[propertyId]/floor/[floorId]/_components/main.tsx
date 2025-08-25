@@ -32,6 +32,7 @@ import {
 import EditRoomDialog from "./edit-room-sheet";
 import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
 import { cn } from "@/lib/utils";
+import DragDropReorder from "./reordering";
 
 export default function Main({ floorId }: { floorId: string }) {
   const [rentType, setRentType] = React.useState<string>("All");
@@ -104,7 +105,7 @@ export default function Main({ floorId }: { floorId: string }) {
           <span className="font-semibold">{data.totalRooms}</span>
         </div>
 
-        <div className="ml-auto">
+        <div className="ml-auto flex items-center gap-2 ">
           <AddRoomDialog
             propertId={data.propertyId}
             floorId={data._id}
@@ -117,6 +118,7 @@ export default function Main({ floorId }: { floorId: string }) {
               <PlusCircleIcon /> Add Room
             </Button>
           </AddRoomDialog>
+          <DragDropReorder propertyId={data.propertyId} floorId={floorId} rooms={rooms.map(room => ({ _id: room._id ?? "", roomNumber: room.roomNumber }))} />
         </div>
       </div>
 
@@ -204,7 +206,7 @@ export default function Main({ floorId }: { floorId: string }) {
                           key: "Room Type",
                           value: room.rentType
                             ? room.rentType[0].toUpperCase() +
-                              room.rentType.slice(1)
+                            room.rentType.slice(1)
                             : "",
                         },
                         { key: "Total Beds", value: room.totalBeds },
@@ -319,7 +321,7 @@ export default function Main({ floorId }: { floorId: string }) {
                             className={cn(
                               "w-full cursor-pointer text-red-600 text-sm hover:bg-accent py-2 px-4 text-left  border-b",
                               room.totalBeds !== room.availableBeds &&
-                                "pointer-events-none opacity-50"
+                              "pointer-events-none opacity-50"
                             )}
                           >
                             Delete
@@ -350,6 +352,9 @@ export default function Main({ floorId }: { floorId: string }) {
           </div>
         )}
       </div>
+
+
+
     </main>
   );
 }
