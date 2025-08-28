@@ -60,8 +60,8 @@ export default function MonthlyTransactionTable({ currentUser }: { currentUser: 
                 <div className="flex items-center  gap-4 ">
                     <h2>{getMonthNameFromNumber(data?.pages[0]?.month ?? 0)}&apos;{data?.pages[0]?.year}</h2> <span>-</span>  <h2>Monthly Transactions</h2>
                 </div>
-                <div className=" text-muted-foreground">
-                    Total Amount: <span className="font-semibold text-primary">₹ {data?.pages[0]?.totalAmount.toLocaleString()}</span> | Total Transactions: <span className="font-medium  text-primary">{data?.pages[0]?.data.length ?? 0}</span> 
+                <div className=" text-muted-foreground text-base lg:text-xl">
+                    Total Amount: <span className="font-bold text-primary lg:text-2xl">₹ {data?.pages[0]?.totalAmount.toLocaleString()}</span> | Total Transactions: <span className="font-medium  text-primary lg:text-2xl">{data?.pages[0]?.data.length ?? 0}</span> 
                 </div>
             </div>
 

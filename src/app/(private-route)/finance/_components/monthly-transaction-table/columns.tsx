@@ -1,8 +1,13 @@
+import { Badge } from "@/components/ui/badge";
 import { ColumnDef, createColumnHelper } from "@tanstack/react-table";
 import { format } from "date-fns";
 import Link from "next/link";
 
 const columnHelper = createColumnHelper<TTransaction>();
+
+const Icons = {
+    "rent": '🏠', "mess": '🍴', "penalty": '🚫', "adjustment": '🎚', "security": '👮'
+}
 
 export const colunmns = (showGuestDetails: boolean) => [
     columnHelper.accessor("date", {
@@ -13,7 +18,7 @@ export const colunmns = (showGuestDetails: boolean) => [
     }),
     columnHelper.accessor("guestName", {
         header: "Guest Name",
-        cell: (info) => <Link href={`/guest/${info.row.original.guestId}`} className="text-blue-600 hover:underline"><span className="capitalize">{info.getValue() ?? "N/A"}</span></Link>,
+        cell: (info) => <Link href={`/guest/${info.row.original.guestId}`} className="text-blue-600 hover:underline font-semibold"><span className="capitalize">{info.getValue() ?? "N/A"}</span></Link>,
     }),
     ...showGuestDetails ? [
         columnHelper.accessor("floorName", {
@@ -32,12 +37,13 @@ export const colunmns = (showGuestDetails: boolean) => [
     ] : [],
     columnHelper.accessor("amount", {
         header: "Amount",
-        cell: (info) => <p>₹ {info.getValue().toFixed(2)}</p>,
+        cell: (info) => <p className="font-semibold h-10 ">₹ {info.getValue().toFixed(2)}</p>,
     }),
 
     columnHelper.accessor("type", {
         header: "Type",
-        cell: (info) => <p className="capitalize">{info.getValue() ?? "N/A"}</p>,
+        cell: (info) => <Badge className="capitalize text-sm" >
+            {Icons[info.getValue()]} {info.getValue() ?? "N/A"}</Badge>,
     }),
     columnHelper.accessor("note", {
         header: "Note",

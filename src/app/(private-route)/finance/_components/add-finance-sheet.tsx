@@ -53,9 +53,12 @@ export default function AddFinanceSheet({
                 isClearable={false}
                 placeholder="Select a type"
                 options={[
-                  { value: "expense", label: "Expense" },
+                  // { value: "expense", label: "Expense" },
                   { value: "income", label: "Income" },
                 ]}
+                value={
+                  finance.type ? { value: finance.type, label: finance.type.charAt(0).toUpperCase() + finance.type.slice(1) } : null
+                }
                 onChange={(e) => {
                   if (e && "value" in e) {
                     updateFinance({
@@ -133,7 +136,7 @@ export default function AddFinanceSheet({
               </>
             )}
 
-            <>
+            {/* <>
               <Label className="mb-1.5">Amount Type</Label>
               <ReactSelect
                 isClearable={false}
@@ -150,7 +153,7 @@ export default function AddFinanceSheet({
                   }
                 }}
               />
-            </>
+            </> */}
 
             <>
               <Label htmlFor="amount" className="mb-1.5">

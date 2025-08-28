@@ -8,7 +8,9 @@ type TStore = {
 };
 
 const initialFinance: TFinance = {
+  type: "income",
   date: new Date(),
+  amountType: "fixed",
 };
 
 export const useFinanceStore = create<TStore>((set) => ({
