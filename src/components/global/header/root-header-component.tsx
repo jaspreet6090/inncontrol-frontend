@@ -1,10 +1,10 @@
 import { useState } from "react";
 import {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetTitle,
-  SheetTrigger,
+    Sheet,
+    SheetClose,
+    SheetContent,
+    SheetTitle,
+    SheetTrigger,
 } from "../../ui/sheet";
 import { navLinks } from "@/constants/config";
 import Logout from "../logout";
@@ -12,10 +12,10 @@ import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import {
-  Popover,
-  PopoverClose,
-  PopoverContent,
-  PopoverTrigger,
+    Popover,
+    PopoverClose,
+    PopoverContent,
+    PopoverTrigger,
 } from "../../ui/popover";
 import Image from "next/image";
 import { LuChevronDown, LuMenu } from "react-icons/lu";
@@ -23,8 +23,8 @@ import { cn } from "@/lib/utils";
 
 
 export default function RootHeaderComponent({ currentUser, view }: { currentUser: TUser, view: "small" | "large" | "none" }) {
-      const [popoverOpen, setPopoverOpen] = useState(false);
-        const pathname = usePathname();
+    const [popoverOpen, setPopoverOpen] = useState(false);
+    const pathname = usePathname();
     return (
         <>
 
@@ -62,7 +62,7 @@ export default function RootHeaderComponent({ currentUser, view }: { currentUser
                     </PopoverTrigger>
                     <PopoverContent className="grid w-44 grid-cols-1    " align="end">
                         <Link
-                            href={`/profile`}
+                            href={`/settings`}
                             className="flex gap-2 items-center border-b pb-2 "
                         >
                             <Image
@@ -111,7 +111,7 @@ export default function RootHeaderComponent({ currentUser, view }: { currentUser
                                 <>
                                     <SheetClose asChild>
                                         <Link
-                                            href={`/profile`}
+                                            href={`/settings`}
                                             className="flex items-center gap-2"
                                         >
                                             <div className="size-10 rounded-full relative block border">

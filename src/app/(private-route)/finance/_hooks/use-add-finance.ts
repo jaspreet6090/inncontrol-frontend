@@ -33,23 +33,22 @@ export default function useAddFinance(setOpen: (open: boolean) => void) {
       return request({
         method: "POST",
         url: "finance/add",
-        data : {
-            ...data,
-            propertyId
+        data: {
+          ...data,
+          propertyId,
         },
       });
     },
-    onMutate: () => toast.loading("Please wait"),
+    onMutate: () => toast.loading("Please wait", { id: "add-finance" }),
     onSuccess: () => {
       toast.dismiss();
-      toast.success("Finance Entry Added Successfully");
+      toast.success("Finance Entry Added Successfully", { id: "add-finance" });
       queryClient.refetchQueries({ queryKey: ["all-finances"] });
-      setOpen(false );
+      setOpen(false);
       useFinanceStore.getState().resetFinance();
     },
     onError: (error) => {
-      toast.dismiss();
-      toast.error(parseError(error));
+      toast.error(parseError(error), { id: "add-finance" });
     },
   });
 }
