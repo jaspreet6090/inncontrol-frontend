@@ -42,7 +42,7 @@ export const colunmns = (showGuestDetails: boolean) => [
 
     columnHelper.accessor("type", {
         header: "Type",
-        cell: (info) => <Badge className="capitalize text-sm" >
+        cell: (info) => <Badge variant={"secondary"}  className="capitalize text-sm" >
             {Icons[info.getValue()]} {info.getValue() ?? "N/A"}</Badge>,
     }),
     columnHelper.accessor("note", {

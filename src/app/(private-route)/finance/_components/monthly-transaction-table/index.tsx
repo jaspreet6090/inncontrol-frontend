@@ -55,66 +55,101 @@ export default function MonthlyTransactionTable({ currentUser }: { currentUser: 
     }, [data]);
 
     return (
-        <section className="section-style ">
-            <div className="mb-6 flex flex-wrap gap-4 items-center justify-between">
+        <div className=" space-y-8">
+            <section className="section-style ">
                 <div className="flex items-center  gap-4 ">
                     <h2>{getMonthNameFromNumber(data?.pages[0]?.month ?? 0)}&apos;{data?.pages[0]?.year}</h2> <span>-</span>  <h2>Monthly Transactions</h2>
                 </div>
-                <div className=" text-muted-foreground text-base lg:text-xl">
-                    Total Amount: <span className="font-bold text-primary lg:text-2xl">₹ {data?.pages[0]?.totalAmount.toLocaleString()}</span> | Total Transactions: <span className="font-medium  text-primary lg:text-2xl">{data?.pages[0]?.data.length ?? 0}</span> 
+
+                <div className=" mt-6">
+                    {isLoading ? (
+                        <Loader />
+                    ) : (
+                        data && (
+                            <div className="flex gap-8">
+                                {/* Total Income Card */}
+                                <div className="section-style flex items-start flex-col gap-3 w-80 flex-shrink-0">
+                                    <span className="font-bold text-xl lg:text-3xl">
+                                        ₹ {data?.pages[0]?.totalAmount.toLocaleString()}
+                                    </span>
+                                    <span className="text-base lg:text-lg font-medium">
+                                        Total Income {getMonthNameFromNumber(data?.pages[0]?.month ?? 0)}&apos;{data?.pages[0]?.year}
+                                    </span>
+                                </div>
+
+                                {/* Total Transactions Card */}
+                                <div
+                                    className="section-style flex items-start flex-col gap-3 w-80 flex-shrink-0"
+                                >
+                                    <span className="font-bold text-xl lg:text-3xl">
+                                        {data?.pages[0]?.data.length ?? 0}
+                                    </span>
+                                    <span className="text-base lg:text-lg font-medium">
+                                        Total Transactions
+                                    </span>
+                                </div>
+
+
+
+                            </div>
+                        )
+                    )}
                 </div>
-            </div>
+            </section>
+            <section className="section-style ">
+                
 
 
-            <div className="flex flex-wrap md:items-center md:justify-end gap-4 mb-4">
+                <div className="flex flex-wrap md:items-center md:justify-end gap-4 mb-4">
+                    {
+                        (filterOptions.guestName || filterOptions.month || filterOptions.year) && <Button
+                            className="w-fit" onClick={() => {
+                                setFilterOptions({
+                                    limit: 10,
+                                    month: undefined,
+                                    year: undefined,
+                                    guestName: undefined,
+                                });
+                                setQueryName("");
+                            }}>Clear Filter</Button>
+                    }
+                    <div className="flex gap-2 items-center flex-wrap">
+                        <Input type="text" className="w-64 " placeholder="Search by Guest Name" value={queryName} onChange={(e) => setQueryName(e.target.value)} />
+                        <Button onClick={() => setFilterOptions((prev) => ({ ...prev, guestName: queryName }))}>Search</Button>
+                    </div>
+                    <ReactSelect isClearable={false} value={filterOptions.month ? { label: `${getMonthNameFromNumber(filterOptions.month)} ${filterOptions.year}`, value: `${filterOptions.month}-${filterOptions.year}` } : undefined} options={monthYearOptions.map((option) => ({ value: option, label: option }))} placeholder="Select Month & Year" className="max-w-64" onChange={handleMonthChange} />
+                    <Button variant={showGuestDetails ? "default" : "outline"} onClick={() => setShowGuestDetails((prev) => !prev)} className="whitespace-nowrap">
+                        {showGuestDetails ? "Hide" : "Show"} Guest Details
+                    </Button>
+                </div>
+
+
+
+
                 {
-                    (filterOptions.guestName || filterOptions.month || filterOptions.year) && <Button
-                        className="w-fit" onClick={() => {
-                            setFilterOptions({
-                                limit: 10,
-                                month: undefined,
-                                year: undefined,
-                                guestName: undefined,
-                            });
-                            setQueryName("");
-                        }}>Clear Filter</Button>
+                    isLoading ? (
+                        <div className="">
+                            <Loader parentClassName="min-h-72" />
+                        </div>
+                    ) : isError ? (
+                        <div className="text-red-500">Error loading transactions.</div>
+                    ) : data && (
+                        <div className="">
+                            <ReactTable columns={colunmns(showGuestDetails)} data={allTransactions} />
+
+                            {
+                                hasNextPage ? (
+                                    <Button onClick={() => fetchNextPage()} disabled={isFetchingNextPage} className="mt-4 mx-auto block">
+                                        {isFetchingNextPage
+                                            ? "Loading more..."
+                                            : "Load More"}
+                                    </Button>
+                                ) : <p className="text-center mt-8 text-xs text-muted-foreground">End of data</p>
+                            }
+                        </div>
+                    )
                 }
-                <div className="flex gap-2 items-center flex-wrap">
-                    <Input type="text" className="w-64 " placeholder="Search by Guest Name" value={queryName} onChange={(e) => setQueryName(e.target.value)} />
-                    <Button onClick={() => setFilterOptions((prev) => ({ ...prev, guestName: queryName }))}>Search</Button>
-                </div>
-                <ReactSelect isClearable={false} value={filterOptions.month ? { label: `${getMonthNameFromNumber(filterOptions.month)} ${filterOptions.year}`, value: `${filterOptions.month}-${filterOptions.year}` } : undefined} options={monthYearOptions.map((option) => ({ value: option, label: option }))} placeholder="Select Month & Year" className="max-w-64" onChange={handleMonthChange} />
-                <Button variant={showGuestDetails ? "default" : "outline"} onClick={() => setShowGuestDetails((prev) => !prev)} className="whitespace-nowrap">
-                    {showGuestDetails ? "Hide" : "Show"} Guest Details
-                </Button>
-            </div>
-
-
-
-
-            {
-                isLoading ? (
-                    <div className="">
-                        <Loader parentClassName="min-h-72" />
-                    </div>
-                ) : isError ? (
-                    <div className="text-red-500">Error loading transactions.</div>
-                ) : data && (
-                    <div className="">
-                        <ReactTable columns={colunmns(showGuestDetails)} data={allTransactions} />
-
-                        {
-                            hasNextPage ? (
-                                <Button onClick={() => fetchNextPage()} disabled={isFetchingNextPage} className="mt-4 mx-auto block">
-                                    {isFetchingNextPage
-                                        ? "Loading more..."
-                                        : "Load More"}
-                                </Button>
-                            ) : <p className="text-center mt-8 text-xs text-muted-foreground">End of data</p>
-                        }
-                    </div>
-                )
-            }
-        </section>
+            </section>
+        </div>
     );
 }
