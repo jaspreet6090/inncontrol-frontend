@@ -14,7 +14,7 @@ export default function Main() {
   const [currentTab, setCurrentTab] = useState(0);
   const currentUser = useGetCurrentUser();
   const propertyId = currentUser.data?.propertyId ?? "";
- 
+
 
 
   return (
@@ -22,8 +22,9 @@ export default function Main() {
       <div className="my-6">
         {
           [
-            "All Finance Entries",
+
             "Monthly Summary",
+            "All Finance Entries",
           ].map((tab, index) => (
             <Button key={index} onClick={() => setCurrentTab(index)} variant={currentTab === index ? "default" : "outline"} size={"lg"} className=" mr-2">
               {tab}
@@ -33,14 +34,14 @@ export default function Main() {
       </div>
 
 
-    
+
 
       {
-        currentTab === 0 && <Financials propertyId={propertyId} />
+        currentTab === 1 && <Financials propertyId={propertyId} />
       }
 
       {
-        currentTab === 1 && <MonthlyTransactionTable currentUser={currentUser.data as TUser} />
+        currentTab === 0 && <MonthlyTransactionTable currentUser={currentUser.data as TUser} />
       }
     </main>
   );

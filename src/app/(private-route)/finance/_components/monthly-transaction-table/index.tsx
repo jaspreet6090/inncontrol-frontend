@@ -8,6 +8,7 @@ import ReactTable from "@/components/react-table/table";
 import { colunmns } from "./columns";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import DownloadInfluencersList from "./donwload-finance-dialog";
 
 
 type TFilterOptions = {
@@ -57,8 +58,10 @@ export default function MonthlyTransactionTable({ currentUser }: { currentUser: 
     return (
         <div className=" space-y-8">
             <section className="section-style ">
-                <div className="flex items-center  gap-4 ">
+                <div className="flex items-center justify-between  gap-4 ">
                     <h2>{getMonthNameFromNumber(data?.pages[0]?.month ?? 0)}&apos;{data?.pages[0]?.year}</h2> <span>-</span>  <h2>Monthly Transactions</h2>
+
+                    <DownloadInfluencersList propertyId={propertyId} />
                 </div>
 
                 <div className=" mt-6">

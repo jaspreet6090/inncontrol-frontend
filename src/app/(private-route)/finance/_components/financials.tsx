@@ -157,7 +157,7 @@ export default function Financials({ propertyId }: { propertyId: string }) {
                     <AddFinanceSheet>
                         <Button>
                             <PlusCircle />
-                            Add Entry
+                            Add Income
                         </Button>
                     </AddFinanceSheet>
                 </div>
