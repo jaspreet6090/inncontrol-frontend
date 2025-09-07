@@ -8,7 +8,7 @@ export default function useGetPublicGuestPassbook(
   return useInfiniteQuery({
     queryKey: ["public-guest-passbook", tenantId],
     queryFn: async ({ pageParam }: { pageParam: string }) => {
-      return request<TGuestPassbook[]>({
+      return request<{ entries: TGuestPassbook[] }>({
         url: `public/passbook`,
         method: "GET",
         params: {

@@ -8,6 +8,10 @@ import { cn } from "@/lib/utils";
 
 export default function PassbookTable({ tenantId, propertyId }: { tenantId: string, propertyId: string }) {
     const { data, isLoading } = useGetPublicGuestPassbook(tenantId, propertyId);
+
+
+    const allData = data?.pages.flatMap(page => page.entries) ?? [];
+
     return (
         <section className="section-style">
             <h2 className="mb-6">Last Three Month&apos;s Passbook</h2>
@@ -16,22 +20,21 @@ export default function PassbookTable({ tenantId, propertyId }: { tenantId: stri
                     <Loader />
                 </div> : <section className="space-y-4">
                     {
-                        data ? data.pages?.flatMap(page => (
-                            page.map((passbook, index) => (
-                                <div key={index} className="flex flex-wrap justify-between items-center  py-2 border-b border-muted-foreground">
-                                    <div className="flex flex-col ">
-                                        <p className="text-sm sm:text-base font-medium">{passbook.note ?? "No Note"}</p>
-                                        <p className="text-xs md:text-sm text-muted-foreground">{passbook.method}</p>
-                                    </div>
-                                    <div className="flex flex-col shrink-0">
-
-                                        <p className={cn(passbook.type === "Paid" ? "text-green-500" : "text-red-500", 'font-semibold text-base sm:text-xl')}> <span className="text-xs">  {passbook.type}</span> ₹{passbook.amount}</p>
-                                        <p className="text-xs md:text-sm">{format(new Date(passbook.date ?? ""), "dd-MM-yyyy")}</p>
-
-                                    </div>
+                        data ? allData.length > 0 ? allData.map((passbook, index) => (
+                            <div key={index} className="flex flex-wrap justify-between items-center  py-2 border-b border-muted-foreground">
+                                <div className="flex flex-col ">
+                                    <p className="text-sm sm:text-base font-medium">{passbook.note ?? "No Note"}</p>
+                                    <p className="text-xs md:text-sm text-muted-foreground">{passbook.method}</p>
                                 </div>
-                            ))
-                        )) : <p>No Record Found</p>
+                                <div className="flex flex-col shrink-0">
+
+                                    <p className={cn(passbook.type === "Paid" ? "text-green-500" : "text-red-500", 'font-semibold text-base sm:text-xl')}> <span className="text-xs">  {passbook.type}</span> ₹{passbook.amount}</p>
+                                    <p className="text-xs md:text-sm">{format(new Date(passbook.date ?? ""), "dd-MM-yyyy")}</p>
+
+                                </div>
+                            </div>
+                        ))
+                            : <p>No Transactions Found</p> : <p>Unable to fetch data</p>
                     }
                 </section>
             }
