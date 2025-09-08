@@ -56,9 +56,9 @@ export default function MonthlyTransactionTable({ currentUser }: { currentUser: 
     }, [data]);
 
     return (
-        <div className=" space-y-8">
+        <div className=" space-y-8 grid grid-cols-1">
             <section className="section-style ">
-                <div className="flex items-center justify-between  gap-4 ">
+                <div className="flex items-center flex-wrap justify-between  gap-4 ">
                     <h2>{getMonthNameFromNumber(data?.pages[0]?.month ?? 0)}&apos;{data?.pages[0]?.year}</h2> <span>-</span>  <h2>Monthly Transactions</h2>
 
                     <DownloadInfluencersList propertyId={propertyId} />
@@ -69,9 +69,9 @@ export default function MonthlyTransactionTable({ currentUser }: { currentUser: 
                         <Loader />
                     ) : (
                         data && (
-                            <div className="flex gap-8">
+                            <div className="flex gap-8 overflow-x-auto">
                                 {/* Total Income Card */}
-                                <div className="section-style flex items-start flex-col gap-3 w-80 flex-shrink-0">
+                                <div className="section-style flex items-start flex-col gap-3 w-80 flex-shrink-0 ">
                                     <span className="font-bold text-xl lg:text-3xl">
                                         ₹ {data?.pages[0]?.totalAmount.toLocaleString()}
                                     </span>

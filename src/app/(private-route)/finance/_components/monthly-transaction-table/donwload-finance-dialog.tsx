@@ -46,7 +46,7 @@ export default function DownloadInfluencersList({ propertyId }: { propertyId: st
     return (
         <Dialog onOpenChange={(open) => !open && setDateRange({})}>
             <DialogTrigger asChild>
-                <Button variant="outline" className="ml-auto block">
+                <Button variant="outline" className="ml-auto ">
                     <Download /> Download
                 </Button>
             </DialogTrigger>
