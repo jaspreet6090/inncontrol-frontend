@@ -146,7 +146,21 @@ export default function EditPropertySheet({
                     }
                   />
                 </div>
-
+                <div className="">
+                  <Label htmlFor="email" className=" mb-1.5">
+                    Email <RequiredStar />
+                  </Label>
+                  <Input
+                    required
+                    type="email"
+                    id="email"
+                    placeholder="Enter Email"
+                    value={store.property.email ?? ""}
+                    onChange={(e) =>
+                      store.setProperty({ ...store.property, email: e.target.value })
+                    }
+                  />
+                </div>
                 <div>
                   <Label htmlFor="description" className=" mb-1.5">
                     Description

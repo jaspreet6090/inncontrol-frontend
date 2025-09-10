@@ -22,6 +22,7 @@ const validator = z.object({
       endDate: z.string().optional(),
     })
     .optional(),
+  email: z.string().email(),
 });
 
 export default function useEditProperty(

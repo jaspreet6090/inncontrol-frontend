@@ -4,6 +4,7 @@ type TPropertyType = "Hostel" | "Flat" | "Pg";
 type TProperty = {
   _id?: string;
   name: string;
+  email: string;
   description?: string;
   address?: string;
   pincode?: string;

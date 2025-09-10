@@ -14,6 +14,7 @@ const validator = z.object({
     message: `Total floors must be one of: ${floorOptions.join(", ")}`,
   }),
   type: z.enum(propertyType as [string, ...string[]]),
+  email: z.string().email(),
 });
 
 export default function useAddProperty(setOpen: React.Dispatch<React.SetStateAction<boolean>>) {
