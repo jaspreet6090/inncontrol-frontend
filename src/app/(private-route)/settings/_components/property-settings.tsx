@@ -42,13 +42,7 @@ export default function PropertySettings() {
           className="grid grid-cols-2 gap-4"
           onSubmit={(e) => {
             e.preventDefault();
-            if (
-              !store.property.name ||
-              !store.property.type ||
-              !store.property.totalFloors
-            )
-              return;
-
+           
             if (editProperty.isPending) return;
             editProperty.mutate();
           }}
@@ -60,6 +54,7 @@ export default function PropertySettings() {
                 Under Maintaince <RequiredStar />
               </Label>
               <Select
+              required
                 value={store.property.maintenance?.isOngoing ? "Yes" : "No"}
                 onValueChange={(e) =>
                   store.setProperty({
@@ -171,13 +166,14 @@ export default function PropertySettings() {
                     Property Type <RequiredStar />
                   </Label>
                   <Select
+                  required
                     value={store.property.type}
                     onValueChange={(e) =>
                       store.setProperty({ ...store.property, type: e })
                     }
                   >
-                    <SelectTrigger className="w-full">
-                      <SelectValue placeholder="Select Property Type" />
+                    <SelectTrigger className="w-full" >
+                      <SelectValue placeholder="Select Property Type"  />
                     </SelectTrigger>
                     <SelectContent>
                       <div className="grid ">
