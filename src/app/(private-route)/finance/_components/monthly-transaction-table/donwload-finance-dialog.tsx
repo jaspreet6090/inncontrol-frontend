@@ -12,33 +12,24 @@ import {
 import { Label } from "@/components/ui/label";
 import { DatePicker } from "@/components/ui/date-picker";
 import useDownloadFinance from "../../_hooks/use-download-finance";
-import { toast } from "sonner";
 import { Download } from "lucide-react";
 
 export default function DownloadInfluencersList({ propertyId }: { propertyId: string }) {
     const [dateRange, setDateRange] = useState<{ from?: Date; to?: Date }>({});
-    const { data, isFetching, refetch } = useDownloadFinance(
-        propertyId,
-        dateRange.from!,
-        dateRange.to!
+    const downloadFinance = useDownloadFinance(
+
     );
 
-    const handleDownload = async () => {
-        await refetch();
-        if (data) {
-            toast.success("Download started!", { id: "download-finance" });
-            // if API returns CSV string -> create file download
-            const blob = new Blob([data], { type: "text/csv;charset=utf-8;" });
-            const url = window.URL.createObjectURL(blob);
-            const link = document.createElement("a");
-            link.href = url;
-            link.setAttribute("download", `finance-report-${dateRange.from?.toISOString().split("T")[0]}-to-${dateRange.to?.toISOString().split("T")[0]}.pdf`);
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
-        } else {
-            toast.error("No data available for the selected date range.", { id: "download-finance" });
-        }
+    const handleDownload = () => {
+        if (downloadFinance.isPending) return;
+        if (!dateRange.from || !dateRange.to) return;
+        downloadFinance.mutate({
+            propertyId,
+            from: dateRange.from!,
+            to: dateRange.to!
+        });
+
+
     };
 
     const canDownload = !!dateRange.from && !!dateRange.to;
@@ -54,7 +45,7 @@ export default function DownloadInfluencersList({ propertyId }: { propertyId: st
                 <DialogHeader>
                     <DialogTitle>Select Date Range</DialogTitle>
                     <DialogDescription>
-                        Choose a from and to date, then download the financial report.
+                        Choose a from and to date, then click Request Statement to request the financial report.
 
                     </DialogDescription>
                 </DialogHeader>
@@ -88,10 +79,10 @@ export default function DownloadInfluencersList({ propertyId }: { propertyId: st
                 <DialogClose asChild>
                     <Button
                         onClick={handleDownload}
-                        disabled={!canDownload || isFetching}
+                        disabled={!canDownload || downloadFinance.isPending}
                         className="mt-4"
                     >
-                        {isFetching ? "Fetching..." : "Download"}
+                        {downloadFinance.isPending ? "Requesting..." : "Request Statement"}
                     </Button>
                 </DialogClose>
             </DialogContent>

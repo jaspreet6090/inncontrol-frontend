@@ -6,6 +6,7 @@ type TFilterOptions = {
   year?: number;
   limit?: number;
   guestName?: string;
+  type?: string | "All";
 };
 
 type Response = {
@@ -25,6 +26,7 @@ export default function useGetMonthlyTransactions(
       filterOptions.month,
       filterOptions.year,
       filterOptions.guestName,
+      filterOptions.type,
     ],
     queryFn: async ({ pageParam }) => {
       return await request<Response>({
@@ -37,6 +39,9 @@ export default function useGetMonthlyTransactions(
           ...(filterOptions.year && { year: filterOptions.year }),
           ...(filterOptions.guestName && {
             guestName: filterOptions.guestName,
+          }),
+          ...(filterOptions.type && filterOptions.type !== "All" && {
+            type: filterOptions.type,
           }),
           ...(pageParam && { cursor: pageParam }),
         },

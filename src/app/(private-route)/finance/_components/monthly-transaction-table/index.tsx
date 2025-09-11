@@ -16,6 +16,7 @@ type TFilterOptions = {
     year?: number;
     limit?: number;
     guestName?: string;
+    type?: string | 'All';
 };
 type Option = {
     value: string;
@@ -29,6 +30,7 @@ export default function MonthlyTransactionTable({ currentUser }: { currentUser: 
         month: undefined,
         year: undefined,
         guestName: undefined,
+        type: 'All'
     });
     const [showGuestDetails, setShowGuestDetails] = useState<boolean>(false);
     const { data, isLoading, isError, fetchNextPage, hasNextPage, isFetchingNextPage, } = useGetMonthlyTransactions(filterOptions, propertyId);
@@ -100,7 +102,7 @@ export default function MonthlyTransactionTable({ currentUser }: { currentUser: 
                 </div>
             </section>
             <section className="section-style ">
-                
+
 
 
                 <div className="flex flex-wrap md:items-center md:justify-end gap-4 mb-4">
@@ -120,6 +122,15 @@ export default function MonthlyTransactionTable({ currentUser }: { currentUser: 
                         <Input type="text" className="w-64 " placeholder="Search by Guest Name" value={queryName} onChange={(e) => setQueryName(e.target.value)} />
                         <Button onClick={() => setFilterOptions((prev) => ({ ...prev, guestName: queryName }))}>Search</Button>
                     </div>
+                    <ReactSelect isClearable={false} options={["All", "rent", "mess", "penalty", "adjustment", "security" ].map((option) => ({ value: option, label: option.charAt(0).toUpperCase() + option.slice(1) }))} placeholder="Select Type" className="w-32" onChange={(newValue) => {
+                        if (newValue && 'value' in newValue) {
+                            setFilterOptions((prev) => ({
+                                ...prev,
+                                type: newValue.value,
+                            }));
+                        }
+                    }} />
+
                     <ReactSelect isClearable={false} value={filterOptions.month ? { label: `${getMonthNameFromNumber(filterOptions.month)} ${filterOptions.year}`, value: `${filterOptions.month}-${filterOptions.year}` } : undefined} options={monthYearOptions.map((option) => ({ value: option, label: option }))} placeholder="Select Month & Year" className="max-w-64" onChange={handleMonthChange} />
                     <Button variant={showGuestDetails ? "default" : "outline"} onClick={() => setShowGuestDetails((prev) => !prev)} className="whitespace-nowrap">
                         {showGuestDetails ? "Hide" : "Show"} Guest Details
