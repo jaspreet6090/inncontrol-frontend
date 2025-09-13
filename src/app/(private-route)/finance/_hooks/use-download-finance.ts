@@ -18,6 +18,7 @@ export default function useDownloadFinance() {
         method: "POST",
         url: "finance/reports/pdf",
         params: {
+          filterType: "custom",
           propertyId,
           from: handleDateAdjustment(from!),
           to: handleDateAdjustment(to!),

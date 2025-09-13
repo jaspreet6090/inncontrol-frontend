@@ -27,8 +27,9 @@ export default function MonthlyTransactionTable({ currentUser }: { currentUser: 
     const [queryName, setQueryName] = useState<string>("");
     const [filterOptions, setFilterOptions] = useState<TFilterOptions>({
         limit: 10,
-        month: undefined,
-        year: undefined,
+        //get current month and year
+        month: (new Date().getMonth() + 1) || undefined,
+        year: new Date().getFullYear() || undefined,
         guestName: undefined,
         type: 'All'
     });
@@ -107,13 +108,18 @@ export default function MonthlyTransactionTable({ currentUser }: { currentUser: 
 
                 <div className="flex flex-wrap md:items-center md:justify-end gap-4 mb-4">
                     {
-                        (filterOptions.guestName || filterOptions.month || filterOptions.year) && <Button
+                        (filterOptions.guestName || filterOptions.month !== new Date().getMonth() +1 || filterOptions.year !== new Date().getFullYear()
+                            || filterOptions.type
+                            !== 'All'
+                        ) && <Button
                             className="w-fit" onClick={() => {
                                 setFilterOptions({
                                     limit: 10,
-                                    month: undefined,
-                                    year: undefined,
+                                    //get current month and year
+                                    month: getMonthNameFromNumber(new Date().getMonth() + 1) ? new Date().getMonth() + 1 : undefined,
+                                    year: new Date().getFullYear(),
                                     guestName: undefined,
+                                    type: 'All'
                                 });
                                 setQueryName("");
                             }}>Clear Filter</Button>
@@ -122,16 +128,16 @@ export default function MonthlyTransactionTable({ currentUser }: { currentUser: 
                         <Input type="text" className="w-64 " placeholder="Search by Guest Name" value={queryName} onChange={(e) => setQueryName(e.target.value)} />
                         <Button onClick={() => setFilterOptions((prev) => ({ ...prev, guestName: queryName }))}>Search</Button>
                     </div>
-                    <ReactSelect isClearable={false} options={["All", "rent", "mess", "penalty", "adjustment", "security" ].map((option) => ({ value: option, label: option.charAt(0).toUpperCase() + option.slice(1) }))} placeholder="Select Type" className="w-32" onChange={(newValue) => {
+                    <ReactSelect isClearable={false} options={["All", "rent", "mess", "penalty", "adjustment", "security"].map((option) => ({ value: option, label: option.charAt(0).toUpperCase() + option.slice(1) }))} placeholder="Select Type" className="w-32" onChange={(newValue) => {
                         if (newValue && 'value' in newValue) {
                             setFilterOptions((prev) => ({
                                 ...prev,
                                 type: newValue.value,
                             }));
                         }
-                    }} />
+                    }} value={filterOptions.type ? { label: filterOptions.type.charAt(0).toUpperCase() + filterOptions.type.slice(1), value: filterOptions.type } : undefined} />
 
-                    <ReactSelect isClearable={false} value={filterOptions.month ? { label: `${getMonthNameFromNumber(filterOptions.month)} ${filterOptions.year}`, value: `${filterOptions.month}-${filterOptions.year}` } : undefined} options={monthYearOptions.map((option) => ({ value: option, label: option }))} placeholder="Select Month & Year" className="max-w-64" onChange={handleMonthChange} />
+                    <ReactSelect isClearable={false} value={filterOptions.month && filterOptions.year ? { label: `${getMonthNameFromNumber(filterOptions.month)} ${filterOptions.year}`, value: `${filterOptions.month}-${filterOptions.year}` } : undefined} options={monthYearOptions.map((option) => ({ value: option, label: option }))} placeholder="Select Month & Year" className="max-w-64" onChange={handleMonthChange} />
                     <Button variant={showGuestDetails ? "default" : "outline"} onClick={() => setShowGuestDetails((prev) => !prev)} className="whitespace-nowrap">
                         {showGuestDetails ? "Hide" : "Show"} Guest Details
                     </Button>

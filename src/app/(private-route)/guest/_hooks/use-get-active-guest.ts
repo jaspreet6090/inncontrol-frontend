@@ -2,19 +2,7 @@ import request from "@/helpers/request";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 interface Response {
-  data: {
-    _id: string;
-    email: string;
-    username: string;
-    startDate: string;
-    floorNumber: number;
-    roomNumber: string;
-    paymentMethod: PaymentMethod;
-    totalAmount: number;
-    pendingAmount: number;
-    paymentStatus: PaymentStatus;
-    paidAmount: number;
-  }[];
+  data: TGuestManagement[];
   currentPage: number;
   totalPages: number;
   totalCount: number;

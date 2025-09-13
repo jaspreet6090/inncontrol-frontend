@@ -36,6 +36,23 @@ import { SentMailDialog } from "./sent-mail";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import ChangeRentDateSheet from "./change-rent-date-sheet";
+import { ExternalLink, HandCoins, LayoutGrid, List } from "lucide-react";
+import { BsThreeDots } from "react-icons/bs";
+
+
+//function to add view in url query params
+function setViewInUrl(view: "table" | "card") {
+  const url = new URL(window.location.href);
+  url.searchParams.set("view", view);
+  window.history.replaceState({}, "", url.toString());
+}
+
+function getViewFromUrl(): "table" | "card" {
+  if (typeof window === "undefined") return "table";
+  const url = new URL(window.location.href);
+  const view = url.searchParams.get("view");
+  return view === "card" ? "card" : "table";
+}
 
 export default function GuestTable() {
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
@@ -60,6 +77,7 @@ export default function GuestTable() {
     security: 0,
     due: 0,
   });
+  const [view, setView] = useState<"table" | "card">(getViewFromUrl());
 
   const getUser = useGetCurrentUser();
   const propertyId = getUser?.data?.propertyId || "";
@@ -199,7 +217,7 @@ export default function GuestTable() {
 
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild>
-                  <ChangeRentDateSheet tenantId={props.row.original._id}  prevStartDate={props.row.original.startDate ?? ""}/>
+                  <ChangeRentDateSheet tenantId={props.row.original._id} prevStartDate={props.row.original.startDate ?? ""} />
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
@@ -327,7 +345,15 @@ export default function GuestTable() {
   return (
     <>
       <div className="section-style">
-        <h2 className="mb-4">Active Guests</h2>
+        <div className="flex justify-between items-center mb-6">
+          <h2 className="">Active Guests</h2>
+          <Button variant={'outline'} onClick={() => {
+            setView(view === "card" ? "table" : "card")
+            setViewInUrl(view === "card" ? "table" : "card")
+          }} size={'icon'}>
+            {view === "card" ? <LayoutGrid /> : <List />}
+          </Button>
+        </div>
         <div className="flex flex-col gap-6">
           <div className="grid lg:grid-cols-2 gap-4">
             <div className="relative flex-1">
@@ -423,13 +449,132 @@ export default function GuestTable() {
               </Button>
             </div>
           </div>
+          {
+            view === "card" ? <div className="grid sm:grid-cols-2 xl:grid-cols-3  gap-4">
+              {
+                filteredData.map(guest => (
+                  <div key={guest._id} className="section-style">
+                    <div className="flex justify-between items-center mb-4 flex-wrap gap-2">
+                      <Link
 
-          <ReactTable
-            columns={columns}
-            data={filteredData}
-            className="border rounded-lg"
-          />
+                        href={`/guest/${guest.userId}`}
+                      > <h4 className="capitalize hover:text-blue-500" >{guest.username}</h4>
+                      </Link>
 
+                      <div className="">
+                        <Button title="View" asChild variant="ghost" size={"icon"} className="group">
+                          <Link
+
+                            href={`/guest/${guest.userId}`}
+                          >
+                            <ExternalLink className="size-4 group-hover:text-blue-500" />
+                          </Link>
+                        </Button>
+                        <Button
+                        title="Send Mail"
+                          variant="ghost"
+                          className="cursor-pointer"
+                          onClick={() =>
+                            handleSentMail(
+                              guest.email,
+                              guest.userId || ""
+                            )
+                          }
+                        >
+                          <LuBellPlus />
+                        </Button>
+
+                        <Button  onClick={() => {
+                                setOpen(true);
+                                if (guest.paymentStatus === "Paid") {
+                                  toast.error("No pending amount...");
+                                } else {
+                                  setCurrentGuest(guest);
+                                }
+                              }}  size={"icon"} className="group cursor-pointer text-green-500" title="Record Payment" >
+                          <HandCoins />
+                        </Button>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size={"icon"} className="cursor-pointer">
+                              <BsThreeDots className="size-4 rotate-90" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent>
+                            
+                            <DropdownMenuItem
+                              className="cursor-pointer"
+                              onClick={() => {
+                                router.push(
+                                  `/guest/${guest._id}/rent-history`
+                                );
+                              }}
+                            >
+                              Rent History
+                            </DropdownMenuItem>
+
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem asChild>
+                              <ChangeRentDateSheet tenantId={guest._id} prevStartDate={guest.startDate ?? ""} />
+                            </DropdownMenuItem>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem
+                              className="cursor-pointer text-red-500"
+                              onClick={() => {
+                                setGuestToLeave(guest._id);
+                                setAmountDetails({
+                                  security: guest.securityAmount ?? 0,
+                                  due: guest.pendingAmount ?? 0,
+                                });
+                                setLeaveDialogOpen(true);
+                              }}
+                            >
+                              Leave
+                            </DropdownMenuItem>
+
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+
+
+
+                      </div>
+                    </div>
+
+                    <div className="grid gap-2 divide-y">
+                      {
+                        [
+                          { label: "Floor - Room", value: `F${guest.floorNumber} - ${guest.roomNumber}` },
+                          { label: "Total", value: `₹${guest.totalAmount || 0}` },
+                          { label: "Paid", value: `₹${guest.paidAmount || 0}` },
+                          { label: "Dues", value: `₹${guest.pendingAmount || 0}` },
+                          {
+                            label: "Payment Status", value: (
+                              <Badge variant={guest.paymentStatus === "Paid" ? "available" : guest.paymentStatus === "Pending" ? "full" : "occupied"}>
+                                {guest.paymentStatus.charAt(0).toUpperCase() + guest.paymentStatus.slice(1)}
+                              </Badge>
+                            )
+                          },
+                        ].map((item, index) => (
+                          <div key={index} className="flex justify-between items-center">
+                            <span className="text-xs text-muted-foreground">{item.label}</span>
+                            <span className="font-semibold text-sm">{item.value}</span>
+                          </div>
+                        )
+                        )
+                      }
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+              :
+              <ReactTable
+                columns={columns}
+                data={filteredData}
+                className="border rounded-lg"
+              />
+
+          }
           <div className="flex justify-between items-center pt-2">
             <Button
               onClick={goToPreviousPage}
@@ -477,3 +622,6 @@ export default function GuestTable() {
     </>
   );
 }
+
+
+
