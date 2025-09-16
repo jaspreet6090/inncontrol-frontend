@@ -10,7 +10,7 @@ import {
   DialogDescription,
   DialogClose,
 } from "@/components/ui/dialog";
-import useLeaveGuest from "../_hooks/use-leave-guest";
+import useLeaveGuest from "../../_hooks/use-leave-guest";
 import { useState } from "react";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";

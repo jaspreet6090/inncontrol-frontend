@@ -18,7 +18,7 @@ import Dues from "./dues";
 import { format } from "date-fns";
 import getStayingSince from "@/helpers/get-staying-since-date";
 import GuestPassbookTable from "./guest-passbook-table";
-import ChangeRentDateSheet from "../../_components/change-rent-date-sheet";
+import ActionComponent from "./action-component";
 
 export default function Main({ guestId }: { guestId: string }) {
   const [selectedTab, setSelectedTab] = useState("Profile");
@@ -88,9 +88,7 @@ export default function Main({ guestId }: { guestId: string }) {
             </Button>
             <h2>Profile </h2>
           </div>
-          <Button variant={"outline"} >
-            <ChangeRentDateSheet  tenantId={guest.rentalDetails.assignedTenantId ?? ""} prevStartDate={guest.rentalDetails?.dateOfJoining} title="Action" />
-          </Button>
+          <ActionComponent assignedTenantId={guest.rentalDetails.assignedTenantId ?? ""} dateOfJoining={guest.rentalDetails.dateOfJoining} securityAmount={guest.rentalDetails.securityDeposit} pendingAmount={guest.rentalDetails.totalDues} />
         </div>
 
         <div className="mt-4 border rounded-md p-4 flex flex-col      lg:items-center lg:flex-row gap-6">

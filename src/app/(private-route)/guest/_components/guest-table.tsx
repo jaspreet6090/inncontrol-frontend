@@ -31,12 +31,11 @@ import Loader from "@/components/global/loader";
 import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 import { toast } from "sonner";
 import ReactTable from "@/components/react-table/table";
-import { LeaveGuestDialog } from "./leave-guest";
 import { SentMailDialog } from "./sent-mail";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import ChangeRentDateSheet from "./change-rent-date-sheet";
-import { ExternalLink, HandCoins, LayoutGrid, List } from "lucide-react";
+import { ExternalLink, LayoutGrid, List } from "lucide-react";
 import { BsThreeDots } from "react-icons/bs";
 
 
@@ -65,18 +64,12 @@ export default function GuestTable() {
   );
   const [selectedFloorId, setSelectedFloorId] = useState<string>("");
   const [selectedRoomId, setSelectedRoomId] = useState<string>("");
-  const [leaveDialogOpen, setLeaveDialogOpen] = useState(false);
+
   const [mailDialogOpen, setMailDialogOpen] = useState(false);
-  const [guestToLeave, setGuestToLeave] = useState<string | null>(null);
+
   const [guestToEmail, setGuestToEmail] = useState<string | null>(null);
   const [guestId, setGuestId] = useState<string | null>(null);
-  const [amountDetails, setAmountDetails] = useState<{
-    security: number;
-    due: number;
-  }>({
-    security: 0,
-    due: 0,
-  });
+
   const [view, setView] = useState<"table" | "card">(getViewFromUrl());
 
   const getUser = useGetCurrentUser();
@@ -195,7 +188,7 @@ export default function GuestTable() {
                   onClick={() => {
                     setOpen(true);
                     if (props.row.original.paymentStatus === "Paid") {
-                      toast.error("No pending amount...");
+                      toast.error("No pending amount...", { id: "error" });
                     } else {
                       setCurrentGuest(props.row.original);
                     }
@@ -219,20 +212,8 @@ export default function GuestTable() {
                 <DropdownMenuItem asChild>
                   <ChangeRentDateSheet tenantId={props.row.original._id} prevStartDate={props.row.original.startDate ?? ""} />
                 </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem
-                  className="cursor-pointer text-red-500"
-                  onClick={() => {
-                    setGuestToLeave(props.row.original._id);
-                    setAmountDetails({
-                      security: props.row.original.securityAmount ?? 0,
-                      due: props.row.original.pendingAmount ?? 0,
-                    });
-                    setLeaveDialogOpen(true);
-                  }}
-                >
-                  Leave
-                </DropdownMenuItem>
+
+
 
               </DropdownMenuContent>
             </DropdownMenu>
@@ -470,30 +451,9 @@ export default function GuestTable() {
                             <ExternalLink className="size-4 group-hover:text-blue-500" />
                           </Link>
                         </Button>
-                        <Button
-                        title="Send Mail"
-                          variant="ghost"
-                          className="cursor-pointer"
-                          onClick={() =>
-                            handleSentMail(
-                              guest.email,
-                              guest.userId || ""
-                            )
-                          }
-                        >
-                          <LuBellPlus />
-                        </Button>
 
-                        <Button  onClick={() => {
-                                setOpen(true);
-                                if (guest.paymentStatus === "Paid") {
-                                  toast.error("No pending amount...");
-                                } else {
-                                  setCurrentGuest(guest);
-                                }
-                              }}  size={"icon"} className="group cursor-pointer text-green-500" title="Record Payment" >
-                          <HandCoins />
-                        </Button>
+
+
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
                             <Button variant="ghost" size={"icon"} className="cursor-pointer">
@@ -501,7 +461,7 @@ export default function GuestTable() {
                             </Button>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent>
-                            
+
                             <DropdownMenuItem
                               className="cursor-pointer"
                               onClick={() => {
@@ -517,20 +477,7 @@ export default function GuestTable() {
                             <DropdownMenuItem asChild>
                               <ChangeRentDateSheet tenantId={guest._id} prevStartDate={guest.startDate ?? ""} />
                             </DropdownMenuItem>
-                            <DropdownMenuSeparator />
-                            <DropdownMenuItem
-                              className="cursor-pointer text-red-500"
-                              onClick={() => {
-                                setGuestToLeave(guest._id);
-                                setAmountDetails({
-                                  security: guest.securityAmount ?? 0,
-                                  due: guest.pendingAmount ?? 0,
-                                });
-                                setLeaveDialogOpen(true);
-                              }}
-                            >
-                              Leave
-                            </DropdownMenuItem>
+
 
                           </DropdownMenuContent>
                         </DropdownMenu>
@@ -555,13 +502,31 @@ export default function GuestTable() {
                             )
                           },
                         ].map((item, index) => (
-                          <div key={index} className="flex justify-between items-center">
-                            <span className="text-xs text-muted-foreground">{item.label}</span>
+                          <div key={index} className="flex justify-between items-center pb-2">
+                            <span className="text-xs font-medium">{item.label}</span>
                             <span className="font-semibold text-sm">{item.value}</span>
                           </div>
                         )
                         )
                       }
+                    </div>
+                    <div className="grid grid-cols-2 gap-2 mt-4">
+                      <Button disabled={guest.paymentStatus === "Paid"} title="Send Reminder" variant={"outline"} size={"lg"}  onClick={() =>
+                        handleSentMail(
+                          guest.email,
+                          guest.userId || ""
+                        )
+                      }>Send Reminder</Button>
+                      <Button size={"lg"} disabled={guest.paymentStatus === "Paid"} onClick={() => {
+                        setOpen(true);
+                        if (guest.paymentStatus === "Paid") {
+                          toast.error("No pending amount...", { id: "error" });
+                        } else {
+                          setCurrentGuest(guest);
+                        }
+                      }} 
+                      className={`${guest.paymentStatus === "Paid" ?"text-green-600 bg-green-100 hover:bg-green-600 hover:text-white": 'bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white'}`}
+                      title="Mark as Unpaid">{guest.paymentStatus === "Paid" ? "Paid" : "Record Payment"}</Button>
                     </div>
                   </div>
                 ))
@@ -595,13 +560,7 @@ export default function GuestTable() {
         </div>
       </div>
 
-      <LeaveGuestDialog
-        open={leaveDialogOpen}
-        onOpenChange={setLeaveDialogOpen}
-        guestId={guestToLeave || ""}
-        security={amountDetails?.security || 0}
-        due={amountDetails?.due || 0}
-      />
+
 
       <SentMailDialog
         userId={guestId ?? ""}

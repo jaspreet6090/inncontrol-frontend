@@ -18,8 +18,22 @@ import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import { MdBed } from "react-icons/md";
 import ReactTable from "@/components/react-table/table";
-import { Plus } from "lucide-react";
+import { LayoutGrid, List, Plus } from "lucide-react";
 import AssignTenantsSheet from "@/app/(private-route)/properties/[propertyId]/floor/[floorId]/room/[roomId]/_components/assign-tenants-sheet";
+
+//function to add view in url query params
+function setViewInUrl(view: "table" | "card") {
+  const url = new URL(window.location.href);
+  url.searchParams.set("view", view);
+  window.history.replaceState({}, "", url.toString());
+}
+
+function getViewFromUrl(): "table" | "card" {
+  if (typeof window === "undefined") return "table";
+  const url = new URL(window.location.href);
+  const view = url.searchParams.get("view");
+  return view === "card" ? "card" : "table";
+}
 
 export default function OccupancyRoomTablePage({
   propertyId,
@@ -30,6 +44,7 @@ export default function OccupancyRoomTablePage({
     undefined
   ); // Default to undefined for "all floors"
   const [page, setPage] = useState(1);
+  const [view, setView] = useState<"table" | "card">(getViewFromUrl());
 
   // Fetch data with the current filters
   const { data: roomData, isLoading } = useGetRoomwiseOccupancy(
@@ -191,7 +206,15 @@ export default function OccupancyRoomTablePage({
 
   return (
     <div className="space-y-4 ">
-      <h2>Room Occupancy Table</h2>
+      <div className="flex items-center justify-between">
+        <h2>Room Occupancy Table</h2>
+        <Button variant={'outline'} onClick={() => {
+          setView(view === "card" ? "table" : "card")
+          setViewInUrl(view === "card" ? "table" : "card")
+        }} size={'icon'}>
+          {view === "card" ? <LayoutGrid /> : <List />}
+        </Button>
+      </div>
       {/* Floor Selector */}
       <div className="w-full md:w-64">
         <Select onValueChange={handleFloorChange} defaultValue="all">
@@ -210,13 +233,131 @@ export default function OccupancyRoomTablePage({
       </div>
 
       {/* Table */}
-      <div className="rounded-md border w-[82vw] sm:w-full">
+      <div className="rounded-md  w-[82vw] sm:w-full">
         {isLoading ? (
           <div className="p-6 flex justify-center">
             <Loader />
           </div>
         ) : (
-          <ReactTable columns={columns} data={tableData} />
+          view === "table" ? <ReactTable columns={columns} data={tableData} /> : <div className="grid md:grid-cols-2 xl:grid-cols-3  gap-4">
+            {
+              tableData.map((room) => (
+                <div key={room.roomId} className="section-style">
+                  <div className="flex items-center justify-between" >
+                    <div className="flex gap-2 items-center ">
+                      <Button asChild variant={'outline'}>
+                        <Link
+                          href={`${propertyId}/floor/${room.floorId}`}
+                          className="text-blue-600 font-semibold hover:underline "
+                        >
+                          Floor - {room.floorNumber}
+                        </Link>
+                      </Button>
+                      <Button asChild variant={'outline'}>
+                        <Link
+                          href={`${propertyId}/floor/${room.floorId}/room/${room.roomId}`}
+                          className="text-blue-600 font-semibold hover:underline"
+                        >
+                          Room - {room.roomNumber}
+                        </Link>
+                      </Button>
+                    </div>
+                    {
+                      room.availableBeds === 0 && (
+                        <Badge variant={'occupied'} >
+                          Occupied
+                        </Badge>
+                      )
+                    }
+                    {
+                      room.availableBeds > 1 && (
+                        <Button asChild>
+                          <Link
+                            href={`${propertyId}/floor/${room.floorId}/room/${room.roomId}`}
+                            className="flex items-center gap-2"
+                            title="Assign Tenants"
+                          >
+
+                            <Plus className="size-4! bg-secondary text-primary rounded-full" />
+
+                            Assign
+                          </Link>
+                        </Button>
+                      )
+                    }
+
+                    {
+                      room.availableBeds === 1 && (
+                        <AssignTenantsSheet
+                          roomId={room.roomId}
+                          bedId={room.bedId ?? ""}
+                          rentType={room.rentType}
+                          rentPerBed={room.rentPerBed}
+                        >
+                          <Button>
+                            <Plus className="size-4! bg-secondary text-primary rounded-full" />
+                            <span>Assign</span>
+                          </Button>
+                        </AssignTenantsSheet>
+                      )
+                    }
+
+
+
+                  </div>
+
+                  <div className="flex flex-col gap-2 mt-4 divide-y">
+                    {
+                      [
+                        {
+                          key: 'Room Type',
+                          value: room.rentType
+                        },
+                        {
+                          key: 'Room Rent',
+                          value: room.rentPerBed
+                        }
+                      ].map((item) => (
+                        <div key={item.key} className="flex justify-between items-center pb-2">
+                          <span className="text-sm text-muted-foreground">{item.key}:</span>
+                          {item.key === 'Room Rent' ? <span className="font-semibold text-sm lg:text-base capitalize">₹{item.value}</span> : <Badge  variant={item.value === 'shared' ? 'outline' : 'secondary'} className="font-bold h-8 capitalize">
+                            {item.value}
+                          </Badge>}
+
+                        </div>
+                      ))
+                    }
+
+                    {
+                      [
+                        {
+                          key: 'Available Beds',
+                          value: room.availableBeds
+                        },
+                        {
+                          key: 'Occupied Beds',
+                          value: room.occupiedBeds
+                        },
+                        {
+                          key: 'Total Beds',
+                          value: room.totalBeds
+                        },
+
+
+                      ].map((item) => (
+                        <div key={item.key} className="flex justify-between items-center pb-2">
+                          <span className="text-sm text-muted-foreground">{item.key}:</span>
+                          <Badge variant={item.key === 'Available Beds' ? 'available' : item.key === 'Occupied Beds' ? 'occupied' : 'secondary'} className="font-bold">
+                            {item.value} <MdBed className="size-4!" />
+                          </Badge>
+                        </div>
+                      ))
+                    }
+                  </div>
+                </div>
+              ))
+            }
+          </div>
         )}
       </div>
 

@@ -1,5 +1,6 @@
 import AnimationLoader from "@/components/global/animation-loader";
 import { PieChart, Pie, Legend, Tooltip, Cell } from "recharts";
+import { FaBed } from "react-icons/fa";
 
 export default function OccupancyPieChart({
   OccupiedBeds,
@@ -17,7 +18,7 @@ export default function OccupancyPieChart({
     { name: "Vacant", value: TotalBeds - OccupiedBeds },
   ];
 
-  const COLORS = ["#34D399", "#778da9"]; // green & red
+  const COLORS = ["#abff4f", "#ff9914"];
 
   return (
     <div className="bg-background rounded-lg border p-6 h-full w-full flex flex-col lg:flex-row items-center  gap-4 ">
@@ -31,27 +32,32 @@ export default function OccupancyPieChart({
         </div>
       ) : (
         <>
-          <PieChart width={250} height={350}>
-            <Pie
-              dataKey="value"
-              nameKey="name"
-              data={data}
-              cx="50%"
-              cy="50%"
-              outerRadius={120}
-              label
-            >
-              {data.map((_, index) => (
-                <Cell
-                  key={`cell-${index}`}
-                  fill={COLORS[index % COLORS.length]}
-                />
-              ))}
-            </Pie>
-            <Tooltip />
-            <Legend className="text-sm lg:text-base" />
-          </PieChart>
-
+          <div className="relative w-[250px] h-[350px] flex justify-center items-center">
+            <PieChart width={250} height={350}>
+              <Pie
+                dataKey="value"
+                nameKey="name"
+                data={data}
+                cx="50%"
+                cy="50%"
+                outerRadius={120}
+                label
+              >
+                {data.map((_, index) => (
+                  <Cell
+                    key={`cell-${index}`}
+                    fill={COLORS[index % COLORS.length]}
+                  />
+                ))}
+              </Pie>
+              <Tooltip />
+              <Legend className="text-sm lg:text-base" />
+            </PieChart>
+            {/* Center Bed Icon */}
+            <div className="absolute inset-0 flex justify-center items-center pointer-events-none">
+              <FaBed className=" text-4xl" />
+            </div>
+          </div>
           <div className=" space-y-2 text-center sm:text-lg">
             <div className="text-green-600 font-bold border rounded p-2">
               Occupancy {occupancyRate}%

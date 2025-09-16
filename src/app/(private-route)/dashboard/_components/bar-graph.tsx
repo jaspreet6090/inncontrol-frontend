@@ -39,7 +39,7 @@ export default function BarGraph({
           <YAxis />
           <Tooltip content={<CustomTooltip />} cursor={{ fill: "transparent" }} />
           <Legend />
-          <Bar dataKey="total" fill="#8884d8" />
+          <Bar dataKey="total" fill="#e76f51 " />
         </BarChart>
       </ResponsiveContainer>
     </div>
