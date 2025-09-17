@@ -434,7 +434,7 @@ export default function GuestTable() {
             view === "card" ? <div className="grid sm:grid-cols-2 xl:grid-cols-3  gap-4">
               {
                 filteredData.map(guest => (
-                  <div key={guest._id} className="section-style">
+                  <div key={guest._id} className="section-style p-2 sm:p-4 lg:p-6">
                     <div className="flex justify-between items-center mb-4 flex-wrap gap-2">
                       <Link
 
@@ -487,10 +487,11 @@ export default function GuestTable() {
                       </div>
                     </div>
 
-                    <div className="grid gap-2 divide-y">
+                    <div className="grid grid-cols-2 gap-2">
                       {
                         [
                           { label: "Floor - Room", value: `F${guest.floorNumber} - ${guest.roomNumber}` },
+                          { label: "Due Date", value: "17 Jul, 2023" },
                           { label: "Total", value: `₹${guest.totalAmount || 0}` },
                           { label: "Paid", value: `₹${guest.paidAmount || 0}` },
                           { label: "Dues", value: `₹${guest.pendingAmount || 0}` },
@@ -502,9 +503,9 @@ export default function GuestTable() {
                             )
                           },
                         ].map((item, index) => (
-                          <div key={index} className="flex justify-between items-center pb-2">
+                          <div key={index} className="flex flex-col justify-between items-center  gap-2 border-b border-r pb-1">
+                            <span className="font-semibold text-base">{item.value}</span>
                             <span className="text-xs font-medium">{item.label}</span>
-                            <span className="font-semibold text-sm">{item.value}</span>
                           </div>
                         )
                         )
