@@ -15,6 +15,22 @@ import OccupancyPieChart from "../../(property-layout)/properties/property-stats
 import BarGraph from "./bar-graph";
 import formatCurrency from "@/helpers/currency-formatter";
 
+const gradientColors = [
+  "linear-gradient(to bottom right, #ffffff, #FFE4E1)", // Misty Rose
+  "linear-gradient(to bottom right, #ffffff, #FFF5E6)", // Light Peach
+  "linear-gradient(to bottom right, #ffffff, #E6F7FF)", // Sky Blue
+  "linear-gradient(to bottom right, #ffffff, #E6FFE6)", // Mint
+  "linear-gradient(to bottom right, #ffffff, #FFFACD)", // Lemon Chiffon
+  "linear-gradient(to bottom right, #ffffff, #F0E6FF)", // Lavender
+  "linear-gradient(to bottom right, #ffffff, #F5F5DC)", // Beige
+  "linear-gradient(to bottom right, #ffffff, #FFE6F0)", // Soft Rose
+  "linear-gradient(to bottom right, #ffffff, #E6FFF5)", // Aqua Mint
+  "linear-gradient(to bottom right, #ffffff, #FFF0F5)", // Lavender Blush
+  "linear-gradient(to bottom right, #ffffff, #FAFAD2)", // Golden Yellow
+  "linear-gradient(to bottom right, #ffffff, #FDF5E6)"  // Old Lace
+];
+
+
 export default function Main() {
   const currentUser = useGetCurrentUser();
   const { data: dashbaoardMetrics, isLoading } = useGetDashboardMetrics(
@@ -123,13 +139,16 @@ export default function Main() {
                   <h3 className="text-xl font-semibold flex items-center">
                     {category.title}
                   </h3>
-                  <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 gap-8">
+                  <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4  gap-8">
                     {category.items.map((item, index) => {
                       flatIndex++;
                       if (item.title === "Breakeven") return null;
                       return (
                         <div
-                          className={`border  rounded-lg p-4 bg-background flex flex-col items-center justify-center gap-3 ${item.title === "Income" ? (item.value.toString().includes("-") ? "text-red-600" : "text-green-600") : ""}`}
+                          style={{
+                            background: gradientColors[index],
+                          }}
+                          className={`border relative text-black  min-h-38 rounded-lg p-4 bg-background flex flex-col items-center justify-center gap-3 ${item.title === "Income" ? (item.value.toString().includes("-") ? "text-red-600" : "text-green-600") : ""}`}
                           key={index}
                         >
                           <p className="text-2xl lg:text-3xl font-bold">
@@ -140,13 +159,13 @@ export default function Main() {
                             {item.title === "Occupancy Rate" && "%"}
                           </p>
                           <div className={`flex items-center gap-2  `}>
-                            <span className="text-2xl">
+                            <span className="text-3xl absolute top-4 left-4">
                               {" "}
                               {
                                 dashboardMetricsIcon[
-                                  String(
-                                    flatIndex
-                                  ) as keyof typeof dashboardMetricsIcon
+                                String(
+                                  flatIndex
+                                ) as keyof typeof dashboardMetricsIcon
                                 ]
                               }
                             </span>
