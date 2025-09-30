@@ -4,7 +4,7 @@ import { ColumnDef, createColumnHelper } from "@tanstack/react-table";
 import { useGetFinanceSummary } from "../_hooks/use-get-finance-summary";
 import { PlusCircle, Trash2 } from "lucide-react";
 import { useCallback, useMemo } from "react";
-import AddFinanceSheet from "../_components/add-finance-sheet";
+import AddFinanceSheet from "./add-finance-sheet";
 import useGetAllFinances from "../_hooks/use-get-all-finances";
 import Loader from "@/components/global/loader";
 import { format } from "date-fns";

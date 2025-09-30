@@ -5,10 +5,13 @@ import useGetMonthlyTransactions from "../../_hooks/use-get-monthly-transactions
 import { MultiValue, SingleValue } from "react-select";
 import Loader from "@/components/global/loader";
 import ReactTable from "@/components/react-table/table";
-import { colunmns } from "./columns";
+import { colunmns, Icons } from "./columns";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import DownloadInfluencersList from "./donwload-finance-dialog";
+import { format } from "date-fns";
+import { Badge } from "@/components/ui/badge";
+import Link from "next/link";
 
 
 type TFilterOptions = {
@@ -22,7 +25,10 @@ type Option = {
     value: string;
     label: string;
 };
+
+
 export default function MonthlyTransactionTable({ currentUser }: { currentUser: TUser }) {
+    const [currentView, setCurrentView] = useState<"table" | "card">("table");
     const { createdAt, propertyId } = currentUser;
     const [queryName, setQueryName] = useState<string>("");
     const [filterOptions, setFilterOptions] = useState<TFilterOptions>({
@@ -65,6 +71,9 @@ export default function MonthlyTransactionTable({ currentUser }: { currentUser: 
                     <h2>{getMonthNameFromNumber(data?.pages[0]?.month ?? 0)}&apos;{data?.pages[0]?.year}</h2> <span>-</span>  <h2>Monthly Transactions</h2>
 
                     <DownloadInfluencersList propertyId={propertyId} />
+                    <Button variant={"outline"} onClick={() => setCurrentView((prev) => prev === "table" ? "card" : "table")} className="whitespace-nowrap">
+                        {currentView === "table" ? "Card View" : "Table View"}
+                    </Button>
                 </div>
 
                 <div className=" mt-6">
@@ -101,14 +110,14 @@ export default function MonthlyTransactionTable({ currentUser }: { currentUser: 
                         )
                     )}
                 </div>
-            </section>
+            </section >
             <section className="section-style ">
 
 
 
                 <div className="flex flex-wrap md:items-center md:justify-end gap-4 mb-4">
                     {
-                        (filterOptions.guestName || filterOptions.month !== new Date().getMonth() +1 || filterOptions.year !== new Date().getFullYear()
+                        (filterOptions.guestName || filterOptions.month !== new Date().getMonth() + 1 || filterOptions.year !== new Date().getFullYear()
                             || filterOptions.type
                             !== 'All'
                         ) && <Button
@@ -154,8 +163,20 @@ export default function MonthlyTransactionTable({ currentUser }: { currentUser: 
                     ) : isError ? (
                         <div className="text-red-500">Error loading transactions.</div>
                     ) : data && (
-                        <div className="">
-                            <ReactTable columns={colunmns(showGuestDetails)} data={allTransactions} />
+                        <div>
+                            {
+                                currentView === "card" ? <div  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                                    {
+                                        data.pages.flatMap((page) => page.data).map((transaction) => {
+                                            return (
+                                                <CardView key={transaction._id} transaction={transaction} showGuestDetails={showGuestDetails} />
+                                            )
+                                        })
+                                    }
+
+                                </div> :
+                                    <ReactTable columns={colunmns(showGuestDetails)} data={allTransactions} />
+                            }
 
                             {
                                 hasNextPage ? (
@@ -170,6 +191,56 @@ export default function MonthlyTransactionTable({ currentUser }: { currentUser: 
                     )
                 }
             </section>
-        </div>
+        </div >
     );
+}
+
+
+function CardView({ transaction, showGuestDetails }: { transaction: TTransaction, showGuestDetails: boolean }) {
+    return (
+
+        <div className=" rounded-xl shadow-md p-4 flex flex-col gap-3 border hover:shadow-lg transition-shadow">
+            {/* Header row: Guest + Amount */}
+            <div className="flex items-start justify-between">
+                <div className="flex flex-col">
+                    <Link
+                        href={`/guest/${transaction.guestId}`}
+                        className="font-semibold text-blue-600 hover:underline capitalize"
+                    >
+                        {transaction.guestName ?? "N/A"}
+                    </Link>
+
+                    {showGuestDetails && (
+                        <div className="text-sm text-muted-foreground">
+                            <p>Floor: {transaction.floorName ?? "N/A"}</p>
+                            <p>Room: {transaction.roomNumber ?? "N/A"}</p>
+                            <p>Bed: {transaction.bedNumber ?? "N/A"}</p>
+                        </div>
+                    )}
+                </div>
+
+                <div className="text-right">
+                    <p className="font-bold text-lg">
+                        ₹ {transaction.amount.toFixed(2)}
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                        {transaction.date ? format(new Date(transaction.date), "PP") : "N/A"}
+                    </p>
+                </div>
+            </div>
+
+            {/* Type */}
+            <div>
+                <Badge variant="secondary" className="capitalize text-sm">
+                    {Icons[transaction.type] ?? "❔"} {transaction.type ?? "N/A"}
+                </Badge>
+            </div>
+
+            {/* Extra details */}
+            <div className="flex flex-col gap-1 text-sm text-muted-foreground">
+                <p>Note: {transaction.note ?? "N/A"}</p>
+                <p>Method: {transaction.method ?? "N/A"}</p>
+            </div>
+        </div>
+    )
 }

@@ -5,7 +5,7 @@ import Link from "next/link";
 
 const columnHelper = createColumnHelper<TTransaction>();
 
-const Icons = {
+export const Icons = {
     "rent": '🏠', "mess": '🍴', "penalty": '🚫', "adjustment": '🎚', "security": '👮'
 }
 
