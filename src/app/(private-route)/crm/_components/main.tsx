@@ -8,6 +8,7 @@ import AddAnnouncements from "./add-announcements";
 import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 import LeadDialog from "./lead-dailog";
 import AllCustomers from "./all-customers";
+import useGetCrmStats from "../_hooks/use-get-crm-stats";
 
 const tabs = [
   { label: "Announcements", value: "announcements" },
@@ -15,12 +16,14 @@ const tabs = [
 ];
 
 export default function CrmMain() {
+  const { data: currentUser } = useGetCurrentUser();
   const [activeTab, setActiveTab] = useState<"announcements" | "customers">(
     "announcements"
   );
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { data: currentUser } = useGetCurrentUser();
+
+  const { data: crmStats } = useGetCrmStats();
   useEffect(() => {
     const tab = searchParams.get("tab");
     if (tab) {
@@ -29,6 +32,7 @@ export default function CrmMain() {
       setActiveTab("announcements");
     }
   }, [searchParams]);
+
 
   return (
     <main className="container pb-16 pt-8">
@@ -55,18 +59,18 @@ export default function CrmMain() {
           {[
             {
               label: "Announcements",
-              value: 100,
+              value: crmStats?.announcementCount || 0,
               icon: <BellIcon className="w-4 h-4 lg:w-6 lg:h-6" />,
             },
             {
               label: "Customers",
-              value: 100,
+              value: crmStats?.leadCount || 0,
               icon: <UserIcon className="w-4 h-4 lg:w-6 lg:h-6" />,
             },
 
             {
               label: "Active Guests",
-              value: 100,
+              value: crmStats?.activeTenantCount || 0,
               icon: <UserIcon className="w-4 h-4 lg:w-6 lg:h-6" />,
             },
           ].map((item, index) => (

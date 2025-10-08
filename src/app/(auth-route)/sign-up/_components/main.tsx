@@ -16,8 +16,12 @@ import { useSignUp } from "../../_hooks/use-sign-up";
 import { useEffect, useState } from "react";
 import { Eye, EyeClosed } from "lucide-react";
 import { PhoneInput } from "@/components/ui/phone-input";
+import useFetchConfig from "@/hooks/fetch-config";
+import ReactSelect from "@/components/ui/react-select";
 
 export default function Main() {
+  const { data, isLoading } = useFetchConfig();
+  const currencyOptions = data?.currencies ? Object.keys(data.currencies) : [];
   const store = useAuthStore();
   const signUp = useSignUp();
   const [show, setShow] = useState({
@@ -94,6 +98,36 @@ export default function Main() {
                   onChange={(e) =>
                     store.setSignup({ ...store.signup, phoneNumber: e })
                   }
+                />
+              </div>
+              {/* Currency Selection */}
+              <div className="flex flex-col space-y-1.5">
+                <Label htmlFor="currency">Preferred Currency</Label>
+                <ReactSelect
+                isClearable={false}
+
+                  id="currency"
+                  options={currencyOptions.map((code) => ({
+                    value: code,
+                    label: `${data?.currencies[code].name} (${data?.currencies[code].symbol})`,
+                  }))}
+                  value={store.signup.currency ? {
+                    value: store.signup.currency,
+                    label: currencyOptions.find(code => code === store.signup.currency) ? `${data?.currencies[store.signup.currency].name} (${data?.currencies[store.signup.currency].symbol})` : store.signup.currency,
+                  } : undefined}
+                  onChange={(value) => {
+                    if (value && "value" in value) {
+                      console.log(value.value);
+                      store.setSignup({
+                        ...store.signup,
+                        currency: value.value,
+                      });
+                    }
+                  }
+
+                  }
+                  isLoading={isLoading}
+                  isDisabled={signUp.isPending || isLoading}
                 />
               </div>
               <div className="flex flex-col space-y-1.5">

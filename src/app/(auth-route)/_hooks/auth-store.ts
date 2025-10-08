@@ -6,6 +6,7 @@ type SignupState = {
   password: string;
   phoneNumber: string;
   confirmpassword: string;
+  currency: string;
 };
 
 type SigninState = {
@@ -43,6 +44,7 @@ export const useAuthStore = create<AuthState>()((set) => ({
     password: "",
     phoneNumber: "",
     confirmpassword: "",
+    currency: "INR",
   },
   setSignup: (signup) => set({ signup }),
   resetSignup: () =>
@@ -53,6 +55,7 @@ export const useAuthStore = create<AuthState>()((set) => ({
         email: "",
         password: "",
         confirmpassword: "",
+        currency: "INR",
       },
     }),
 

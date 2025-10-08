@@ -1,0 +1,10 @@
+{
+  "currencies": {
+    "INR": { "name": "Indian Rupee", "symbol": "₹" },
+    "USD": { "name": "US Dollar", "symbol": "$" },
+    "EUR": { "name": "Euro", "symbol": "€" },
+    "GBP": { "name": "British Pound", "symbol": "£" },
+    "AED": { "name": "UAE Dirham", "symbol": "AED" },
+    "AUD": { "name": "Australian Dollar", "symbol": "AUD" }
+  }
+}

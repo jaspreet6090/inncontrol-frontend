@@ -5,7 +5,7 @@ import z from "zod";
 import { toast } from "sonner";
 import parseError from "@/helpers/parse-error";
 import { useRouter } from "next/navigation";
-import { useAuthStore } from "@/app/(auth-route)/_hooks/auth-store";
+
 
 const validator = z
   .object({
@@ -14,6 +14,7 @@ const validator = z
     password: z.string().min(8),
     confirmpassword: z.string().min(8),
     phoneNumber: z.string().min(10),
+    currency: z.string().min(1),
   })
   .refine((data) => data.password === data.confirmpassword, {
     message: "Passwords do not match",
@@ -22,7 +23,6 @@ const validator = z
 
 export const useSignUp = () => {
   const router = useRouter();
-  const store = useAuthStore();
   return useMutation({
     mutationFn: async (params: z.infer<typeof validator>) => {
       const data = await validator.parseAsync(params);
@@ -34,6 +34,7 @@ export const useSignUp = () => {
           password: data.password,
           name: data.name,
           phoneNumber: data.phoneNumber,
+          currency: data.currency,
         },
       });
     },
@@ -45,7 +46,7 @@ export const useSignUp = () => {
       });
 
       router.push("/verify-otp");
-      store.resetSignup();
+     
     },
     onError: (error) => {
       toast.error(parseError(error), { id: "sign-up" });
