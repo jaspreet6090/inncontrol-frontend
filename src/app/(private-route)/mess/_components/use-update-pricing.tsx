@@ -6,6 +6,7 @@ import { DialogDescription } from "@radix-ui/react-dialog";
 import { Pencil } from "lucide-react";
 import usePricingStore, { MealOption, PlanOption } from "../_hooks/use-pricing-store";
 import useUpdatePricing from "../_hooks/use-update-pricing";
+import useUserCurrencySymbol from "@/helpers/get-user-selected-currency";
 
 
 const fields: MealOption[] = ["veg", "nonVeg", "jain"]
@@ -14,6 +15,7 @@ const options: PlanOption[] = ['monthly', 'yearly']
 export default function UpdatePricing({ menuId, prevPricing }: { menuId: string, prevPricing?: TMessPricing, }) {
     const { isDailogOpen, setIsDailogOpen, mealPricing, setMealPricing } = usePricingStore();
     const updatePricing = useUpdatePricing(menuId)
+    const symbol = useUserCurrencySymbol()
     return (
         <Dialog open={isDailogOpen} onOpenChange={(e) => {
             if (prevPricing) setMealPricing(prevPricing);
@@ -39,7 +41,7 @@ export default function UpdatePricing({ menuId, prevPricing }: { menuId: string,
                                                 <Label htmlFor={field} className="capitalize">{option}</Label>
                                                 <div className="relative">
                                                     <Input id={field} className="pl-6" type="number" placeholder="0" value={mealPricing[field][option]} onChange={(e) => setMealPricing({ ...mealPricing, [field]: { ...mealPricing[field], [option]: e.target.value } })} />
-                                                    <span className="absolute left-2 top-1/2 -translate-y-1/2" >₹</span>
+                                                    <span className="absolute left-2 top-1/2 -translate-y-1/2" >{symbol}</span>
                                                 </div>
                                             </div>
                                         ))

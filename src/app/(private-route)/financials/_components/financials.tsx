@@ -18,7 +18,9 @@ import {
 } from "@/components/ui/tooltip";
 import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
 import { Button } from "@/components/ui/button";
+import useUserCurrencySymbol from "@/helpers/get-user-selected-currency";
 export default function Financials({ propertyId }: { propertyId: string }) {
+    const symbol = useUserCurrencySymbol()
     const {
         data: entries,
         isLoading,
@@ -57,7 +59,7 @@ export default function Financials({ propertyId }: { propertyId: string }) {
             }),
             columnHelper.accessor("amount", {
                 header: "Amount",
-                cell: (info) => <p className="font-semibold">₹ {info.getValue()}</p>,
+                cell: (info) => <p className="font-semibold">{symbol} {info.getValue()}</p>,
             }),
             columnHelper.accessor("type", {
                 header: "Type",
@@ -103,7 +105,7 @@ export default function Financials({ propertyId }: { propertyId: string }) {
                 },
             }),
         ];
-    }, [handleDeleteEntry]) as ColumnDef<TFinance>[];
+    }, [handleDeleteEntry, symbol]) as ColumnDef<TFinance>[];
 
 
 
@@ -123,7 +125,7 @@ export default function Financials({ propertyId }: { propertyId: string }) {
                                 {/* Total Income Card */}
                                 <div className="section-style flex items-start flex-col gap-3 w-80 flex-shrink-0">
                                     <span className="font-bold text-xl lg:text-3xl">
-                                        ₹ {financeSummary.totalIncome}
+                                        {symbol} {financeSummary.totalIncome}
                                     </span>
                                     <span className="text-base lg:text-lg font-medium">
                                         Total Income {financeSummary.month}
@@ -137,7 +139,7 @@ export default function Financials({ propertyId }: { propertyId: string }) {
                                         className="section-style flex items-start flex-col gap-3 w-80 flex-shrink-0"
                                     >
                                         <span className="font-bold text-xl lg:text-3xl">
-                                            ₹ {item.totalAmount}
+                                            {symbol} {item.totalAmount}
                                         </span>
                                         <span className="text-base lg:text-lg font-medium">
                                             {item.category}

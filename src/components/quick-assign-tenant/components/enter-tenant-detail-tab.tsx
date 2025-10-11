@@ -9,10 +9,12 @@ import { PhoneInput } from "@/components/ui/phone-input";
 import ReactSelect from "@/components/ui/react-select";
 import { DatePicker } from "@/components/ui/date-picker";
 import useGetRooms from "@/app/(private-route)/properties/[propertyId]/floor/[floorId]/room/[roomId]/_hooks/use-get-room";
+import useUserCurrencySymbol from "@/helpers/get-user-selected-currency";
 
 export default function EnterTenantDetailTab
 
     () {
+    const symbol = useUserCurrencySymbol()
     const { setOpen, bedDetails, tenantDetails, setTenantDetails, setCurrentStep } = useQuickAssignStore()
     const assignBed = useAssignBed({ roomId: bedDetails.roomId ?? "", setOpen: () => setOpen(false) });
 
@@ -94,7 +96,7 @@ export default function EnterTenantDetailTab
 
             <p className="font-semibold">Payment Details</p>
             <div className="text-sm">
-                <span>Total Amount : ₹{currentRoom?.rentType === "shared" ? currentRoom.sharedRentPerBed : currentRoom?.privateRoomRent}</span> |{" "}
+                <span>Total Amount : {symbol}{currentRoom?.rentType === "shared" ? currentRoom.sharedRentPerBed : currentRoom?.privateRoomRent}</span> |{" "}
                 <span>
                     Rent Type : {currentRoom?.rentType === "shared" ? "Shared" : "Private"}
                 </span>

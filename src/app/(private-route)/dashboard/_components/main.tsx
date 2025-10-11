@@ -14,6 +14,7 @@ import { dashboardMetricsIcon } from "@/constants/config";
 import OccupancyPieChart from "../../(property-layout)/properties/property-stats/_components/occupany-pie-chart";
 import BarGraph from "./bar-graph";
 import formatCurrency from "@/helpers/currency-formatter";
+import useUserCurrencySymbol from "@/helpers/get-user-selected-currency";
 
 const gradientColors = [
   "linear-gradient(to bottom right, #ffffff, #FFE4E1)", // Misty Rose
@@ -33,6 +34,7 @@ const gradientColors = [
 
 export default function Main() {
   const currentUser = useGetCurrentUser();
+  const symbol = useUserCurrencySymbol()
   const { data: dashbaoardMetrics, isLoading } = useGetDashboardMetrics(
     currentUser.data?.propertyId || ""
   );
@@ -152,7 +154,7 @@ export default function Main() {
                           key={index}
                         >
                           <p className="text-2xl lg:text-3xl font-bold">
-                            {outerIndex !== 2 && "₹"}{" "}
+                            {outerIndex !== 2 && symbol}{" "}
                             {outerIndex !== 2
                               ? formatCurrency(item.value)
                               : item.value}{" "}

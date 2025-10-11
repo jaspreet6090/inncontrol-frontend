@@ -19,8 +19,10 @@ import { format } from "date-fns";
 import getStayingSince from "@/helpers/get-staying-since-date";
 import GuestPassbookTable from "./guest-passbook-table";
 import ActionComponent from "./action-component";
+import useUserCurrencySymbol from "@/helpers/get-user-selected-currency";
 
 export default function Main({ guestId }: { guestId: string }) {
+  const symbol = useUserCurrencySymbol()
   const [selectedTab, setSelectedTab] = useState("Profile");
   const router = useRouter();
   //guest profile
@@ -147,15 +149,15 @@ export default function Main({ guestId }: { guestId: string }) {
             {[
               {
                 key: "Total Rent",
-                value: `₹ ${guest.rentalDetails?.fixedMonthlyRent || 0}`,
+                value: `${symbol} ${guest.rentalDetails?.fixedMonthlyRent || 0}`,
               },
               {
                 key: "Security Deposit",
-                value: `₹ ${guest.rentalDetails?.securityDeposit || 0}`,
+                value: `${symbol} ${guest.rentalDetails?.securityDeposit || 0}`,
               },
               {
                 key: "Total Due",
-                value: `₹ ${guest.rentalDetails?.totalDues || 0}`,
+                value: `${symbol} ${guest.rentalDetails?.totalDues || 0}`,
               },
             ].map(({ key, value }, index) => (
               <div

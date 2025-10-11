@@ -1,5 +1,6 @@
 "use client";
 import NoData from "@/components/global/no-data";
+import useUserCurrencySymbol from "@/helpers/get-user-selected-currency";
 import React from "react";
 import {
   BarChart,
@@ -47,11 +48,12 @@ export default function BarGraph({
 }
 
 function CustomTooltip({ active, payload, label }: any) {
+  const symbol = useUserCurrencySymbol()
   if (active && payload && payload.length) {
     return (
       <div className="bg-accent border rounded-md w-32 p-2 shadow text-sm">
         <p className="font-semibold">{label}</p>
-        <p> ₹{payload[0].value}</p>
+        <p> {symbol}{payload[0].value}</p>
       </div>
     );
   }

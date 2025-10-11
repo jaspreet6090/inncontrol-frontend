@@ -20,6 +20,7 @@ import { TooltipTrigger } from "@radix-ui/react-tooltip";
 import useDeleteExpense from "../_hooks/use-delete-expense";
 import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
 import ReactTable from "@/components/react-table/table";
+import useUserCurrencySymbol from "@/helpers/get-user-selected-currency";
 
 // ----------------- MAIN COMPONENT -----------------
 export default function AllExpensesTable({
@@ -27,6 +28,7 @@ export default function AllExpensesTable({
 }: {
   combineCategories: TExpenseCategory[];
 }) {
+  const symbol = useUserCurrencySymbol()
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(10);
   const [categoryId, setCategoryId] = useState<string | undefined>("All");
@@ -58,7 +60,7 @@ export default function AllExpensesTable({
         accessorKey: "amount",
         header: "Amount",
         cell: (info) => (
-          <div className="font-bold">₹ {info.getValue() as number}</div>
+          <div className="font-bold">{symbol} {info.getValue() as number}</div>
         ),
       },
       {

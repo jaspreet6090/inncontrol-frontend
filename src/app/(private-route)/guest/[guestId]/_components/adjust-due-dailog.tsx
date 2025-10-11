@@ -13,6 +13,7 @@ import {
 import { Label } from "@/components/ui/label"
 import ReactSelect from "@/components/ui/react-select";
 import { Textarea } from "@/components/ui/textarea";
+import useUserCurrencySymbol from "@/helpers/get-user-selected-currency";
 import { useState } from "react";
 
 export default function AdjustDueDailog({
@@ -24,6 +25,7 @@ export default function AdjustDueDailog({
     dueData: TDue;
     assignedTenantId: string;
 }) {
+    const symbol = useUserCurrencySymbol()
     const [open, setOpen] = useState(false);
     const adjustDue = useAdjustDue(setOpen);
     const [data, setData] = useState<TAdjustDueData>({
@@ -67,7 +69,7 @@ export default function AdjustDueDailog({
                 <DialogHeader>
                     <DialogTitle>Adjust Due </DialogTitle>
                     <DialogDescription>
-                        Adjust the due  for {dueData.categoryName} - ₹{dueData.amount}.
+                        Adjust the due  for {dueData.categoryName} - {symbol}{dueData.amount}.
 
                     </DialogDescription>
                 </DialogHeader>

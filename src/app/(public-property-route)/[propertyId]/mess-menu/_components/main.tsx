@@ -12,8 +12,10 @@ import ReactSelect from "@/components/ui/react-select";
 import { Button } from "@/components/ui/button";
 import Loader from "@/components/global/loader";
 import NoData from "@/components/global/no-data";
+import useUserCurrencySymbol from "@/helpers/get-user-selected-currency";
 
 export default function Main({ propertyId }: { propertyId: string }) {
+    const symbol = useUserCurrencySymbol()
     const [selectedDay, setSelectedDay] = useState<TDay>(format(new Date(), "EEEE").toLowerCase() as TDay);
     const { data, isLoading, error } = useGetPublicMessMenu(propertyId);
 
@@ -228,10 +230,10 @@ export default function Main({ propertyId }: { propertyId: string }) {
                                         <tr key={key} className="">
                                             <td className="px-4 py-2 capitalize font-medium ">{key}</td>
                                             <td className="px-4 py-2 ">
-                                                ₹{value?.monthly ?? 0}
+                                                {symbol}{value?.monthly ?? 0}
                                             </td>
                                             <td className="px-4 py-2">
-                                                ₹{value?.yearly ?? 0}
+                                                {symbol}{value?.yearly ?? 0}
                                             </td>
                                         </tr>
                                     ))}

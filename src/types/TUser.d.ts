@@ -14,6 +14,7 @@ type Subscription = {
 };
 
 type TUser = {
+  currency?: string;
   _id: string;
   googleId?: string;
   phoneNumber?: string;

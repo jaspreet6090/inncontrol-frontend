@@ -3,10 +3,12 @@ import { format } from "date-fns";
 import Loader from "@/components/global/loader";
 import useGetPublicGuestPassbook from "../_hooks/use-get-public-guest-passbook";
 import { cn } from "@/lib/utils";
+import useUserCurrencySymbol from "@/helpers/get-user-selected-currency";
 
 
 
 export default function PassbookTable({ tenantId, propertyId }: { tenantId: string, propertyId: string }) {
+    const symbol = useUserCurrencySymbol()
     const { data, isLoading } = useGetPublicGuestPassbook(tenantId, propertyId);
 
 
@@ -28,7 +30,7 @@ export default function PassbookTable({ tenantId, propertyId }: { tenantId: stri
                                 </div>
                                 <div className="flex flex-col shrink-0">
 
-                                    <p className={cn(passbook.type === "Paid" ? "text-green-500" : "text-red-500", 'font-semibold text-base sm:text-xl')}> <span className="text-xs">  {passbook.type}</span> ₹{passbook.amount}</p>
+                                    <p className={cn(passbook.type === "Paid" ? "text-green-500" : "text-red-500", 'font-semibold text-base sm:text-xl')}> <span className="text-xs">  {passbook.type}</span> {symbol}{passbook.amount}</p>
                                     <p className="text-xs md:text-sm">{format(new Date(passbook.date ?? ""), "dd-MM-yyyy")}</p>
 
                                 </div>

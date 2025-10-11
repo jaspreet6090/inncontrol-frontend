@@ -5,13 +5,14 @@ import useGetMonthlyTransactions from "../../_hooks/use-get-monthly-transactions
 import { MultiValue, SingleValue } from "react-select";
 import Loader from "@/components/global/loader";
 import ReactTable from "@/components/react-table/table";
-import { colunmns, Icons } from "./columns";
+import { Colunmns, Icons } from "./columns";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import DownloadInfluencersList from "./donwload-finance-dialog";
 import { format } from "date-fns";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
+import useUserCurrencySymbol from "@/helpers/get-user-selected-currency";
 
 
 type TFilterOptions = {
@@ -28,6 +29,9 @@ type Option = {
 
 
 export default function MonthlyTransactionTable({ currentUser }: { currentUser: TUser }) {
+    const symbol = useUserCurrencySymbol()
+    const [showGuestDetails, setShowGuestDetails] = useState<boolean>(false);
+    const columns = Colunmns(showGuestDetails)
     const [currentView, setCurrentView] = useState<"table" | "card">("table");
     const { createdAt, propertyId } = currentUser;
     const [queryName, setQueryName] = useState<string>("");
@@ -39,7 +43,7 @@ export default function MonthlyTransactionTable({ currentUser }: { currentUser: 
         guestName: undefined,
         type: 'All'
     });
-    const [showGuestDetails, setShowGuestDetails] = useState<boolean>(false);
+
     const { data, isLoading, isError, fetchNextPage, hasNextPage, isFetchingNextPage, } = useGetMonthlyTransactions(filterOptions, propertyId);
     const monthYearOptions = useMemo(() => {
         return getMonthYearOptions(createdAt ?? "");
@@ -85,7 +89,7 @@ export default function MonthlyTransactionTable({ currentUser }: { currentUser: 
                                 {/* Total Income Card */}
                                 <div className="section-style flex items-start flex-col gap-3 w-80 flex-shrink-0 ">
                                     <span className="font-bold text-xl lg:text-3xl">
-                                        ₹ {data?.pages[0]?.totalAmount.toLocaleString()}
+                                        {symbol}{data?.pages[0]?.totalAmount.toLocaleString()}
                                     </span>
                                     <span className="text-base lg:text-lg font-medium">
                                         Total Income {getMonthNameFromNumber(data?.pages[0]?.month ?? 0)}&apos;{data?.pages[0]?.year}
@@ -162,20 +166,20 @@ export default function MonthlyTransactionTable({ currentUser }: { currentUser: 
                         </div>
                     ) : isError ? (
                         <div className="text-red-500">Error loading transactions.</div>
-                    ) : data && (
+                    ) : allTransactions && (
                         <div>
                             {
-                                currentView === "card" ? <div  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                                currentView === "card" ? <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                                     {
-                                        data.pages.flatMap((page) => page.data).map((transaction) => {
+                                        allTransactions?.map((transaction) => {
                                             return (
-                                                <CardView key={transaction._id} transaction={transaction} showGuestDetails={showGuestDetails} />
+                                                <CardView symbol={symbol} key={transaction._id} transaction={transaction} showGuestDetails={showGuestDetails} />
                                             )
                                         })
                                     }
 
                                 </div> :
-                                    <ReactTable columns={colunmns(showGuestDetails)} data={allTransactions} />
+                                    <ReactTable columns={columns} data={allTransactions} />
                             }
 
                             {
@@ -196,7 +200,8 @@ export default function MonthlyTransactionTable({ currentUser }: { currentUser: 
 }
 
 
-function CardView({ transaction, showGuestDetails }: { transaction: TTransaction, showGuestDetails: boolean }) {
+function CardView({ transaction, showGuestDetails, symbol }: { transaction: TTransaction, showGuestDetails: boolean, symbol?: string }) {
+
     return (
 
         <div className=" rounded-xl shadow-md p-4 flex flex-col gap-3 border hover:shadow-lg transition-shadow">
@@ -221,7 +226,7 @@ function CardView({ transaction, showGuestDetails }: { transaction: TTransaction
 
                 <div className="text-right">
                     <p className="font-bold text-lg">
-                        ₹ {transaction.amount.toFixed(2)}
+                        {symbol} {transaction.amount.toFixed(2)}
                     </p>
                     <p className="text-sm text-muted-foreground">
                         {transaction.date ? format(new Date(transaction.date), "PP") : "N/A"}

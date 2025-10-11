@@ -20,6 +20,7 @@ import { MdBed } from "react-icons/md";
 import ReactTable from "@/components/react-table/table";
 import { LayoutGrid, List, Plus } from "lucide-react";
 import AssignTenantsSheet from "@/app/(private-route)/properties/[propertyId]/floor/[floorId]/room/[roomId]/_components/assign-tenants-sheet";
+import GetUserSelectedCurrency from "@/helpers/get-user-selected-currency";
 
 //function to add view in url query params
 function setViewInUrl(view: "table" | "card") {
@@ -35,11 +36,13 @@ function getViewFromUrl(): "table" | "card" {
   return view === "card" ? "card" : "table";
 }
 
+
 export default function OccupancyRoomTablePage({
   propertyId,
 }: {
   propertyId: string;
 }) {
+  const symbol = GetUserSelectedCurrency()
   const [selectedFloorId, setSelectedFloorId] = useState<string | undefined>(
     undefined
   ); // Default to undefined for "all floors"
@@ -170,12 +173,12 @@ export default function OccupancyRoomTablePage({
         accessorKey: "rentPerBed",
         header: "Rent Per Bed",
         cell: (info) => (
-          <p className="font-bold">₹ {info.getValue() as number}</p>
+          <p className="font-bold">{symbol} {info.getValue() as number}</p>
         ),
       },
 
     ],
-    [propertyId]
+    [propertyId, symbol]
   );
 
   // Memoize the table data
@@ -320,7 +323,7 @@ export default function OccupancyRoomTablePage({
                       ].map((item) => (
                         <div key={item.key} className="flex justify-between items-center pb-2">
                           <span className="text-sm text-muted-foreground">{item.key}:</span>
-                          {item.key === 'Room Rent' ? <span className="font-semibold text-sm lg:text-base capitalize">₹{item.value}</span> : <Badge  variant={item.value === 'shared' ? 'outline' : 'secondary'} className="font-bold h-8 capitalize">
+                          {item.key === 'Room Rent' ? <span className="font-semibold text-sm lg:text-base capitalize">{symbol}{item.value}</span> : <Badge variant={item.value === 'shared' ? 'outline' : 'secondary'} className="font-bold h-8 capitalize">
                             {item.value}
                           </Badge>}
 

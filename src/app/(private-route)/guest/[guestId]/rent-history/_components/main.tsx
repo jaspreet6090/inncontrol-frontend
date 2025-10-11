@@ -10,8 +10,10 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
+import useUserCurrencySymbol from "@/helpers/get-user-selected-currency";
 
 export default function RentHistory({ guestId , insideGuestProfile }: { guestId: string , insideGuestProfile?: boolean}) {
+  const symbol = useUserCurrencySymbol()
   const [page, setPage] = useState(1);
   const router = useRouter();
 
@@ -30,7 +32,7 @@ export default function RentHistory({ guestId , insideGuestProfile }: { guestId:
       }),
       columnHelper.accessor("amount", {
         header: "Amount",
-        cell: (info) => <p className="font-semibold">₹ {info.getValue()}</p>,
+        cell: (info) => <p className="font-semibold">{symbol} {info.getValue()}</p>,
       }),
       columnHelper.accessor("propertyId.name", {
         header: "Property",

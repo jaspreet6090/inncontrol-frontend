@@ -37,6 +37,7 @@ import { useRouter } from "next/navigation";
 import ChangeRentDateSheet from "./change-rent-date-sheet";
 import { ExternalLink, LayoutGrid, List } from "lucide-react";
 import { BsThreeDots } from "react-icons/bs";
+import useUserCurrencySymbol from "@/helpers/get-user-selected-currency";
 
 
 //function to add view in url query params
@@ -54,6 +55,7 @@ function getViewFromUrl(): "table" | "card" {
 }
 
 export default function GuestTable() {
+  const symbol = useUserCurrencySymbol()
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [appliedSearchQuery, setAppliedSearchQuery] = useState("");
@@ -135,18 +137,18 @@ export default function GuestTable() {
 
 
       columnHelper.accessor("totalAmount", {
-        cell: (info) => <p className="font-bold">₹{info.getValue() ?? "0"}</p>,
+        cell: (info) => <p className="font-bold">{symbol}{info.getValue() ?? "0"}</p>,
         header: "Total",
       }),
       columnHelper.accessor("paidAmount", {
         cell: (info) => (
-          <p className="font-bold text-green-600">₹{info.getValue() ?? "0"}</p>
+          <p className="font-bold text-green-600">{symbol}{info.getValue() ?? "0"}</p>
         ),
         header: "Paid",
       }),
       columnHelper.accessor("pendingAmount", {
         cell: (info) => (
-          <p className="font-bold text-red-500">₹{info.getValue() ?? "0"}</p>
+          <p className="font-bold text-red-500">{symbol}{info.getValue() ?? "0"}</p>
         ),
         header: "Dues",
       }),
@@ -492,9 +494,9 @@ export default function GuestTable() {
                         [
                           { label: "Floor - Room", value: `F${guest.floorNumber} - ${guest.roomNumber}` },
                           { label: "Due Date", value: "17 Jul, 2023" },
-                          { label: "Total", value: `₹${guest.totalAmount || 0}` },
-                          { label: "Paid", value: `₹${guest.paidAmount || 0}` },
-                          { label: "Dues", value: `₹${guest.pendingAmount || 0}` },
+                          { label: "Total", value: `${symbol}${guest.totalAmount || 0}` },
+                          { label: "Paid", value: `${symbol}${guest.paidAmount || 0}` },
+                          { label: "Dues", value: `${symbol}${guest.pendingAmount || 0}` },
                           {
                             label: "Payment Status", value: (
                               <Badge variant={guest.paymentStatus === "Paid" ? "available" : guest.paymentStatus === "Pending" ? "full" : "occupied"}>

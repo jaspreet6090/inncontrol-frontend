@@ -14,6 +14,7 @@ import useLeaveGuest from "../../_hooks/use-leave-guest";
 import { useState } from "react";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
+import useUserCurrencySymbol from "@/helpers/get-user-selected-currency";
 
 interface LeaveGuestDialogProps {
   open: boolean;
@@ -30,6 +31,7 @@ export function LeaveGuestDialog({
   security,
   due,
 }: LeaveGuestDialogProps) {
+  const symbol = useUserCurrencySymbol();
   const { mutate: leaveGuest, isPending } = useLeaveGuest(
     guestId,
     onOpenChange
@@ -62,7 +64,7 @@ export function LeaveGuestDialog({
               className="flex items-center gap-4 text-lg border-b pb-1.5"
             >
               <p className="font-semibold">{label}:</p>
-              <p>₹{value}</p>
+              <p>{symbol}{value}</p>
             </div>
           ))}
 
@@ -90,19 +92,19 @@ export function LeaveGuestDialog({
               {due > security ? (
                 <div className="flex items-center gap-4 text-lg border-b pb-1.5">
                   <p className="font-semibold">Remaing Due:</p>
-                  <p>₹{due - security}</p>
+                  <p>{symbol}{due - security}</p>
                 </div>
               ) : (
                 <div className="flex items-center gap-4 text-lg border-b pb-1.5">
                   <p className="font-semibold">Refund:</p>
-                  <p>₹{security - due}</p>
+                  <p>{symbol}{security - due}</p>
                 </div>
               )}
             </>
           ) : (
             <div className="flex items-center gap-4 text-lg border-b pb-1.5">
               <p className="font-semibold">Remaing Due:</p>
-              <p>₹{due}</p>
+              <p>{symbol}{due}</p>
             </div>
           )}
 

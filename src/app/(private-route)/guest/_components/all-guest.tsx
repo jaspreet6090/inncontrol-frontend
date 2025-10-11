@@ -9,9 +9,11 @@ import { Input } from "@/components/ui/input";
 import { Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import ReactSelect from "@/components/ui/react-select";
+import useUserCurrencySymbol from "@/helpers/get-user-selected-currency";
 
 export default function AllGuest() {
   const [searchQuery, setSearchQuery] = useState("");
+  const symbol = useUserCurrencySymbol()
   const [typeFilter, setTypeFilter] = useState<"Refund" | "Due" | "All">("All");
 
   const {
@@ -169,7 +171,7 @@ export default function AllGuest() {
                             <p
                               className={`font-semibold text-sm truncate  ${title === "Total Refund" && "text-green-500"}`}
                             >
-                              {title === "Total Refund" && "₹"}   {value}
+                              {title === "Total Refund" && symbol}   {value}
                             </p>
                           </div>
                         ))}
@@ -194,7 +196,7 @@ export default function AllGuest() {
                             <p
                               className={`font-semibold text-sm truncate ${title === "Total Due" && "text-red-500"}`}
                             >
-                              {title === "Total Due" && "₹"} {value}
+                              {title === "Total Due" && symbol} {value}
                             </p>
                           </div>
                         ))}

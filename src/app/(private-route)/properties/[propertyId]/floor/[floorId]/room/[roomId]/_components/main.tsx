@@ -21,6 +21,7 @@ import {
 import { BsThreeDotsVertical } from "react-icons/bs";
 import { cn } from "@/lib/utils";
 import UnassignTenantSheet from "./unassign-tenant-sheet";
+import useUserCurrencySymbol from "@/helpers/get-user-selected-currency";
 
 export default function Main({
   roomId,
@@ -29,6 +30,7 @@ export default function Main({
   roomId: string;
   floorId: string;
 }) {
+  const symbol = useUserCurrencySymbol()
   const [seletedBedsStatus, setSelectedBedsStatus] =
     React.useState<string>("All");
   const [popoverBedId, setPopoverBedId] = React.useState<string | null>(null);
@@ -59,9 +61,9 @@ export default function Main({
             <p className="text-muted-foreground font-semibold">
               Rent :{" "}
               {roomDetails.rentType === "shared" ? (
-                <span>₹ {roomDetails.sharedRentPerBed} per bed</span>
+                <span>{symbol} {roomDetails.sharedRentPerBed} per bed</span>
               ) : (
-                <span>₹ {roomDetails.privateRoomRent}</span>
+                <span>{symbol} {roomDetails.privateRoomRent}</span>
               )}
             </p>
           </div>
@@ -189,7 +191,7 @@ export default function Main({
                             <Badge variant={"default"} className="ml-auto">
                               Due :{" "}
                               <span className="font-semibold">
-                                ₹ {bed.assignedTenant.pendingAmount}
+                                {symbol} {bed.assignedTenant.pendingAmount}
                               </span>
                             </Badge>
                           )

@@ -15,6 +15,7 @@ import { useAssignBed } from "../_hooks/use-assign-bed";
 import RequiredStar from "@/components/ui/required-star";
 import { DatePicker } from "@/components/ui/date-picker";
 import { PhoneInput } from "@/components/ui/phone-input";
+import useUserCurrencySymbol from "@/helpers/get-user-selected-currency";
 
 export default function AssignTenantsSheet({
   children,
@@ -29,7 +30,7 @@ export default function AssignTenantsSheet({
   rentType: "shared" | "private";
   rentPerBed: number;
 }) {
-
+const symbol = useUserCurrencySymbol()
   const [open, setOpen] = useState(false);
   const store = useAddTenantStore();
 
@@ -111,7 +112,7 @@ export default function AssignTenantsSheet({
 
           <p className="font-semibold">Payment Details</p>
           <div className="text-sm">
-            <span>Total Amount : ₹{rentPerBed}</span> |{" "}
+            <span>Total Amount : {symbol}{rentPerBed}</span> |{" "}
             <span>
               Rent Type : {rentType[0].toUpperCase() + rentType.slice(1)}
             </span>

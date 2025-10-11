@@ -16,12 +16,14 @@ import Link from "next/link";
 import UpdatePricing from "./use-update-pricing";
 import { QRCodeDialog } from "@/components/global/qr-code";
 import NoData from "@/components/global/no-data";
+import useUserCurrencySymbol from "@/helpers/get-user-selected-currency";
 
 
 
 
 export default function Main() {
   const { data: currentUser } = useGetCurrentUser();
+  const symbol = useUserCurrencySymbol()
   const getMessMenu = useGetMess(currentUser?.propertyId || "");
   const [showPricing, setShowPricing] = useState(true);
 
@@ -114,8 +116,8 @@ export default function Main() {
                         <div className="divide-x space-x-4">
                           {value ? (
                             <>
-                              <Badge className="pr-4">Monthly: ₹{value.monthly}</Badge>
-                              <Badge className="pr-4">Yearly: ₹{value.yearly}</Badge>
+                              <Badge className="pr-4">Monthly: {symbol}{value.monthly}</Badge>
+                              <Badge className="pr-4">Yearly: {symbol}{value.yearly}</Badge>
                             </>
                           ) : (
                             <Badge className="pr-4">No pricing</Badge>
