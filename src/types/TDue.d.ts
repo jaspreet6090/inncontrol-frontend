@@ -1,5 +1,7 @@
 type TDue = {
   amount: number;
+  categoryId?: string;
+  tenantName?: string;
   categoryName: string;
   dueDate: Date;
   propertyId: string;

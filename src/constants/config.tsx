@@ -23,7 +23,7 @@ export const navLinks = [
   { label: "Properties", href: "/properties/property-stats", icon: <LuHouse /> },
   { label: "Guest", href: "/guest", icon: <LuUsers /> },
   { label: "Expenses", href: "/expenses", icon: <FaMoneyBillTransfer /> },
-  { label: "Financials", href: "/financials", icon: <LuBadgeDollarSign /> },
+  { label: "Financial", href: "/financial", icon: <LuBadgeDollarSign /> },
   { label: "CRM", href: "/crm", icon: <FaPeopleGroup /> },
   { label: "Mess", href: "/mess", icon: <GiForkKnifeSpoon /> },
   { label: "Settings", href: "/settings", icon: <LuSettings /> },
