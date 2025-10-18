@@ -11,8 +11,10 @@ import { Badge } from "@/components/ui/badge";
 import { ArrowLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
 import useUserCurrencySymbol from "@/helpers/get-user-selected-currency";
+import { DeleteTransactionDialog } from "../update-transaction/_components/delete-transaction-dailog";
+import { EditTransactionDialog } from "../update-transaction/_components/edit-transaction-dialog";
 
-export default function RentHistory({ guestId , insideGuestProfile }: { guestId: string , insideGuestProfile?: boolean}) {
+export default function RentHistory({ guestId, insideGuestProfile }: { guestId: string, insideGuestProfile?: boolean }) {
   const symbol = useUserCurrencySymbol()
   const [page, setPage] = useState(1);
   const router = useRouter();
@@ -57,8 +59,20 @@ export default function RentHistory({ guestId , insideGuestProfile }: { guestId:
         header: "Created By",
         cell: (info) => info.getValue(),
       }),
+      columnHelper.display({
+        header: "Actions",
+        cell: ({ row }) => <div className="flex gap-2"  >
+          <DeleteTransactionDialog
+            tranxId={row.original._id}
+            propertyId={row.original.propertyId._id}
+            guestId={guestId}
+          />
+
+          <EditTransactionDialog tranxId={row.original._id} propertyId={row.original.propertyId._id} guestId={guestId} prevAmount={row.original.amount} />
+        </div>,
+      }),
     ],
-    [columnHelper]
+    [columnHelper, symbol, guestId]
   ) as ColumnDef<TRentHistory>[];
 
   const goToPreviousPage = useCallback(() => {
@@ -80,18 +94,18 @@ export default function RentHistory({ guestId , insideGuestProfile }: { guestId:
   return (
     <main className=" container pb-16 pt-8">
       <section className={`${!insideGuestProfile ? "bg-background p-4 lg:p-8 border rounded-lg" : ""}`}>
-       {
-        !insideGuestProfile ? (
-           <div className="flex item-center">
-          <Button variant={"ghost"} size={"icon"} onClick={() => router.back()}>
-            <ArrowLeft />
-          </Button>
-          <h2 className="ml-2">Rent History</h2>
-        </div>
-        ) : (
-         <h2>Passbook</h2>
-        )
-       }
+        {
+          !insideGuestProfile ? (
+            <div className="flex item-center">
+              <Button variant={"ghost"} size={"icon"} onClick={() => router.back()}>
+                <ArrowLeft />
+              </Button>
+              <h2 className="ml-2">Rent History</h2>
+            </div>
+          ) : (
+            <h2>Passbook</h2>
+          )
+        }
         {
           data.data.name && <p className="text-lg mt-6">
             Guest Name : <span className="font-semibold">{data.data.name}</span>
