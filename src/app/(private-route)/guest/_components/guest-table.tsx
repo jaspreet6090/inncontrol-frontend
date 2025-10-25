@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { LuBellPlus, LuSearch } from "react-icons/lu";
@@ -78,6 +78,26 @@ export default function GuestTable() {
   const propertyId = getUser?.data?.propertyId || "";
   const { data: floorsData } = useGuestGetProperty(propertyId);
   const router = useRouter();
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth < 768) {
+        setView("card");
+      } else {
+        const viewFromUrl = getViewFromUrl();
+        setView(viewFromUrl);
+      }
+    };
+
+    // Call once on mount (optional)
+    handleResize();
+
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
 
   const paymentStatusFilter = columnFilters.find(
     (f) => f.id === "paymentStatus"
@@ -514,7 +534,7 @@ export default function GuestTable() {
                       }
                     </div>
                     <div className="grid grid-cols-2 gap-2 mt-4">
-                      <Button disabled={guest.paymentStatus === "Paid"} title="Send Reminder" variant={"outline"} size={"lg"}  onClick={() =>
+                      <Button disabled={guest.paymentStatus === "Paid"} title="Send Reminder" variant={"outline"} size={"lg"} onClick={() =>
                         handleSentMail(
                           guest.email,
                           guest.userId || ""
@@ -527,9 +547,9 @@ export default function GuestTable() {
                         } else {
                           setCurrentGuest(guest);
                         }
-                      }} 
-                      className={`${guest.paymentStatus === "Paid" ?"text-green-600 bg-green-100 hover:bg-green-600 hover:text-white": 'bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white'}`}
-                      title="Mark as Unpaid">{guest.paymentStatus === "Paid" ? "Paid" : "Record Payment"}</Button>
+                      }}
+                        className={`${guest.paymentStatus === "Paid" ? "text-green-600 bg-green-100 hover:bg-green-600 hover:text-white" : 'bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white'}`}
+                        title="Mark as Unpaid">{guest.paymentStatus === "Paid" ? "Paid" : "Record Payment"}</Button>
                     </div>
                   </div>
                 ))

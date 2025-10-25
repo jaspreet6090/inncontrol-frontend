@@ -42,19 +42,54 @@ export default function PropertySettings() {
           className="grid grid-cols-2 gap-4"
           onSubmit={(e) => {
             e.preventDefault();
-           
+
             if (editProperty.isPending) return;
             editProperty.mutate();
           }}
 
         >
           <>
-            <div className="col-span-2">
+            <div className="">
+              {/* TODO: change to select` */}
+              <Label className=" mb-1.5" htmlFor="mailFrequency">
+                Mail Frequency <RequiredStar /></Label>
+              <Select
+                required
+              // value={store.property.maintenance?.isOngoing ? "Yes" : "No"}
+              // onValueChange={(e) =>
+              //   store.setProperty({
+              //     ...store.property,
+              //     maintenance: {
+              //       ...store.property.maintenance,
+              //       isOngoing: e === "Yes" ? true : false,
+              //     },
+              //   })
+              // }
+              >
+                <SelectTrigger id="mailFrequency" className="w-full">
+                  <SelectValue placeholder="Select Mail Frequency" />
+                </SelectTrigger>
+                <SelectContent>
+                  <div className="grid ">
+                    {["Weekly", "Monthly", "Quarterly", "Yearly"].map((item) => (
+                      <SelectItem
+                        className="hover:bg-muted"
+                        key={item}
+                        value={item}
+                      >
+                        {item}
+                      </SelectItem>
+                    ))}
+                  </div>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="">
               <Label className=" mb-1.5" htmlFor="maintenance">
                 Under Maintaince <RequiredStar />
               </Label>
               <Select
-              required
+                required
                 value={store.property.maintenance?.isOngoing ? "Yes" : "No"}
                 onValueChange={(e) =>
                   store.setProperty({
@@ -166,14 +201,14 @@ export default function PropertySettings() {
                     Property Type <RequiredStar />
                   </Label>
                   <Select
-                  required
+                    required
                     value={store.property.type}
                     onValueChange={(e) =>
                       store.setProperty({ ...store.property, type: e })
                     }
                   >
                     <SelectTrigger className="w-full" >
-                      <SelectValue placeholder="Select Property Type"  />
+                      <SelectValue placeholder="Select Property Type" />
                     </SelectTrigger>
                     <SelectContent>
                       <div className="grid ">
