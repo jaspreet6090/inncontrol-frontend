@@ -8,6 +8,8 @@ import AggreementSettings from "./aggreement-settings";
 import ProfileSettings from "./profile-settings";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import BedsQR from "./beds-qr/main";
+import { FaPeopleGroup } from "react-icons/fa6";
+import Roles from "./roles";
 
 const tabs = [
   {
@@ -19,6 +21,11 @@ const tabs = [
     label: "Property",
     value: "property",
     icon: <Building2Icon className="size-4!" />,
+  },
+  {
+    label: "Roles",
+    value: "roles",
+    icon: <FaPeopleGroup className="size-4!" />,
   },
   {
     label: "Aggreement",
@@ -49,21 +56,21 @@ export default function Main() {
         <h2>Settings</h2>
 
         <Select value={value} onValueChange={(val) => {
-        setValue(val);
-        router.push(`/settings?tab=${val}`);
-       }}>
-        <SelectTrigger className="w-full md:w-1/2 mt-4 sm:hidden"> 
-          <SelectValue placeholder="Select an option" />
-        </SelectTrigger>
-        <SelectContent>
-          {tabs.map((item) => (
-            <SelectItem key={item.value} value={item.value}>
-              {item.icon}
-              {item.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-       </Select>
+          setValue(val);
+          router.push(`/settings?tab=${val}`);
+        }}>
+          <SelectTrigger className="w-full md:w-1/2 mt-4 sm:hidden">
+            <SelectValue placeholder="Select an option" />
+          </SelectTrigger>
+          <SelectContent>
+            {tabs.map((item) => (
+              <SelectItem key={item.value} value={item.value}>
+                {item.icon}
+                {item.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
 
 
         <Tabs
@@ -75,21 +82,21 @@ export default function Main() {
         >
           <TabsList className="w-full mt-4 space-x-2 bg-transparent hidden sm:flex">
             {
-            tabs.map((item) => (
-              <TabsTrigger
-                className="data-[state=active]:bg-accent-foreground data-[state=active]:text-accent h-10 px-4"
-                key={item.value}
-                onClick={() => {
-                  //add query to the url
-                  setValue(item.value);
-                  router.push(`/settings?tab=${item.value}`);
-                }}
-                value={item.value}
-              >
-                {item.icon}
-                {item.label}
-              </TabsTrigger>
-            ))}
+              tabs.map((item) => (
+                <TabsTrigger
+                  className="data-[state=active]:bg-accent-foreground data-[state=active]:text-accent h-10 px-4"
+                  key={item.value}
+                  onClick={() => {
+                    //add query to the url
+                    setValue(item.value);
+                    router.push(`/settings?tab=${item.value}`);
+                  }}
+                  value={item.value}
+                >
+                  {item.icon}
+                  {item.label}
+                </TabsTrigger>
+              ))}
           </TabsList>
           <TabsContent value="account">
             <ProfileSettings />
@@ -103,9 +110,12 @@ export default function Main() {
           <TabsContent value="beds-qr">
             <BedsQR />
           </TabsContent>
+          <TabsContent value="roles">
+            <Roles />
+          </TabsContent>
         </Tabs>
 
-       
+
       </div>
     </main>
   );
