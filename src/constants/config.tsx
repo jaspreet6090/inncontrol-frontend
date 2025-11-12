@@ -29,6 +29,11 @@ export const navLinks = [
   { label: "Settings", href: "/settings", icon: <LuSettings /> },
 ];
 
+export const homeNavLinks = [
+  { label: "Dashboard", href: "/dashboard", icon: <LuLayoutDashboard /> },
+  { label: "Properties", href: "/properties", icon: <LuHouse /> },
+  { label: "Financial", href: "/financial", icon: <LuBadgeDollarSign /> },
+]
 export const floorOptions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
 export const propertyType = ["Hostel", "PG", "Flat", "Shopping Complex"];

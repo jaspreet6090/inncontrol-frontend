@@ -17,6 +17,8 @@ import { LuMoon, LuSun } from "react-icons/lu";
 import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 import Notifications from "../../notifications";
 import RootHeaderComponent from "./root-header-component";
+import { usePropertyIdStore } from "@/hooks/use-propertyId";
+import { homeNavLinks, navLinks } from "@/constants/config";
 
 const themes = [
   {
@@ -35,17 +37,18 @@ const themes = [
 
 export default function Header({ fullView = true, varient }: { fullView?: boolean, varient?: 'root-route' | 'public-property-route' }) {
   const [view, setView] = useState<"small" | "large" | "none">("none");
-
   const [isClient, setIsClient] = useState(false);
   const { theme, setTheme } = useTheme();
   const currentUser = useGetCurrentUser();
+  const { propertyId } = usePropertyIdStore();
+
 
 
   useEffect(() => {
     setIsClient(true);
   }, []);
 
-  console.log(currentUser.data);
+
 
   useEffect(() => {
     const handleResize = () => {
@@ -122,7 +125,7 @@ export default function Header({ fullView = true, varient }: { fullView?: boolea
 
 
           {
-            varient !== 'public-property-route' && <RootHeaderComponent view={view} currentUser={currentUser.data as TUser} />}
+            varient !== 'public-property-route' && <RootHeaderComponent view={view} currentUser={currentUser.data as TUser} navLinks={propertyId ? navLinks : homeNavLinks} />}
 
 
         </div>

@@ -1,17 +1,19 @@
 "use client";
 import { cn } from "@/lib/utils";
-import { navLinks } from "@/constants/config";
+import { homeNavLinks, navLinks } from "@/constants/config";
 import { LuPanelRightOpen, LuPanelRightClose } from "react-icons/lu";
 import { Button } from "../ui/button";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Logout from "./logout";
+import { usePropertyIdStore } from "@/hooks/use-propertyId";
 
 export default function Aside() {
   const [isOpen, setIsOpen] = useState(true);
   const pathname = usePathname();
-
+  const { propertyId } = usePropertyIdStore();
+  const filteredNavLinks = propertyId ? navLinks : homeNavLinks;
   return (
     <aside
       className={cn(
@@ -33,7 +35,7 @@ export default function Aside() {
           </Button>
         </div>
         <div aria-label="Sidebar" className="mt-4 grid grid-cols-1 gap-4">
-          {navLinks.map((link) => (
+          {filteredNavLinks.map((link) => (
             <Button
               asChild
               key={link.href}

@@ -6,7 +6,6 @@ import {
     SheetTitle,
     SheetTrigger,
 } from "../../ui/sheet";
-import { navLinks } from "@/constants/config";
 import Logout from "../logout";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -22,7 +21,7 @@ import { LuChevronDown, LuMenu } from "react-icons/lu";
 import { cn } from "@/lib/utils";
 
 
-export default function RootHeaderComponent({ currentUser, view }: { currentUser: TUser, view: "small" | "large" | "none" }) {
+export default function RootHeaderComponent({ currentUser, view, navLinks }: { currentUser: TUser, view: "small" | "large" | "none", navLinks: { label: string, href: string, icon: React.ReactNode }[] }) {
     const [popoverOpen, setPopoverOpen] = useState(false);
     const pathname = usePathname();
     return (
