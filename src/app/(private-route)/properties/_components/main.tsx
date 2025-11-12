@@ -18,6 +18,7 @@ import { BsThreeDotsVertical } from "react-icons/bs";
 import EditPropertySheet from "./edit-property-sheet";
 import { useState } from "react";
 
+
 export default function Main() {
   const [openPopoverPropertyId, setOpenPopoverPropertyId] = useState<
     string | null
@@ -26,6 +27,7 @@ export default function Main() {
   const { data, isLoading } = useGetProperty(
     currentUser.data?.propertyId || ""
   );
+
 
   if (isLoading) return <Loader />;
 
@@ -43,6 +45,7 @@ export default function Main() {
               className={`relative border rounded-lg hover:scale-105 duration-300 p-4 `}
             >
               <Link
+
                 href={
                   property?.maintenance?.isOngoing
                     ? "#"

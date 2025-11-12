@@ -2,10 +2,10 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import ReactSelect from "@/components/ui/react-select";
 import useQuickAssignStore from "../_hooks/use-quick-assign-store";
-import useGetProperty from "@/app/(private-route)/(property-layout)/properties/_hooks/use-get-property";
+import useGetProperty from "@/app/(private-route)/properties/_hooks/use-get-property";
 import { useState } from "react";
-import useGetRooms from "@/app/(private-route)/properties/[propertyId]/floor/[floorId]/room/[roomId]/_hooks/use-get-room";
-import useGetBeds from "@/app/(private-route)/properties/[propertyId]/floor/[floorId]/room/[roomId]/_hooks/use-get-bed";
+import useGetRooms from "@/app/(private-route)/properties/[propertyId]/(details)/floor/[floorId]/room/[roomId]/_hooks/use-get-room";
+import useGetBeds from "@/app/(private-route)/properties/[propertyId]/(details)/floor/[floorId]/room/[roomId]/_hooks/use-get-bed";
 type IFloor = {
     _id: string,
     floorName: string

@@ -19,7 +19,7 @@ import Link from "next/link";
 import { MdBed } from "react-icons/md";
 import ReactTable from "@/components/react-table/table";
 import { LayoutGrid, List, Plus } from "lucide-react";
-import AssignTenantsSheet from "@/app/(private-route)/properties/[propertyId]/floor/[floorId]/room/[roomId]/_components/assign-tenants-sheet";
+import AssignTenantsSheet from "@/app/(private-route)/properties/[propertyId]/(details)/floor/[floorId]/room/[roomId]/_components/assign-tenants-sheet";
 import GetUserSelectedCurrency from "@/helpers/get-user-selected-currency";
 
 //function to add view in url query params

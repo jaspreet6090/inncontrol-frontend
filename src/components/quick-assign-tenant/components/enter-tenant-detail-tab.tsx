@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import useQuickAssignStore from "../_hooks/use-quick-assign-store";
-import { useAssignBed } from "@/app/(private-route)/properties/[propertyId]/floor/[floorId]/room/[roomId]/_hooks/use-assign-bed";
+import { useAssignBed } from "@/app/(private-route)/properties/[propertyId]/(details)/floor/[floorId]/room/[roomId]/_hooks/use-assign-bed";
 import { Label } from "@/components/ui/label";
 import { TooltipDemo } from "@/components/ui/tooltip";
 import RequiredStar from "@/components/ui/required-star";
@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { PhoneInput } from "@/components/ui/phone-input";
 import ReactSelect from "@/components/ui/react-select";
 import { DatePicker } from "@/components/ui/date-picker";
-import useGetRooms from "@/app/(private-route)/properties/[propertyId]/floor/[floorId]/room/[roomId]/_hooks/use-get-room";
+import useGetRooms from "@/app/(private-route)/properties/[propertyId]/(details)/floor/[floorId]/room/[roomId]/_hooks/use-get-room";
 import useUserCurrencySymbol from "@/helpers/get-user-selected-currency";
 
 export default function EnterTenantDetailTab

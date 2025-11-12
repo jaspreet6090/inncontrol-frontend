@@ -21,7 +21,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { MdBed } from "react-icons/md";
-import useGetProperty from "@/app/(private-route)/(property-layout)/properties/_hooks/use-get-property";
+import useGetProperty from "@/app/(private-route)/properties/_hooks/use-get-property";
 import ReactSelect from "@/components/ui/react-select";
 import { toast } from "sonner";
 import {

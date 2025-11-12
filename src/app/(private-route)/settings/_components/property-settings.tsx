@@ -3,7 +3,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 import { useEffect, } from "react";
-import { usePropertyStore } from "@/app/(private-route)/(property-layout)/properties/_hooks/use-property-store";
+import { usePropertyStore } from "@/app/(private-route)/properties/_hooks/use-property-store";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -16,8 +16,8 @@ import { propertyType } from "@/constants/config";
 import RequiredStar from "@/components/ui/required-star";
 import { Textarea } from "@/components/ui/textarea";
 
-import useEditProperty from "../../(property-layout)/properties/_hooks/use-edit-property";
-import useGetProperty from "../../(property-layout)/properties/_hooks/use-get-property";
+import useEditProperty from "../../properties/_hooks/use-edit-property";
+import useGetProperty from "../../properties/_hooks/use-get-property";
 import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 import NoData from "@/components/global/no-data";
 import Loader from "@/components/global/loader";
