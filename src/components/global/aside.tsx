@@ -13,7 +13,7 @@ export default function Aside() {
   const [isOpen, setIsOpen] = useState(true);
   const pathname = usePathname();
   const { propertyId } = usePropertyIdStore();
-  const filteredNavLinks = propertyId ? navLinks : homeNavLinks;
+  const filteredNavLinks = propertyId ? navLinks.map((link) => ({ ...link, href: `/properties/${propertyId}${link.href}` })) : homeNavLinks;
   return (
     <aside
       className={cn(
@@ -41,7 +41,7 @@ export default function Aside() {
               key={link.href}
               size={"lg"}
               className="[&>svg]:size-6!"
-              variant={pathname.includes(link.href) ? "default" : "outline"}
+              variant={pathname.includes(link.href)  ? "default" : "outline"}
             >
               <Link
                 href={link.href}

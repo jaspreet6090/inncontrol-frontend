@@ -16,8 +16,8 @@ import { propertyType } from "@/constants/config";
 import RequiredStar from "@/components/ui/required-star";
 import { Textarea } from "@/components/ui/textarea";
 
-import useEditProperty from "../../properties/_hooks/use-edit-property";
-import useGetProperty from "../../properties/_hooks/use-get-property";
+import useEditProperty from "../../../_hooks/use-edit-property";
+import useGetProperty from "../../../_hooks/use-get-property";
 import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 import NoData from "@/components/global/no-data";
 import Loader from "@/components/global/loader";
