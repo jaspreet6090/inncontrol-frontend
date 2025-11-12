@@ -1,5 +1,5 @@
 import request from "@/helpers/request";
-import { useGetCurrentUser } from "@/hooks/use-get-current-user";
+import { usePropertyIdStore } from "@/hooks/use-propertyId";
 import { useQuery } from "@tanstack/react-query";
 
 interface data {
@@ -10,14 +10,14 @@ interface data {
   availableBeds: number;
 }
 export default function useGetPropertyOccupancy() {
-    const currentUser = useGetCurrentUser();
+  const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "";
   return useQuery({
     queryKey: ["property-occupancy"],
     queryFn: async () => {
       const response = await request<ApiResponse<data>>({
         url: "property/occupancy",
         params: {
-          propertyId: currentUser.data?.propertyId,
+          propertyId
         },
       });
       return response.data;

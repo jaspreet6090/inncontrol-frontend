@@ -5,13 +5,12 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 import { useState } from "react";
+import { usePropertyIdStore } from "@/hooks/use-propertyId";
 
 export default function AddRoleDialog({ children }: { children: React.ReactNode }) {
     const [isOpen, setIsOpen] = useState(false);
-    const { data: currentUser } = useGetCurrentUser();
-    const propertyId = currentUser?.propertyId || "";
+    const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "";
     const addRole = useAddRole(propertyId);
     const {
         register,

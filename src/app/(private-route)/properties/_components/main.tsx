@@ -1,5 +1,4 @@
 "use client";
-import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 import { AddPropertySheet } from "./add-property-sheet";
 import { LucidePlusCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -17,15 +16,16 @@ import {
 import { BsThreeDotsVertical } from "react-icons/bs";
 import EditPropertySheet from "./edit-property-sheet";
 import { useState } from "react";
+import { usePropertyIdStore } from "@/hooks/use-propertyId";
 
 
 export default function Main() {
   const [openPopoverPropertyId, setOpenPopoverPropertyId] = useState<
     string | null
   >(null);
-  const currentUser = useGetCurrentUser();
+  const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "";
   const { data, isLoading } = useGetProperty(
-    currentUser.data?.propertyId || ""
+    propertyId || ""
   );
 
 
@@ -35,7 +35,7 @@ export default function Main() {
 
   return (
     <main>
-      {currentUser.data?.propertyId ? (
+      {propertyId ? (
         // Properties
         <div className="mt-4 bg-background shadow border p-4 lg:p-8 rounded-lg">
           <h2>Total Properties : 1</h2>

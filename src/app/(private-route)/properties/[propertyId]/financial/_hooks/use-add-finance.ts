@@ -3,9 +3,9 @@ import request from "@/helpers/request";
 import parseError from "@/helpers/parse-error";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { z } from "zod";
-import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 import { useFinanceStore } from "./use-finance-store";
 import { toast } from "sonner";
+import { usePropertyIdStore } from "@/hooks/use-propertyId";
 
 const validator = z.object({
   date: z.date(),
@@ -22,8 +22,7 @@ const validator = z.object({
   categoryId: z.string(),
 });
 export default function useAddFinance(setOpen: (open: boolean) => void) {
-  const currentUser = useGetCurrentUser();
-  const propertyId = currentUser.data?.propertyId ?? "";
+  const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "";
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async () => {

@@ -5,10 +5,10 @@ import { useEffect, useState } from "react";
 import PastAnnouncements from "./past-announcements";
 import { useRouter, useSearchParams } from "next/navigation";
 import AddAnnouncements from "./add-announcements";
-import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 import LeadDialog from "./lead-dailog";
 import AllCustomers from "./all-customers";
 import useGetCrmStats from "../_hooks/use-get-crm-stats";
+import { usePropertyIdStore } from "@/hooks/use-propertyId";
 
 const tabs = [
   { label: "Announcements", value: "announcements" },
@@ -16,10 +16,10 @@ const tabs = [
 ];
 
 export default function CrmMain() {
-  const { data: currentUser } = useGetCurrentUser();
   const [activeTab, setActiveTab] = useState<"announcements" | "customers">(
     "announcements"
   );
+  const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "";
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -40,13 +40,13 @@ export default function CrmMain() {
         <div className="flex justify-between items-center mb-8 flex-wrap gap-4">
           <h2>Customer Relationship Management</h2>
           <div className="flex items-center gap-4">
-            <LeadDialog type="add" propertyId={currentUser?.propertyId}>
+            <LeadDialog type="add" propertyId={propertyId}>
               <Button variant="outline">
                 <PlusIcon className="w-4 h-4" />
                 Customer
               </Button>
             </LeadDialog>
-            <AddAnnouncements propertyId={currentUser?.propertyId}>
+            <AddAnnouncements propertyId={propertyId}>
               <Button>
                 <PlusIcon className="w-4 h-4" />
                 Announcements
@@ -106,10 +106,10 @@ export default function CrmMain() {
       </div>
 
       {activeTab === "announcements" && (
-        <PastAnnouncements propertyId={currentUser?.propertyId || ""} />
+        <PastAnnouncements propertyId={propertyId || ""} />
       )}
       {activeTab === "customers" && (
-        <AllCustomers propertyId={currentUser?.propertyId || ""} />
+        <AllCustomers propertyId={propertyId || ""} />
       )}
     </main>
   );

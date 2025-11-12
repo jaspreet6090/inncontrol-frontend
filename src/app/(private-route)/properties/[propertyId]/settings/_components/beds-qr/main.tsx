@@ -1,6 +1,4 @@
 "use client";
-
-import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 import useGetBedsInfo from "./_hooks/use-get-beds-info";
 import ReactTable from "@/components/react-table/table";
 import { bedsColumn } from "./_components/columns";
@@ -10,12 +8,12 @@ import { Badge } from "@/components/ui/badge";
 import ReactSelect from "@/components/ui/react-select";
 import Loader from "@/components/global/loader";
 import NoData from "@/components/global/no-data";
+import { usePropertyIdStore } from "@/hooks/use-propertyId";
 
 export default function BedsQR() {
     const [page, setPage] = useState(1);
     const [roomId, setRoomId] = useState<string | null>(null);
-    const { data: currentUser } = useGetCurrentUser();
-    const propertyId = currentUser?.propertyId
+    const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "";
     const { data: bedsInfo, isLoading } = useGetBedsInfo(propertyId, page, roomId);
     return (
         <main className="mt-8 space-y-4 grid grid-cols-1 ">

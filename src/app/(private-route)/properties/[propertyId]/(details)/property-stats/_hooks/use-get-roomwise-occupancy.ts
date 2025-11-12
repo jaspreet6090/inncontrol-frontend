@@ -1,6 +1,6 @@
 "use client";
 import request from "@/helpers/request";
-import { useGetCurrentUser } from "@/hooks/use-get-current-user";
+import { usePropertyIdStore } from "@/hooks/use-propertyId";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 export type TRoomOccupancy = {
@@ -34,7 +34,7 @@ export default function useGetRoomwiseOccupancy(
   floorId?: string,
   page: number = 1
 ) {
-  const currentUser = useGetCurrentUser();
+  const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "";
   return useQuery({
     queryKey: ["roomwise-occupancy", floorId, page],
     queryFn: async () => {
@@ -43,7 +43,7 @@ export default function useGetRoomwiseOccupancy(
         params: {
           floorId,
           page,
-          propertyId: currentUser.data?.propertyId,
+          propertyId
         },
       });
       return response;

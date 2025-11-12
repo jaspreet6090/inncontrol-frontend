@@ -10,6 +10,7 @@ import { useState } from "react";
 import Financials from "./financials";
 import ReactSelect from "@/components/ui/react-select";
 import Dues from "./dues";
+import { usePropertyIdStore } from "@/hooks/use-propertyId";
 
 const tabsOptions = [
 
@@ -33,7 +34,7 @@ function getTabFromQuery() {
 export default function Main() {
   const [currentTab, setCurrentTab] = useState(getTabFromQuery() || "Monthly Summary")
   const currentUser = useGetCurrentUser();
-  const propertyId = currentUser.data?.propertyId ?? "";
+  const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "";
 
 
 

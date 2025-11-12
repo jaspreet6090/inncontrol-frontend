@@ -11,16 +11,16 @@ import { Badge } from "@/components/ui/badge";
 import { expenseCategory } from "@/constants/expense-category";
 import useGetCustomExpenseCategories from "../_hooks/use-get-custom-expense-categories";
 import { ArrowDown, LucidePlusCircle } from "lucide-react";
-import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 import AnimationLoader from "@/components/global/animation-loader";
 import { AddPropertySheet } from "../../../_components/add-property-sheet";
 import formatCurrency from "@/helpers/currency-formatter";
 import useUserCurrencySymbol from "@/helpers/get-user-selected-currency";
+import { usePropertyIdStore } from "@/hooks/use-propertyId";
 
 export default function Main() {
   const { data: expenseMetrics, isLoading } = useGetExpenseMetrics();
   const { data: userDefinedCategories } = useGetCustomExpenseCategories();
-  const currentUser = useGetCurrentUser();
+  const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "";
   const symbol = useUserCurrencySymbol()
 
   const combineCategories = [
@@ -35,14 +35,14 @@ export default function Main() {
       <section className="section-style ">
         <div className="flex flex-wrap items-center justify-between">
           <h2>Expenses</h2>
-          {currentUser.data?.propertyId && (
+          {propertyId && (
             <Badge className="text-sm">
               Total Categories -{" "}
               <span>{expenseMetrics.categories.length - 1}</span>
             </Badge>
           )}
         </div>
-        {currentUser.data?.propertyId && (
+        {propertyId && (
           <div className="grid grid-cols-1 sm:grid-cols-3 xl:grid-cols-4  gap-8 mt-8">
             <div className="  border rounded-md shadow p-4 lg:p-6 flex flex-col gap-2">
               <span>All Categories</span>
@@ -89,7 +89,7 @@ export default function Main() {
       </section>
 
       <section className="section-style mt-8">
-        {currentUser.data?.propertyId ? (
+        {propertyId ? (
           <>
             {" "}
             <div className="flex items-center justify-between">

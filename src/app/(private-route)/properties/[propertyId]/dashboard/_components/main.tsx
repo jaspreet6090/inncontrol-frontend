@@ -2,11 +2,9 @@
 
 import AnimationLoader from "@/components/global/animation-loader";
 import { Button } from "@/components/ui/button";
-import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 import { LucidePlusCircle } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
-import { BsFillHouseHeartFill } from "react-icons/bs";
 import { AddPropertySheet } from "@/app/(private-route)/properties/_components/add-property-sheet";
 import Loader from "@/components/global/loader";
 import useGetDashboardMetrics from "../_hooks/use-get-dashboard";
@@ -15,6 +13,7 @@ import OccupancyPieChart from "../../(details)/property-stats/_components/occupa
 import BarGraph from "./bar-graph";
 import formatCurrency from "@/helpers/currency-formatter";
 import useUserCurrencySymbol from "@/helpers/get-user-selected-currency";
+import { usePropertyIdStore } from "@/hooks/use-propertyId";
 
 const gradientColors = [
   "linear-gradient(to bottom right, #ffffff, #FFE4E1)", // Misty Rose
@@ -33,15 +32,15 @@ const gradientColors = [
 
 
 export default function Main() {
-  const currentUser = useGetCurrentUser();
+  const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "";
   const symbol = useUserCurrencySymbol()
   const { data: dashbaoardMetrics, isLoading } = useGetDashboardMetrics(
-    currentUser.data?.propertyId || ""
+    propertyId || ""
   );
 
   let flatIndex = 0;
 
-  if ((currentUser.isLoading, isLoading)) return <Loader />;
+  if (( isLoading)) return <Loader />;
 
   return (
     <main className=" container pb-16 pt-8">
@@ -50,7 +49,7 @@ export default function Main() {
         <div className="p-4 lg:p-8 flex flex-col justify-between">
           <div className="flex justify-center lg:justify-start   items-center gap-4">
             <Image
-              src={currentUser.data?.profileImgUrl || "/avatar.png"}
+              src={"/placeholders/property.png"}
               width={1000}
               height={1000}
               priority
@@ -59,25 +58,20 @@ export default function Main() {
             />
 
             <div className="flex flex-col gap-2">
-              <h2>Hello, {currentUser.data?.name}</h2>
-              <div className="sm:text-lg flex flex-wrap items-center gap-2">
-                Welcome back to{" "}
-                <span className="flex items-center gap-2 font-semibold">
-                  Inncontrol <BsFillHouseHeartFill />
-                </span>{" "}
-              </div>
+              <h2>Property Name Here</h2>
+              <p className="text-muted-foreground">Property Address or Basic Details</p>
             </div>
           </div>
 
           <div className="mt-4 mx-auto xl:mx-0">
-            {currentUser.data?.propertyId ? (
+            {propertyId ? (
               <div className="flex flex-wrap items-center gap-4 border px-4  py-2 w-fit rounded-lg">
                 <p className=" font-semibold">
                   You have added a property, View it now
                 </p>
                 <Button asChild>
                   <Link
-                    href={`/properties/${currentUser.data?.propertyId}`}
+                    href={`/properties/${propertyId}`}
                     className="block"
                   >
                     View Property
@@ -114,7 +108,7 @@ export default function Main() {
       {/* End - User Detail Banner  */}
 
       {/* Check for propeties if there are no properties show a create now with lottie animation else jo anallysis */}
-      {!currentUser.data?.propertyId ? (
+      {!propertyId ? (
         <div className="bg-background shadow border rounded-lg mt-8  p-4 lg:p-8 ">
           <AnimationLoader className="h-96 " />
 

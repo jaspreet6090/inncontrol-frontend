@@ -46,7 +46,7 @@ export default function QuickAssignTenantDialog({ children, propertyId, userDeta
 
                 <div className="max-h-[50dvh] overflow-auto">
                     {
-                        currentStep === 1 && <SelectBedTab propertyId={propertyId} />
+                        currentStep === 1 && <SelectBedTab  />
                     }
                     {
                         currentStep === 2 && <EnterTenantDetailTab />

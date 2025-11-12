@@ -19,6 +19,7 @@ import Notifications from "../../notifications";
 import RootHeaderComponent from "./root-header-component";
 import { usePropertyIdStore } from "@/hooks/use-propertyId";
 import { homeNavLinks, navLinks } from "@/constants/config";
+import PropertyBreadcrumb from "./bread-crumbs";
 
 const themes = [
   {
@@ -70,11 +71,11 @@ export default function Header({ fullView = true, varient }: { fullView?: boolea
     >
       <div
         className={cn(
-          "h-header flex items-center ",
-          fullView ? "container" : "px-4 sm:px-6 lg:px-8"
+          "h-header flex items-center justify-between ",
+          fullView ? "container" : "px-4 sm:px-6 lg:px-8 "
         )}
       >
-        <Link href={currentUser.data ? "/dashboard" : "/"} className="shrink-0 mr-auto ">
+        <Link href={currentUser.data ? "/dashboard" : "/"} className="shrink-0  ">
           <Image
             src="/logo.png"
             alt="logo"
@@ -84,7 +85,7 @@ export default function Header({ fullView = true, varient }: { fullView?: boolea
             className="w-32 h-8 dark:invert"
           />
         </Link>
-
+        <PropertyBreadcrumb />
         <div className="flex items-center gap-1 lg:gap-4">
           {isClient && (
             <Popover>
@@ -119,7 +120,7 @@ export default function Header({ fullView = true, varient }: { fullView?: boolea
             </Popover>
           )}
 
-          {isClient && !currentUser.isLoading && currentUser.data && (
+          {isClient && !currentUser.isLoading && currentUser.data && propertyId && (
             <Notifications />
           )}
 

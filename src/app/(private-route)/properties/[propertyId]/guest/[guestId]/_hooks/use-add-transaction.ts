@@ -4,7 +4,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import z from "zod";
 import { useTransactionStore } from "./use-transaction-store";
 import { toast } from "sonner";
-import { useGetCurrentUser } from "@/hooks/use-get-current-user";
+import { usePropertyIdStore } from "@/hooks/use-propertyId";
 
 const validator = z.object({
   amount: z.coerce.number(),
@@ -18,7 +18,7 @@ export default function useAddTransaction(
   setOpen: React.Dispatch<React.SetStateAction<boolean>>
 ) {
   const queryClient = useQueryClient();
-  const currentUser = useGetCurrentUser();
+  const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "";
 
   return useMutation({
     mutationFn: async () => {
@@ -29,7 +29,7 @@ export default function useAddTransaction(
       return await request({
         method: "POST",
         url: "add/dues",
-        data: { ...validatedData, propertyId: currentUser.data?.propertyId },
+        data: { ...validatedData, propertyId },
       });
     },
     onMutate: () => toast.loading("Please wait...", { id: "add-transaction" }),

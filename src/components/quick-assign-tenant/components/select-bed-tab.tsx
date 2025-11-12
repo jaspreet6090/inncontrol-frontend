@@ -6,6 +6,7 @@ import useGetProperty from "@/app/(private-route)/properties/_hooks/use-get-prop
 import { useState } from "react";
 import useGetRooms from "@/app/(private-route)/properties/[propertyId]/(details)/floor/[floorId]/room/[roomId]/_hooks/use-get-room";
 import useGetBeds from "@/app/(private-route)/properties/[propertyId]/(details)/floor/[floorId]/room/[roomId]/_hooks/use-get-bed";
+import { usePropertyIdStore } from "@/hooks/use-propertyId";
 type IFloor = {
     _id: string,
     floorName: string
@@ -24,13 +25,14 @@ type IBed = {
     _id: string,
     bedNumber: string
 }
-export default function SelectBedTab({ propertyId }: { propertyId: string }) {
+export default function SelectBedTab() {
     const {
         setCurrentStep,
         setBedDetails,
         bedDetails,
         setOpen
     } = useQuickAssignStore();
+    const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "";
     const floorData = useGetProperty(propertyId);
     const roomData = useGetRooms(bedDetails.floorId ?? "");
     const bedData = useGetBeds(bedDetails.roomId ?? "");

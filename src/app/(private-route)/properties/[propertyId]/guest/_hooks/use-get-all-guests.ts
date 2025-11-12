@@ -1,13 +1,13 @@
 "use  client";
 import request from "@/helpers/request";
-import { useGetCurrentUser } from "@/hooks/use-get-current-user";
+import { usePropertyIdStore } from "@/hooks/use-propertyId";
 import { useInfiniteQuery } from "@tanstack/react-query";
 
 export default function useGetAllGuests(
   search: string,
   type: "Refund" | "Due" | "All"
 ) {
-  const currentUser = useGetCurrentUser();
+  const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "";
   return useInfiniteQuery({
     queryKey: ["all-guests", type],
     queryFn: async ({ pageParam }: { pageParam: string }) => {
@@ -17,7 +17,7 @@ export default function useGetAllGuests(
           limit: 12,
           search,
           ...(type !== "All" && { type }),
-          propertyId: currentUser.data?.propertyId,
+          propertyId,
           ...(pageParam && { cursor: pageParam }),
         },
       });

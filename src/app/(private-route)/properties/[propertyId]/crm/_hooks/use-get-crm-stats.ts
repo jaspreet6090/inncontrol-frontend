@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import request from "@/helpers/request";
-import { useGetCurrentUser } from "@/hooks/use-get-current-user";
+
+import { usePropertyIdStore } from "@/hooks/use-propertyId";
 
 type TResponse = {
   propertyId: string;
@@ -9,8 +10,7 @@ type TResponse = {
   activeTenantCount: number;
 };
 export default function useGetCrmStats() {
-  const { data: currentUser } = useGetCurrentUser();
-  const propertyId = currentUser?.propertyId || "";
+ const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "";
   return useQuery({
     queryKey: ["crm-stats"],
     queryFn: async () => {

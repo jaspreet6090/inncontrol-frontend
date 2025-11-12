@@ -1,6 +1,6 @@
 "use client";
 import request from "@/helpers/request";
-import { useGetCurrentUser } from "@/hooks/use-get-current-user";
+import { usePropertyIdStore } from "@/hooks/use-propertyId";
 import { useQuery } from "@tanstack/react-query";
 
 type data = {
@@ -9,7 +9,7 @@ type data = {
   inactiveTenants: number;
 };
 export default function useGetGuestStats() {
-  const currentUser = useGetCurrentUser();
+  const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "";
 
   return useQuery({
     queryKey: ["guest-stats"],
@@ -17,7 +17,7 @@ export default function useGetGuestStats() {
       return request<ApiResponse<data>>({
         url: "assigned-tenants/stats",
         params: {
-          propertyId: currentUser.data?.propertyId,
+          propertyId
         },
       });
     },

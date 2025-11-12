@@ -1,4 +1,3 @@
-import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 import AddAdvanceUserDialog from "./use-add-advance-user-dailog";
 import useGetAdvanceUsers from "../_hooks/use-get-advance-users";
 import Loader from "@/components/global/loader";
@@ -6,10 +5,11 @@ import { Button } from "@/components/ui/button";
 import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
 import useDeleteAdvanceUser from "../_hooks/use-delete-advance-user";
 import QuickAssignTenantDialog from "@/components/quick-assign-tenant";
+import { usePropertyIdStore } from "@/hooks/use-propertyId";
 
 export default function AdvanceBookings() {
-    const currentUser = useGetCurrentUser();
-    const advanceUserData = useGetAdvanceUsers(currentUser.data?.propertyId || "");
+    const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "";
+    const advanceUserData = useGetAdvanceUsers(propertyId || "");
     const users = advanceUserData.data?.pages.flatMap((page) => page.advanceUsers) || [];
     const deleteAdvanceUser = useDeleteAdvanceUser();
 
@@ -19,7 +19,7 @@ export default function AdvanceBookings() {
 
             <div className="flex justify-between items-center flex-wrap gap-4">
                 <h2 className="text-2xl font-semibold">Advance Bookings</h2>
-                <AddAdvanceUserDialog propertyId={currentUser.data?.propertyId || ""} />
+                <AddAdvanceUserDialog propertyId={propertyId || ""} />
             </div>
             <div className="">
                 {
@@ -71,7 +71,7 @@ export default function AdvanceBookings() {
                                         }}>
                                             <Button size={"sm"} disabled={deleteAdvanceUser.isPending} variant="destructive" >Delete</Button>
                                         </ConfirmationDialog>
-                                        <QuickAssignTenantDialog propertyId={currentUser.data?.propertyId || ""} userDetails={
+                                        <QuickAssignTenantDialog propertyId={propertyId || ""} userDetails={
                                             {
                                                 name: user.name,
                                                 email: user.email,

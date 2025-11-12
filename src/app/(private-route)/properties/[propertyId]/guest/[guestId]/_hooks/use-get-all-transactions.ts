@@ -1,5 +1,5 @@
 import request from "@/helpers/request";
-import { useGetCurrentUser } from "@/hooks/use-get-current-user";
+import { usePropertyIdStore } from "@/hooks/use-propertyId";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 interface ResponseType {
@@ -13,7 +13,7 @@ export default function useGetAllTransactions(
   limit?: number,
   tenantId?: string
 ) {
-  const currentUser = useGetCurrentUser();
+  const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "";
   return useQuery({
     queryKey: ["dues", page, limit, tenantId],
     queryFn: async () => {
@@ -23,7 +23,7 @@ export default function useGetAllTransactions(
           page,
           limit: limit || 10,
           tenantId,
-          propertyId: currentUser.data?.propertyId,
+          propertyId
         },
       });
 

@@ -1,6 +1,5 @@
 "use client";
 
-import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 import EditMessMenu from "./edit-mess-menu";
 import { Button } from "@/components/ui/button";
 import { SquareMenu, Link as LinkIcon, Pencil, X, Download } from "lucide-react";
@@ -17,21 +16,22 @@ import UpdatePricing from "./use-update-pricing";
 import { QRCodeDialog } from "@/components/global/qr-code";
 import NoData from "@/components/global/no-data";
 import useUserCurrencySymbol from "@/helpers/get-user-selected-currency";
+import { usePropertyIdStore } from "@/hooks/use-propertyId";
 
 
 
 
 export default function Main() {
-  const { data: currentUser } = useGetCurrentUser();
   const symbol = useUserCurrencySymbol()
-  const getMessMenu = useGetMess(currentUser?.propertyId || "");
+  const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "";
+  const getMessMenu = useGetMess(propertyId || "");
   const [showPricing, setShowPricing] = useState(true);
 
   const { isEditing, setIsEditing, selectedDay, setSelectedDay } = useMessStore();
 
   const publicMessMenuLink = useMemo(() => {
-    return `${process.env.NEXT_PUBLIC_HOSTED_URL}/${currentUser?.propertyId}/mess-menu`;
-  }, [currentUser?.propertyId]);
+    return `${process.env.NEXT_PUBLIC_HOSTED_URL}/${propertyId}/mess-menu`;
+  }, [propertyId]);
 
 
   function handleCopyLink(link: string) {
@@ -65,7 +65,7 @@ export default function Main() {
 
 
       {
-        currentUser?.propertyId ? (
+        propertyId ? (
           <>
             <section className="section-style">
               <h2>Mess Management</h2>
@@ -89,7 +89,7 @@ export default function Main() {
                   {
 
                     isEditing ? <Button onClick={handleEditClick} variant={"destructive"}><X /> Cancel</Button>
-                      : <Button aria-label="Edit Mess Menu" onClick={handleEditClick}><Pencil /> { getMessMenu.data ? "Edit" : "Create"}</Button>
+                      : <Button aria-label="Edit Mess Menu" onClick={handleEditClick}><Pencil /> {getMessMenu.data ? "Edit" : "Create"}</Button>
                   }
                 </div>
               </div>
@@ -149,9 +149,9 @@ export default function Main() {
 
             {
               isEditing ? (
-                <EditMessMenu propertyId={currentUser?.propertyId} />
+                <EditMessMenu propertyId={propertyId} />
               ) : (
-                <MealSchedule propertyId={currentUser?.propertyId} />
+                <MealSchedule propertyId={propertyId} />
               )
             }
 

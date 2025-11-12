@@ -1,10 +1,9 @@
 import request from "@/helpers/request";
-import { useGetCurrentUser } from "@/hooks/use-get-current-user";
+import { usePropertyIdStore } from "@/hooks/use-propertyId";
 import { useInfiniteQuery } from "@tanstack/react-query";
 
 export default function useGetNotification() {
-  const currentUser = useGetCurrentUser();
-  const propertyId = currentUser.data?.propertyId ?? "";
+  const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "";
   return useInfiniteQuery({
     queryKey: ["all-notifications"],
     queryFn: ({ pageParam }: { pageParam: string }) => {
