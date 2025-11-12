@@ -5,7 +5,7 @@ import { ArrowLeft, PlusCircle } from "lucide-react";
 import Link from "next/link";
 import Divider from "@/components/ui/divider";
 import { Badge } from "@/components/ui/badge";
-import AddFloorDialog from "./add-floor-dialog";
+import AddFloorDialog from "../(details)/_components/add-floor-dialog";
 import Loader from "@/components/global/loader";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/popover";
 import { BsThreeDotsVertical } from "react-icons/bs";
 import { useState } from "react";
-import EditFloorDialog from "./edit-room-dialog";
+import EditFloorDialog from "../(details)/_components/edit-room-dialog";
 
 export default function Main({ propertyId }: { propertyId: string }) {
   const [openPopoverFloorId, setOpenPopoverFloorId] = useState<string | null>(

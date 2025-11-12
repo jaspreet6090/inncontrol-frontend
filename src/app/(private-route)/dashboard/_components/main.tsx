@@ -9,7 +9,7 @@ import { AddPropertySheet } from "@/app/(private-route)/properties/_components/a
 import Loader from "@/components/global/loader";
 import useGetDashboardMetrics from "../_hooks/use-get-dashboard";
 import { dashboardMetricsIcon } from "@/constants/config";
-import OccupancyPieChart from "../../(details)/property-stats/_components/occupany-pie-chart";
+import OccupancyPieChart from "../../properties/[propertyId]/(details)/property-stats/_components/occupany-pie-chart";
 import BarGraph from "./bar-graph";
 import formatCurrency from "@/helpers/currency-formatter";
 import useUserCurrencySymbol from "@/helpers/get-user-selected-currency";

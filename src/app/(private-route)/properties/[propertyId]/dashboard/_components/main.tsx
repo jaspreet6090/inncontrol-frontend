@@ -40,7 +40,7 @@ export default function Main() {
 
   let flatIndex = 0;
 
-  if (( isLoading)) return <Loader />;
+  if ((isLoading)) return <Loader />;
 
   return (
     <main className=" container pb-16 pt-8">
