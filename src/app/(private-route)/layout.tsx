@@ -5,17 +5,26 @@ import Header from "@/components/global/header";
 import Aside from "@/components/global/aside";
 import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 import Loader from "@/components/global/loader";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { FaWhatsapp } from "react-icons/fa6";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import Link from "next/link";
+import { usePropertyIdStore } from "@/hooks/use-propertyId";
 
 const phoneNumber = `919795997070`
 const Layout = ({ children }: { children: React.ReactNode }) => {
   const currentUser = useGetCurrentUser();
-  console.log(currentUser.data);
+  const clearPropertyId = usePropertyIdStore((s) => s.clearPropertyId);
+  const pathname = usePathname();
+  useEffect(() => {
+    // Clear propertyId when navigating to /dashboard or /properties
+    if (pathname === "/dashboard" || pathname === "/properties" || pathname === "/" || pathname === "/financial") {
+      clearPropertyId();
+    }
+  }, [clearPropertyId, pathname]);
+
   return (
     <>
       <Header fullView={false} />

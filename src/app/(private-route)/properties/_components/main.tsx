@@ -23,7 +23,7 @@ export default function Main() {
   const [openPopoverPropertyId, setOpenPopoverPropertyId] = useState<
     string | null
   >(null);
-  const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "";
+  const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "6887a5daae7e8767753ce324";
   const { data, isLoading } = useGetProperty(
     propertyId || ""
   );
