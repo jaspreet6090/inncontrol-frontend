@@ -26,7 +26,7 @@ export default function useAddProperty(setOpen: React.Dispatch<React.SetStateAct
       );
 
       const response = await request<TProperty>({
-        url: "add/property",
+        url: "add/properties",
         method: "POST",
         data,
       });

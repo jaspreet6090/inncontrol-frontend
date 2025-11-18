@@ -26,6 +26,20 @@ export default function Main({ propertyId }: { propertyId: string }) {
   const router = useRouter();
   if (isLoading) return <Loader />;
 
+  const properties = data?.properties || [];
+  const property = properties.find((p) => p._id === propertyId);
+  const allPropertiesFloors = data?.floors || {};
+  const floors = allPropertiesFloors[propertyId as keyof typeof allPropertiesFloors] as TFloor[] || [];
+
+  if (!property) {
+    return (
+      <div className="container py-16">
+        <p className="text-center text-muted-foreground">
+          Property not found.
+        </p>
+      </div>
+    );
+  }
   return (
     <main className=" container pb-16 pt-8">
       {/* Property Detail */}
@@ -35,29 +49,29 @@ export default function Main({ propertyId }: { propertyId: string }) {
             <ArrowLeft />
           </Button>
           <div className="">
-            <h2>{data?.property.name}</h2>
-            <p className="text-muted-foreground">{data?.property.location}</p>
+            <h2>{property.name}</h2>
+            <p className="text-muted-foreground">{property.location}</p>
           </div>
         </div>
 
         <Badge className="ml-auto text-base" variant={"outline"}>
-          {data?.property.type}
+          {property.type}
         </Badge>
 
         <Divider />
 
         <div className="text-lg py-1">
           <span>Total Floors : </span>
-          <span className="font-semibold">{data?.property.totalFloors}</span>
+          <span className="font-semibold">{property.totalFloors}</span>
         </div>
 
         <div className="ml-auto">
           <AddFloorDialog
             propertyId={propertyId}
-            disabled={data?.property.totalFloors === 10}
+            disabled={property.totalFloors === 10}
           >
             <Button
-              disabled={data?.property.totalFloors === 10}
+              disabled={property.totalFloors === 10}
               className=" text-base [&>svg]:size-5!"
             >
               <PlusCircle /> Add a floor
@@ -72,7 +86,7 @@ export default function Main({ propertyId }: { propertyId: string }) {
         <h2>Floors</h2>
 
         <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4  gap-8">
-          {data?.floors.map((floor) => (
+          {floors.map((floor) => (
             <div
               key={floor._id}
               className="relative hover:scale-105 border rounded-md p-4 shadow   duration-300 "

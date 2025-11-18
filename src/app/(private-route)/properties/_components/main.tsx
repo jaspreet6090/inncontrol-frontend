@@ -31,104 +31,107 @@ export default function Main() {
 
   if (isLoading) return <Loader />;
 
-  const property = data?.property;
+  const properties = data?.properties || [];
 
   return (
     <main>
-      {propertyId ? (
+      {properties ? (
         // Properties
         <div className="mt-4 bg-background shadow border p-4 lg:p-8 rounded-lg">
-          <h2>Total Properties : 1</h2>
-          <div className=" my-4 grid lg:grid-cols-2">
+          <h2>Total Properties : {properties?.length}</h2>
+          <div className=" my-4 grid lg:grid-cols-2 gap-8">
             {/* Single Property */}
-            <div
-              className={`relative border rounded-lg hover:scale-105 duration-300 p-4 `}
-            >
-              <Link
-
-                href={
-                  property?.maintenance?.isOngoing
-                    ? "#"
-                    : `/properties/${property?._id}`
-                }
-                className={`${property?.maintenance?.isOngoing ? "opacity-50 pointer-events-none" : ""}`}
+            {
+              properties.map((property, i) => <div
+                key={i}
+                className={`relative border rounded-lg hover:scale-105 duration-300 p-4 `}
               >
-                <Image
-                  src={"/placeholders/property.png"}
-                  width={1000}
-                  height={1000}
-                  alt="placeholder"
-                  className="object-cover w-full h-64 rounded-lg border"
-                />
-                <div className="mt-4 grid md:grid-cols-2 gap-2 ">
-                  {[
-                    { key: "Name", value: property?.name },
-                    { key: "Location", value: property?.location },
-                    { key: "Total Floors", value: property?.totalFloors },
-                    { key: "Type", value: property?.type },
-                  ].map((item, i) => (
-                    <div
-                      key={i}
-                      className="border rounded flex gap-4 items-center p-2"
-                    >
-                      <span>{item.key} : </span>
-                      <span className="font-semibold">{item.value}</span>
-                    </div>
-                  ))}
+                <Link
 
-                  <div className="border rounded flex gap-4 items-center p-2">
-                    <span>Status :</span>{" "}
-                    <Badge
-                      variant={
-                        property?.status === "active"
-                          ? "available"
-                          : property?.status === "pending"
-                            ? "occupied"
-                            : "full"
-                      }
-                      className={`px-2 py-1 font-semibold text-sm rounded`}
-                    >
-                      <span>
-                        {" "}
-                        {property?.status[0].toUpperCase() +
-                          property?.status.slice(1)}
-                      </span>
-                    </Badge>
-                  </div>
-                </div>
-              </Link>
-
-              <div className="absolute top-6 right-6 z-10">
-                <Popover
-                  open={openPopoverPropertyId === property?._id}
-                  onOpenChange={(open) => {
-                    setOpenPopoverPropertyId(
-                      open ? (property?._id ?? null) : null
-                    );
-                  }}
+                  href={
+                    property?.maintenance?.isOngoing
+                      ? "#"
+                      : `/properties/${property?._id}`
+                  }
+                  className={`${property?.maintenance?.isOngoing ? "opacity-50 pointer-events-none" : ""}`}
                 >
-                  <PopoverTrigger asChild>
-                    <Button>
-                      <BsThreeDotsVertical />
-                    </Button>
-                  </PopoverTrigger>
-                  <PopoverContent className="w-28 py-2 px-0">
-                    <EditPropertySheet
-                      property={property as TProperty}
-                      onClose={() => setOpenPopoverPropertyId(null)}
-                    >
-                      <button className="w-full  cursor-pointer text-sm hover:bg-accent py-2 px-4 text-left border-b ">
-                        Edit
-                      </button>
-                    </EditPropertySheet>
+                  <Image
+                    src={"/placeholders/property.png"}
+                    width={1000}
+                    height={1000}
+                    alt="placeholder"
+                    className="object-cover w-full h-64 rounded-lg border"
+                  />
+                  <div className="mt-4 grid md:grid-cols-2 gap-2 ">
+                    {[
+                      { key: "Name", value: property?.name },
+                      { key: "Location", value: property?.location },
+                      { key: "Total Floors", value: property?.totalFloors },
+                      { key: "Type", value: property?.type },
+                    ].map((item, i) => (
+                      <div
+                        key={i}
+                        className="border rounded flex gap-4 items-center p-2"
+                      >
+                        <span>{item.key} : </span>
+                        <span className="font-semibold">{item.value}</span>
+                      </div>
+                    ))}
 
-                    {/* <p className="cursor-pointer text-red-600 text-sm hover:bg-accent  border-b  py-2 px-4 text-left">
+                    <div className="border rounded flex gap-4 items-center p-2">
+                      <span>Status :</span>{" "}
+                      <Badge
+                        variant={
+                          property?.status === "active"
+                            ? "available"
+                            : property?.status === "pending"
+                              ? "occupied"
+                              : "full"
+                        }
+                        className={`px-2 py-1 font-semibold text-sm rounded`}
+                      >
+                        <span>
+                          {" "}
+                          {property?.status[0].toUpperCase() +
+                            property?.status.slice(1)}
+                        </span>
+                      </Badge>
+                    </div>
+                  </div>
+                </Link>
+
+                <div className="absolute top-6 right-6 z-10">
+                  <Popover
+                    open={openPopoverPropertyId === property?._id}
+                    onOpenChange={(open) => {
+                      setOpenPopoverPropertyId(
+                        open ? (property?._id ?? null) : null
+                      );
+                    }}
+                  >
+                    <PopoverTrigger asChild>
+                      <Button>
+                        <BsThreeDotsVertical />
+                      </Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-28 py-2 px-0">
+                      <EditPropertySheet
+                        property={property as TProperty}
+                        onClose={() => setOpenPopoverPropertyId(null)}
+                      >
+                        <button className="w-full  cursor-pointer text-sm hover:bg-accent py-2 px-4 text-left border-b ">
+                          Edit
+                        </button>
+                      </EditPropertySheet>
+
+                      {/* <p className="cursor-pointer text-red-600 text-sm hover:bg-accent  border-b  py-2 px-4 text-left">
                       Delete
                     </p> */}
-                  </PopoverContent>
-                </Popover>
+                    </PopoverContent>
+                  </Popover>
+                </div>
               </div>
-            </div>
+              )}
           </div>
         </div>
       ) : (

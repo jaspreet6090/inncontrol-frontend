@@ -58,5 +58,6 @@ type TUser = {
   documentsUploadedAt?: Date;
   createdAt?: string;
   updatedAt?: string;
+  propertyIds?: string[];
   
 };
