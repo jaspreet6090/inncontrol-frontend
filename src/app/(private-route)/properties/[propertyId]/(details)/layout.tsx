@@ -21,38 +21,40 @@ export default function PropertiesLayout({ children }: { children: React.ReactNo
 
   return (
     <main className="container pb-16 pt-8">
-      <div className="gap-4 border p-2 bg-background rounded-lg sm:w-1/2 grid grid-cols-2 mt-4">
-        {tabs.map(({ name, href }) => {
-          const fullHref = `${base}${href}`;
+      {
+        [`${base}`, `${base}/property-stats`].includes(pathname) ? <div className="gap-4 border p-2 bg-background rounded-lg sm:w-1/2 grid grid-cols-2 mt-4">
+          {tabs.map(({ name, href }) => {
+            const fullHref = `${base}${href}`;
 
-          // Active logic:
-          // - details (href === "/") active when on base or base + "/"
-          // - stats active when pathname exactly equals base + "/property-stats"
-          let active = false;
-          if (href === "/") {
-            active = pathname === base || pathname === `${base}/`;
-          } else {
-            active = pathname === `${base}${href}`;
-          }
+            // Active logic:
+            // - details (href === "/") active when on base or base + "/"
+            // - stats active when pathname exactly equals base + "/property-stats"
+            let active = false;
+            if (href === "/") {
+              active = pathname === base || pathname === `${base}/`;
+            } else {
+              active = pathname === `${base}${href}`;
+            }
 
-          return (
-            <Button
-              key={name}
-              title={name}
-              asChild
-              variant={active ? "default" : "ghost"}
-              className="text-base h-12 flex-1"
-              disabled={!propertyId}
-            >
-              {propertyId ? (
-                <Link href={fullHref}>{name}</Link>
-              ) : (
-                <span className="opacity-50 cursor-not-allowed">{name}</span>
-              )}
-            </Button>
-          );
-        })}
-      </div>
+            return (
+              <Button
+                key={name}
+                title={name}
+                asChild
+                variant={active ? "default" : "ghost"}
+                className="text-base h-12 flex-1"
+                disabled={!propertyId}
+              >
+                {propertyId ? (
+                  <Link href={fullHref}>{name}</Link>
+                ) : (
+                  <span className="opacity-50 cursor-not-allowed">{name}</span>
+                )}
+              </Button>
+            );
+          })}
+        </div> : null
+      }
 
       {children}
     </main>

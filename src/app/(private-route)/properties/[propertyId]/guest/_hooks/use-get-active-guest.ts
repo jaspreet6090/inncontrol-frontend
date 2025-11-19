@@ -1,4 +1,5 @@
 import request from "@/helpers/request";
+import { usePropertyIdStore } from "@/hooks/use-propertyId";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 interface Response {
@@ -9,13 +10,14 @@ interface Response {
 }
 
 export default function useGetActiveGuests(
-  propertyId: string,
   page: number,
   floorId?: string,
   roomId?: string,
   paymentStatus?: string,
-  search?: string,
+  search?: string
 ) {
+  const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "";
+
   return useQuery({
     queryKey: [
       "assignedTenants",
@@ -24,18 +26,18 @@ export default function useGetActiveGuests(
       floorId,
       roomId,
       paymentStatus,
-      search
+      search,
     ],
     queryFn: async () => {
       const response = await request<Response>({
         url: "/assigned-tenants/active",
         params: {
           propertyId,
-          page,
+          ...(page && { page }),
           ...(floorId && { floorId }),
           ...(roomId && { roomId }),
           ...(paymentStatus && { paymentStatus }),
-          ...(search && { search })
+          ...(search && { search }),
         },
       });
       return response;

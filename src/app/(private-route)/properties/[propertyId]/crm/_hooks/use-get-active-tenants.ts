@@ -1,4 +1,5 @@
 import request from "@/helpers/request";
+import { usePropertyIdStore } from "@/hooks/use-propertyId";
 import { useInfiniteQuery } from "@tanstack/react-query";
 
 type Response = {
@@ -14,10 +15,12 @@ type Response = {
   totalCount: number;
 };
 
-export default function useGetActiveTenants(
-  propertyId: string,
-  search: string
-) {
+export default function useGetActiveTenants(search: string) {
+  const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "";
+
+  if (!propertyId) {
+    throw new Error("Property ID is required to fetch active tenants.");
+  }
   return useInfiniteQuery({
     queryKey: ["active-tenants", propertyId, search],
     queryFn: async ({ pageParam = 1 }) => {

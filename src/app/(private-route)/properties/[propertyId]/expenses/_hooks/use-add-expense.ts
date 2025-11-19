@@ -5,6 +5,7 @@ import parseError from "@/helpers/parse-error";
 import { z } from "zod";
 import { useExpenseStore } from "./use-expense-store";
 import { handleDateAdjustment } from "@/helpers/date-adjustment";
+import { usePropertyIdStore } from "@/hooks/use-propertyId";
 
 const validator = z.object({
   billImage: z
@@ -28,9 +29,9 @@ export default function useAddExpense(
   setOpen: React.Dispatch<React.SetStateAction<boolean>>
 ) {
   const queryClient = useQueryClient();
+  const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "";
   return useMutation({
     mutationFn: async () => {
-      console.log(useExpenseStore.getState().expense.date.toISOString());
       const data = await validator.parseAsync(
         useExpenseStore.getState().expense
       );
@@ -52,6 +53,7 @@ export default function useAddExpense(
       formData.append("description", data.description);
       formData.append("collectionMode", data.collectionMode);
       formData.append("amount", data.amount.toString());
+      formData.append("propertyId", propertyId);
 
       console.log(
         "Form Data",

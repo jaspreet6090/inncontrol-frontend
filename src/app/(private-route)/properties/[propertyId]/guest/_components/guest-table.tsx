@@ -28,7 +28,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Badge } from "@/components/ui/badge";
 import Loader from "@/components/global/loader";
-import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 import { toast } from "sonner";
 import ReactTable from "@/components/react-table/table";
 import { SentMailDialog } from "./sent-mail";
@@ -74,9 +73,9 @@ export default function GuestTable() {
 
   const [view, setView] = useState<"table" | "card">(getViewFromUrl());
 
-  const getUser = useGetCurrentUser();
-  const propertyId = getUser?.data?.propertyId || "";
-  const { data: floorsData } = useGuestGetProperty(propertyId);
+
+
+  const { data: floorsData } = useGuestGetProperty();
   const router = useRouter();
 
   useEffect(() => {
@@ -102,13 +101,11 @@ export default function GuestTable() {
   const paymentStatusFilter = columnFilters.find(
     (f) => f.id === "paymentStatus"
   )?.value as string;
-
   const {
     data: obj,
     isLoading,
     refetch,
   } = useGetGuests(
-    propertyId,
     page,
     selectedFloorId,
     selectedRoomId,
@@ -136,7 +133,7 @@ export default function GuestTable() {
         cell: (info) => (
           <Link
             className="hover:underline "
-            href={`/guest/${info.row.original.userId}`}
+            href={`guest/${info.row.original.userId}`}
           >
             {info.getValue()}
           </Link>
@@ -223,7 +220,7 @@ export default function GuestTable() {
                   className="cursor-pointer"
                   onClick={() => {
                     router.push(
-                      `/guest/${props.row.original._id}/rent-history`
+                      `guest/${props.row.original._id}/rent-history`
                     );
                   }}
                 >
@@ -460,7 +457,7 @@ export default function GuestTable() {
                     <div className="flex justify-between items-center mb-4 flex-wrap gap-2">
                       <Link
 
-                        href={`/guest/${guest.userId}`}
+                        href={`guest/${guest.userId}`}
                       > <h4 className="capitalize hover:text-blue-500" >{guest.username}</h4>
                       </Link>
 
@@ -468,7 +465,7 @@ export default function GuestTable() {
                         <Button title="View" asChild variant="ghost" size={"icon"} className="group">
                           <Link
 
-                            href={`/guest/${guest.userId}`}
+                            href={`guest/${guest.userId}`}
                           >
                             <ExternalLink className="size-4 group-hover:text-blue-500" />
                           </Link>
@@ -488,7 +485,7 @@ export default function GuestTable() {
                               className="cursor-pointer"
                               onClick={() => {
                                 router.push(
-                                  `/guest/${guest._id}/rent-history`
+                                  `guest/${guest._id}/rent-history`
                                 );
                               }}
                             >

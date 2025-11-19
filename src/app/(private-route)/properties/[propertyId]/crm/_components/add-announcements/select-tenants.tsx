@@ -8,10 +8,10 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 
 export default function SelectTenantsStep({
-  propertyId,
+
   search,
 }: {
-  propertyId: string;
+
   search: string;
 }) {
   const { announcement, setAnnouncement } = useCRMStore();
@@ -22,7 +22,7 @@ export default function SelectTenantsStep({
     hasNextPage,
     isFetchingNextPage,
     fetchNextPage,
-  } = useGetActiveTenants(propertyId, search);
+  } = useGetActiveTenants(search);
 
   const allTenants = activeTenants?.pages.flatMap((page) => page.data) ?? [];
   const selectedIds = announcement.recipientIds ?? [];
@@ -104,20 +104,20 @@ export default function SelectTenantsStep({
             </Label>
           ))}
           {hasNextPage && (
-              <Button
-                type="button"
-                variant="outline"
-                className="my-2 w-fit mx-auto"
-                onClick={() => fetchNextPage()}
-                disabled={isFetchingNextPage}
-              >
-                {isFetchingNextPage ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                ) : (
-                  "Load More"
-                )}
-              </Button>
-            )}
+            <Button
+              type="button"
+              variant="outline"
+              className="my-2 w-fit mx-auto"
+              onClick={() => fetchNextPage()}
+              disabled={isFetchingNextPage}
+            >
+              {isFetchingNextPage ? (
+                <Loader2 className="w-4 h-4 animate-spin" />
+              ) : (
+                "Load More"
+              )}
+            </Button>
+          )}
         </div>
       )}
     </form>

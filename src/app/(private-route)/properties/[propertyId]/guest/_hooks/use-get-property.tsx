@@ -1,4 +1,5 @@
 import request from "@/helpers/request";
+import { usePropertyIdStore } from "@/hooks/use-propertyId";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 interface Room {
@@ -16,7 +17,8 @@ interface Response {
   data: Floor[];
 }
 
-export default function useGuestGetProperty(propertyId: string) {
+export default function useGuestGetProperty() {
+  const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "";
   return useQuery({
     queryKey: ["guest-property", propertyId],
     queryFn: async () => {

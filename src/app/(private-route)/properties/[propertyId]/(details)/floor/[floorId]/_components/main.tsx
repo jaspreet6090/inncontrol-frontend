@@ -1,7 +1,7 @@
 "use client";
 import Loader from "@/components/global/loader";
 import useGetFloor from "../_hooks/use-get-floor";
-import { notFound, useParams, useRouter } from "next/navigation";
+import { notFound, useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { ArrowLeft, PlusCircleIcon } from "lucide-react";
@@ -33,6 +33,7 @@ import EditRoomDialog from "./edit-room-sheet";
 import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
 import { cn } from "@/lib/utils";
 import DragDropReorder from "./reordering";
+import { usePropertyIdStore } from "@/hooks/use-propertyId";
 
 export default function Main({ floorId }: { floorId: string }) {
   const [rentType, setRentType] = React.useState<string>("All");
@@ -43,16 +44,13 @@ export default function Main({ floorId }: { floorId: string }) {
   const handleEditRoom = () => {
     setOpenPopoverRoomId(null);
   };
+const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "";
 
-  const { propertyId } = useParams(); // type: string | string[] | undefined
-
-  const safePropertyId = Array.isArray(propertyId)
-    ? propertyId[0]
-    : (propertyId ?? "");
-  const { data: property } = useGetProperty(safePropertyId);
+  const { data : propertiesData } = useGetProperty(propertyId);
   const { data, isLoading } = useGetFloor(floorId);
   const { data: rooms, isLoading: roomsLoading } = useGetRooms(floorId);
-
+  const allPropertiesFloors = propertiesData?.floors || {};
+  const floors = allPropertiesFloors[propertyId as keyof typeof allPropertiesFloors] as TFloor[] || [];
   const router = useRouter();
 
   if (isLoading || roomsLoading) return <Loader />;
@@ -76,7 +74,7 @@ export default function Main({ floorId }: { floorId: string }) {
             </span>
             <ReactSelect
               isClearable={false}
-              options={property?.floors.map((floor) => ({
+              options={floors.map((floor) => ({
                 label: floor.floorName,
                 value: floor._id,
               }))}
