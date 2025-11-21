@@ -63,14 +63,14 @@ export default function OccupancyRoomTablePage({
         cell: (info) => (
           <div className="flex items-center gap-2">
             <Link
-              href={`${propertyId}/floor/${info.row.original.floorId}`}
+              href={`/properties/${propertyId}/floor/${info.row.original.floorId}`}
               className="text-blue-600 font-semibold hover:underline"
             >
               F{info.row.original.floorNumber}
             </Link>
             <span>-</span>
             <Link
-              href={`${propertyId}/floor/${info.row.original.floorId}/room/${info.row.original.roomId}`}
+              href={`/properties/${propertyId}/floor/${info.row.original.floorId}/room/${info.row.original.roomId}`}
               className="text-blue-600 font-semibold hover:underline"
             >
               {info.row.original.roomNumber}

@@ -3,7 +3,7 @@
 import Loader from "@/components/global/loader";
 import useGetBeds from "../_hooks/use-get-bed";
 import useGetRooms from "../_hooks/use-get-room";
-import { notFound, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
@@ -22,6 +22,7 @@ import { BsThreeDotsVertical } from "react-icons/bs";
 import { cn } from "@/lib/utils";
 import UnassignTenantSheet from "./unassign-tenant-sheet";
 import useUserCurrencySymbol from "@/helpers/get-user-selected-currency";
+import NoData from "@/components/global/no-data";
 
 export default function Main({
   roomId,
@@ -41,11 +42,15 @@ export default function Main({
 
   if (roomLoading || bedsLoading) return <Loader />;
 
-  if (!roomData || !bedsData) return notFound();
+  if (!roomData || !bedsData) return <div className="">
+    <NoData />
+  </div>;
 
   const roomDetails = roomData.find((room) => room._id === roomId);
 
-  if (!roomDetails) return notFound();
+  if (!roomDetails) return <div className="">
+    <NoData />
+  </div>;
 
   return (
     <main className=" container pb-16 pt-8">

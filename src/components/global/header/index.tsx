@@ -19,7 +19,6 @@ import Notifications from "../../notifications";
 import RootHeaderComponent from "./root-header-component";
 import { usePropertyIdStore } from "@/hooks/use-propertyId";
 import { homeNavLinks, navLinks } from "@/constants/config";
-import PropertyBreadcrumb from "./bread-crumbs";
 
 const themes = [
   {
@@ -85,7 +84,7 @@ export default function Header({ fullView = true, varient }: { fullView?: boolea
             className="w-32 h-8 dark:invert"
           />
         </Link>
-        <PropertyBreadcrumb />
+        {/* <PropertyBreadcrumb /> */}
         <div className="flex items-center gap-1 lg:gap-4">
           {isClient && (
             <Popover>
