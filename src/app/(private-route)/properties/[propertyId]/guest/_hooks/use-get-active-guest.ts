@@ -30,7 +30,7 @@ export default function useGetActiveGuests(
     ],
     queryFn: async () => {
       const response = await request<Response>({
-        url: "/assigned-tenants/active",
+        url: paymentStatus",
         params: {
           propertyId,
           ...(page && { page }),
