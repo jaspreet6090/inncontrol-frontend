@@ -98,7 +98,7 @@ export default function AddAnnouncements({
               control={control}
             />
           ) : (
-            <SelectTenants propertyId={propertyId} search={search} />
+            <SelectTenants search={search} />
           )}
         </div>
         <DialogFooter>

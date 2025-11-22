@@ -33,7 +33,9 @@ export default function SelectBedTab() {
         setOpen
     } = useQuickAssignStore();
     const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "";
-    const floorData = useGetProperty(propertyId);
+    const { data, isLoading } = useGetProperty(propertyId);
+    const allPropertiesFloors = data?.floors || {};
+    const floorData = allPropertiesFloors[propertyId as keyof typeof allPropertiesFloors] as TFloor[] || [];
     const roomData = useGetRooms(bedDetails.floorId ?? "");
     const bedData = useGetBeds(bedDetails.roomId ?? "");
 
@@ -84,18 +86,18 @@ export default function SelectBedTab() {
                 <ReactSelect label="Select Floor" onChange={(selectedValue) => {
                     if (selectedValue && 'value' in selectedValue) {
                         setBedDetails({ ...bedDetails, floorId: selectedValue.value })
-                        const floorInfo = floorData.data?.floors.find((item) => item._id === selectedValue.value)
+                        const floorInfo = floorData.find((item) => item._id === selectedValue.value)
                         setSelectedFloor({
                             _id: selectedValue.value,
                             floorName: floorInfo?.floorName ?? ""
                         })
                     }
                 }}
-                    placeholder={floorData.isLoading ? "Loading..." : "Select Floor"}
+                    placeholder={isLoading ? "Loading..." : "Select Floor"}
                     isClearable={false}
                     value={selectedFloor ? { label: selectedFloor.floorName, value: selectedFloor._id } : null}
                     isDisabled=
-                    {floorData.isLoading} options={floorData.data?.floors.map((item) => ({ label: item.floorName, value: item._id }))} />
+                    {isLoading} options={floorData.map((item) => ({ label: item.floorName, value: item._id }))} />
             </div>
 
             <div className="">

@@ -21,24 +21,27 @@ import useGetProperty from "../../../_hooks/use-get-property";
 import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 import NoData from "@/components/global/no-data";
 import Loader from "@/components/global/loader";
+import { usePropertyIdStore } from "@/hooks/use-propertyId";
 
 export default function PropertySettings() {
   const currentUser = useGetCurrentUser();
   const store = usePropertyStore();
   const editProperty = useEditProperty();
-  const { data: property, isLoading } = useGetProperty(currentUser.data?._id ?? "");
-
+  const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "";
+  const { data, isLoading } = useGetProperty(currentUser.data?._id ?? "");
+  const property = data?.properties.find((p) => p._id === propertyId);
   useEffect(() => {
     if (property) {
-      store.setProperty(property.property);
+      usePropertyStore.getState().setProperty(property);
     }
   }, [property]);
+
   return (
     <main>
       <h2 className="my-6">Property Settings</h2>
 
       {
-        isLoading ? <Loader /> : property?.property ? <form
+        isLoading ? <Loader /> : property ? <form
           className="grid grid-cols-2 gap-4"
           onSubmit={(e) => {
             e.preventDefault();
@@ -332,11 +335,11 @@ export default function PropertySettings() {
               type="button"
               disabled={
                 editProperty.isPending ||
-                store.property === property?.property ||
-                !property?.property
+                store.property === property ||
+                !property
               }
               onClick={() => {
-                store.setProperty(property?.property ?? ({} as TProperty));
+                store.setProperty(property ?? ({} as TProperty));
               }}
             >
               Cancel
@@ -348,8 +351,8 @@ export default function PropertySettings() {
               className="w-full"
               disabled={
                 editProperty.isPending ||
-                store.property === property?.property ||
-                !property?.property
+                store.property === property ||
+                !property
               }
             >
               {editProperty.isPending ? "Updating..." : "Update Property"}
