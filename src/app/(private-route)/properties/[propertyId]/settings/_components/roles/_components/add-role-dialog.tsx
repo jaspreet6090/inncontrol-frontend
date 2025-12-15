@@ -7,11 +7,13 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { usePropertyIdStore } from "@/hooks/use-propertyId";
+import { Eye, EyeOff } from "lucide-react";
 
 export default function AddRoleDialog({ children }: { children: React.ReactNode }) {
     const [isOpen, setIsOpen] = useState(false);
     const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "";
     const addRole = useAddRole(propertyId, setIsOpen);
+    const [showPassword, setShowPassword] = useState(false);
     const {
         register,
         handleSubmit,
@@ -22,13 +24,14 @@ export default function AddRoleDialog({ children }: { children: React.ReactNode 
             name: "",
             email: "",
             phoneNumber: "",
+            password: "",
         },
         mode: "onChange",
     });
 
     const onSumit = (data: TAddRoleSchema) => {
         addRole.mutate(data);
-       
+
     };
 
     return (
@@ -74,6 +77,23 @@ export default function AddRoleDialog({ children }: { children: React.ReactNode 
                             placeholder="Enter phone number"
                         />
                         {errors.phoneNumber && <p className="text-sm text-red-600 mt-1">{errors.phoneNumber.message}</p>}
+                    </div>
+
+                    <div className="">
+                        <Label htmlFor="password">Password</Label>
+                        <div className="relative">
+                            <Input
+                                id="password"
+                                type={showPassword ? "text" : "password"}
+                                {...register("password")}
+                                placeholder="Enter password"
+                                className="pr-10"
+                            />
+                            <Button size={"icon"} variant="ghost" className="absolute right-2 top-1/2 -translate-y-1/2 p-0" onClick={() => setShowPassword(!showPassword)} type="button">
+                                {showPassword ? <Eye /> : <EyeOff />}
+                            </Button>
+                        </div>
+                        {errors.password && <p className="text-sm text-red-600 mt-1">{errors.password.message}</p>}
                     </div>
 
                     <div className="grid grid-cols-2 mt-8">

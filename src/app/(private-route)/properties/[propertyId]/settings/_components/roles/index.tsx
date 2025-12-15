@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
 import AddRoleDialog from "./_components/add-role-dialog";
 import { useState } from "react";
-import GetAllWardans from "./_components/get-all-wardan-tab";
 import GetAllAssignWardan from "./_components/get-all-assign-wardan";
 
 type TTab = "all-wardans" | "assigned-wardans";
@@ -39,12 +38,13 @@ export default function Roles() {
             </div>
 
 
-            {
+            {/* {
                 currentTab === "all-wardans" ? (
                     <GetAllWardans />) : (
                     <GetAllAssignWardan />
                 )
-            }
+            } */}
+            <GetAllAssignWardan />
         </main>
     );
 }
