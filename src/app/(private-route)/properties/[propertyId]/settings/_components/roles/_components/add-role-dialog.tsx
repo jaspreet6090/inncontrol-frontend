@@ -11,7 +11,7 @@ import { usePropertyIdStore } from "@/hooks/use-propertyId";
 export default function AddRoleDialog({ children }: { children: React.ReactNode }) {
     const [isOpen, setIsOpen] = useState(false);
     const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "";
-    const addRole = useAddRole(propertyId);
+    const addRole = useAddRole(propertyId, setIsOpen);
     const {
         register,
         handleSubmit,
@@ -28,7 +28,7 @@ export default function AddRoleDialog({ children }: { children: React.ReactNode 
 
     const onSumit = (data: TAddRoleSchema) => {
         addRole.mutate(data);
-        if (addRole.isSuccess) setIsOpen(false);
+       
     };
 
     return (

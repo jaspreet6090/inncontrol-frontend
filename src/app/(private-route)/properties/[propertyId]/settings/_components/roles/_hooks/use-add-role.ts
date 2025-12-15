@@ -1,6 +1,6 @@
 import parseError from "@/helpers/parse-error";
 import request from "@/helpers/request";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import z from "zod";
 
@@ -14,7 +14,11 @@ export const AddRoleSchema = z.object({
 
 export type TAddRoleSchema = z.infer<typeof AddRoleSchema>;
 
-export default function useAddRole(propertyId: string) {
+export default function useAddRole(
+  propertyId: string,
+  setIsOpen: (open: boolean) => void
+) {
+  const queryClient = useQueryClient();
   return useMutation({
     mutationKey: ["add-role"],
     mutationFn: (data: TAddRoleSchema) => {
@@ -29,8 +33,9 @@ export default function useAddRole(propertyId: string) {
     },
     onMutate: () => toast.loading("Adding role...", { id: "add-role" }),
     onSuccess: () => {
+      setIsOpen(false);
       toast.success("Role added successfully!", { id: "add-role" });
-     //TODO: invalidate roles query here
+      queryClient.invalidateQueries({ queryKey: ["get-all-wardans"] });
     },
     onError: (error) => {
       toast.error(parseError(error), { id: "add-role" });

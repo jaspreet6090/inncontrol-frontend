@@ -77,7 +77,7 @@ export default function Main() {
           value={value}
           onValueChange={(val) => {
             setValue(val);
-            router.push(`/settings?tab=${val}`);
+            router.push(`settings?tab=${val}`);
           }}
         >
           <TabsList className="w-full mt-4 space-x-2 bg-transparent hidden sm:flex">
@@ -89,7 +89,7 @@ export default function Main() {
                   onClick={() => {
                     //add query to the url
                     setValue(item.value);
-                    router.push(`/settings?tab=${item.value}`);
+                    router.push(`settings?tab=${item.value}`);
                   }}
                   value={item.value}
                 >

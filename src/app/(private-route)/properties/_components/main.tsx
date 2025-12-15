@@ -17,6 +17,7 @@ import { BsThreeDotsVertical } from "react-icons/bs";
 import EditPropertySheet from "./edit-property-sheet";
 import { useState } from "react";
 import { usePropertyIdStore } from "@/hooks/use-propertyId";
+import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 
 
 export default function Main() {
@@ -26,16 +27,17 @@ export default function Main() {
   const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "6887a5daae7e8767753ce324";
   const { data, isLoading } = useGetProperty(
     propertyId || ""
-  );
+  )
+  const currentUser = useGetCurrentUser();
 
 
   if (isLoading) return <Loader />;
 
   const properties = data?.properties || [];
-
+  const propertyIds = currentUser.data?.propertyIds || [];
   return (
     <main>
-      {properties ? (
+      {propertyIds.length ? (
         // Properties
         <div className="mt-4 bg-background shadow border p-4 lg:p-8 rounded-lg">
           <h2>Total Properties : {properties?.length}</h2>

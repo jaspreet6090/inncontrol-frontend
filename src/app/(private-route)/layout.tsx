@@ -18,12 +18,18 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
   const currentUser = useGetCurrentUser();
   const clearPropertyId = usePropertyIdStore((s) => s.clearPropertyId);
   const pathname = usePathname();
+  const router = useRouter();
   useEffect(() => {
+    //redirect to propert page
+    if (pathname === "/properties" && currentUser.data?.propertyIds?.length === 1) {
+      router.replace(`/properties/${currentUser.data.propertyIds[0]}`);
+    }
+
     // Clear propertyId when navigating to /dashboard or /properties
     if (pathname === "/dashboard" || pathname === "/properties" || pathname === "/" || pathname === "/financial") {
       clearPropertyId();
     }
-  }, [clearPropertyId, pathname]);
+  }, [clearPropertyId, pathname, router, currentUser.data?.propertyIds]);
 
   return (
     <>

@@ -116,7 +116,7 @@ export default function AllGuest() {
             ) : (
               allGuests.map((guest, index) => (
                 <Link
-                  href={"/guest/" + guest.userId}
+                  href={"guest/" + guest.userId}
                   className="border rounded-lg flex items-start p-2 gap-2 hover:scale-105 transition-all hover:border-accent-foreground"
                   key={index}
                 >

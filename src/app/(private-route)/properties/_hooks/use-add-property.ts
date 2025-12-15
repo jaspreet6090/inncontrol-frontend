@@ -15,6 +15,7 @@ const validator = z.object({
   }),
   type: z.enum(propertyType as [string, ...string[]]),
   email: z.string().email(),
+  
 });
 
 export default function useAddProperty(setOpen: React.Dispatch<React.SetStateAction<boolean>>) {

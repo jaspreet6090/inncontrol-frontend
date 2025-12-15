@@ -22,6 +22,8 @@ import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 import NoData from "@/components/global/no-data";
 import Loader from "@/components/global/loader";
 import { usePropertyIdStore } from "@/hooks/use-propertyId";
+import { AddPropertySheet } from "../../../_components/add-property-sheet";
+import { LucidePlusCircle } from "lucide-react";
 
 export default function PropertySettings() {
   const currentUser = useGetCurrentUser();
@@ -38,7 +40,15 @@ export default function PropertySettings() {
 
   return (
     <main>
-      <h2 className="my-6">Property Settings</h2>
+      <div className="flex items-center justify-between">
+        <h2 className="my-6">Property Settings</h2>
+        <AddPropertySheet>
+          <Button className=" [&>svg]:size-4!">
+            {" "}
+            <LucidePlusCircle /> Add Property
+          </Button>
+        </AddPropertySheet>
+      </div>
 
       {
         isLoading ? <Loader /> : property ? <form

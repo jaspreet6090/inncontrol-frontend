@@ -13,7 +13,7 @@ const validator = z
     email: z.string().email(),
     password: z.string().min(8),
     confirmpassword: z.string().min(8),
-    phoneNumber: z.string().min(10),
+    phoneNumber: z.string().min(10).max(12),
     currency: z.string().min(1),
   })
   .refine((data) => data.password === data.confirmpassword, {
