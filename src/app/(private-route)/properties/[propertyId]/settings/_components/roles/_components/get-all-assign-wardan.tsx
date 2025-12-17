@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import useGetAllAssignedWardans from "../_hooks/use-get-all-assign-wardans";
+import PermissionsDrawer from "../permissions";
 
 export default function GetAllAssignWardan() {
     const { data, isLoading, isError, fetchNextPage, hasNextPage, isFetchingNextPage } = useGetAllAssignedWardans();
@@ -30,7 +31,7 @@ export default function GetAllAssignWardan() {
                         <p className="text-sm text-muted-foreground">Status: {wardan.status}</p>
                         <p className="text-sm text-muted-foreground">Created At: {new Date(wardan.createdAt).toLocaleDateString()}</p>
                         <div className="grid grid-cols-2 gap-2">
-                            <Button size={"sm"} className="w-full">Permissions</Button>
+                            <PermissionsDrawer />
                             <Button size={"sm"} variant="destructive" className="w-full">Delete</Button>
                         </div>
                     </div>
