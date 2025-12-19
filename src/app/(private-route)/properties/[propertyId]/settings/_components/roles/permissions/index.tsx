@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
     Drawer,
     DrawerContent,
@@ -12,48 +12,60 @@ import {
 } from "@/components/ui/drawer";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
+import useAssignPermission from "./use-assign-permission";
 
-// ================= TYPES =================
-type Permission = "read" | "write" | "update" | "delete";
-type SubModule = string; // e.g. modify, view, pay
-type Module = string; // e.g. dues, billing
+/* ================= RBAC CONFIG ================= */
 
-// UI selection state
-// dues -> modify -> [read, write]
-type SelectionState = Record<Module, Record<SubModule, Permission[]>>;
+export const PERMISSIONS_TYPES = ["read", "write", "update", "delete"] as const;
 
-// API response shape
-// {
-//   permissions: {
-//     dues: { modify: ["read", "write"] }
-//   }
-// }
-type ApiResponse = {
-    permissions: SelectionState;
-};
+export const PERMISSIONS_MODULES = [
+    "dashboard",
+    "crm",
+    "tenant",
+    "property",
+    "dues",
+    "mess",
+    "setting",
+    "guest",
+    "expense",
+] as const;
 
-// ============== CONFIG ==============
-// Modules -> SubModules
-const MODULES: Record<Module, SubModule[]> = {
-    dues: ["view", "modify"],
-    billing: ["pay"],
-};
 
-const PERMISSION_OPTIONS: Permission[] = [
-    "read",
-    "write",
-    "update",
-    "delete",
-];
+export const PERMISSIONS_SUB_MODULES = {
+    dashboard: ["view"],
+    crm: ["view"],
+    tenant: ["create", "delete", "update", "profile", "leave"],
+    property: ["view", "create", "delete", "update"],
+    dues: ["view", "create", "delete", "update"],
+    mess: ["view", "create", "update", "delete"],
+    setting: ["view"],
+    guest: ["view", "add", "delete", "update", "payment"],
+    expense: ["view", "add", "update", "delete"],
+} as const;
 
-export default function PermissionsDrawer() {
-    const [state, setState] = useState<SelectionState>({});
 
-    const togglePermission = (
-        module: Module,
-        subModule: SubModule,
-        permission: Permission
-    ): void => {
+
+/* ================= COMPONENT ================= */
+
+export default function PermissionsDrawer({ wardanId, permissions }: { wardanId: string, permissions: WardanPermissionMap }) {
+    const [state, setState] = useState<WardanPermissionMap>({});
+    const [open, setOpen] = useState(false)
+
+    useEffect(() => {
+        if (open && permissions) {
+            setState(permissions);
+        }
+    }, [open, permissions]);
+    const updatePermissions = useAssignPermission(wardanId)
+
+    const togglePermission = <
+        M extends TPermissionModule,
+        S extends TPermissionSubModule<M>
+    >(
+        module: M,
+        subModule: S,
+        permission: TPermissionType
+    ) => {
         setState((prev) => {
             const moduleState = prev[module] ?? {};
             const subState = moduleState[subModule] ?? [];
@@ -70,39 +82,31 @@ export default function PermissionsDrawer() {
         });
     };
 
-    const handleSave = (): void => {
-        const response: ApiResponse = {
-            permissions: {},
-        };
+    const handleSave = () => {
+        updatePermissions.mutate(state, {
+            onSuccess: () => setOpen(false)
+        })
 
-        Object.entries(state).forEach(([module, subModules]) => {
-            Object.entries(subModules).forEach(([subModule, perms]) => {
-                if (!perms.length) return;
-
-                if (!response.permissions[module]) {
-                    response.permissions[module] = {};
-                }
-
-                response.permissions[module][subModule] = perms;
-            });
-        });
-
-        console.log("Saved Permissions:", response);
     };
 
     return (
-        <Drawer>
+        <Drawer open={open} onOpenChange={(e) => {
+
+            setOpen(e)
+        }}>
             <DrawerTrigger asChild>
                 <Button>Permissions</Button>
             </DrawerTrigger>
 
-            <DrawerContent className="max-w-4xl mx-auto">
+            <DrawerContent className="max-w-5xl mx-auto">
                 <DrawerHeader>
-                    <DrawerTitle className="text-xl">Update Role Permissions</DrawerTitle>
+                    <DrawerTitle className="text-xl">
+                        Update Role Permissions
+                    </DrawerTitle>
                 </DrawerHeader>
 
                 <div className="p-6 space-y-6 overflow-x-auto">
-                    {Object.entries(MODULES).map(([module, subModules]) => (
+                    {PERMISSIONS_MODULES.map((module) => (
                         <div key={module} className="border rounded-xl p-4">
                             <h3 className="font-semibold text-lg capitalize mb-4">
                                 {module}
@@ -112,7 +116,7 @@ export default function PermissionsDrawer() {
                                 <thead>
                                     <tr className="border-b">
                                         <th className="text-left p-2">Sub Module</th>
-                                        {PERMISSION_OPTIONS.map((perm) => (
+                                        {PERMISSIONS_TYPES.map((perm) => (
                                             <th
                                                 key={perm}
                                                 className="text-center p-2 capitalize"
@@ -122,14 +126,19 @@ export default function PermissionsDrawer() {
                                         ))}
                                     </tr>
                                 </thead>
-                                <tbody>
-                                    {subModules.map((sub) => (
-                                        <tr key={sub} className="border-b last:border-0">
-                                            <td className="p-2 capitalize font-medium">{sub}</td>
 
-                                            {PERMISSION_OPTIONS.map((perm) => (
+                                <tbody>
+                                    {PERMISSIONS_SUB_MODULES[module].map((sub) => (
+                                        <tr key={sub} className="border-b last:border-0">
+                                            <td className="p-2 capitalize font-medium">
+                                                {sub}
+                                            </td>
+
+                                            {PERMISSIONS_TYPES.map((perm) => (
                                                 <td key={perm} className="text-center p-2">
                                                     <Checkbox
+
+                                                        disabled={updatePermissions.isPending}
                                                         checked={
                                                             state[module]?.[sub]?.includes(perm) ?? false
                                                         }
@@ -149,11 +158,9 @@ export default function PermissionsDrawer() {
 
                 <DrawerFooter className="grid grid-cols-2 gap-2">
                     <DrawerClose asChild>
-                        <Button variant="outline">Cancel</Button>
+                        <Button variant="outline" disabled={updatePermissions.isPending}>Cancel</Button>
                     </DrawerClose>
-                    <DrawerClose asChild>
-                        <Button onClick={handleSave}>Save</Button>
-                    </DrawerClose>
+                    <Button onClick={handleSave} disabled={updatePermissions.isPending}>{updatePermissions.isPending ? "Saving..." : "Save"}</Button>
 
                 </DrawerFooter>
             </DrawerContent>

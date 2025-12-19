@@ -1,6 +1,6 @@
 // types/user.ts
 type SubscriptionPlan = "basic" | "premium" | "enterprise";
-type UserRole = "admin" | "user";
+type UserRole = "admin" | "user" | "wardan";
 type UserStatus = "active" | "pending" | "suspended" | "rejected";
 type SubscriptionStatus = "active" | "inactive" | "expired";
 type PaymentStatus = "paid" | "unpaid";
@@ -59,5 +59,6 @@ type TUser = {
   createdAt?: string;
   updatedAt?: string;
   propertyIds?: string[];
-  
+
+  permissions: Record<string, WardanPermissionMap>;
 };

@@ -2,8 +2,10 @@ import { Button } from "@/components/ui/button";
 import useGetAllAssignedWardans from "../_hooks/use-get-all-assign-wardans";
 import PermissionsDrawer from "../permissions";
 import { DeleteWardanDialog } from "./delete-wardan";
+import { usePropertyIdStore } from "@/hooks/use-propertyId";
 
 export default function GetAllAssignWardan() {
+    const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "";
     const { data, isLoading, isError, fetchNextPage, hasNextPage, isFetchingNextPage } = useGetAllAssignedWardans();
     if (isLoading) {
         return <div className="h-60 flex justify-between items-center w-full"><p className="inline-block mx-auto animate-pulse 
@@ -32,7 +34,7 @@ export default function GetAllAssignWardan() {
                         <p className="text-sm text-muted-foreground">Status: {wardan.status}</p>
                         <p className="text-sm text-muted-foreground">Created At: {new Date(wardan.createdAt).toLocaleDateString()}</p>
                         <div className="grid grid-cols-2 gap-2">
-                            <PermissionsDrawer />
+                            <PermissionsDrawer wardanId={wardan._id} permissions={wardan.propertyPermissions[propertyId]} />
                             <DeleteWardanDialog wardanId={wardan._id} />
                         </div>
                     </div>

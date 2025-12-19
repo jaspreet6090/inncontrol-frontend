@@ -6,11 +6,5 @@ type TWardan = {
   status: string;
   createdAt: string;
   propertyIds: string[];
-  permissions: [
-    {
-      resource: string;
-      actions: string[];
-      _id: string;
-    },
-  ];
+  propertyPermissions:  Record<string, WardanPermissionMap>;
 };
