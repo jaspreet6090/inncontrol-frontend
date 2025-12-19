@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import useGetAllAssignedWardans from "../_hooks/use-get-all-assign-wardans";
 import PermissionsDrawer from "../permissions";
+import { DeleteWardanDialog } from "./delete-wardan";
 
 export default function GetAllAssignWardan() {
     const { data, isLoading, isError, fetchNextPage, hasNextPage, isFetchingNextPage } = useGetAllAssignedWardans();
@@ -32,7 +33,7 @@ export default function GetAllAssignWardan() {
                         <p className="text-sm text-muted-foreground">Created At: {new Date(wardan.createdAt).toLocaleDateString()}</p>
                         <div className="grid grid-cols-2 gap-2">
                             <PermissionsDrawer />
-                            <Button size={"sm"} variant="destructive" className="w-full">Delete</Button>
+                            <DeleteWardanDialog wardanId={wardan._id} />
                         </div>
                     </div>
                 )) : <div className="h-60 flex justify-between items-center w-full"><p className="inline-block mx-auto">No wardans found.</p></div>
