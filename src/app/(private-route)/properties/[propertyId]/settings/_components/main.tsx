@@ -57,7 +57,7 @@ export default function Main() {
 
         <Select value={value} onValueChange={(val) => {
           setValue(val);
-          router.push(`/settings?tab=${val}`);
+          router.push(`settings?tab=${val}`);
         }}>
           <SelectTrigger className="w-full md:w-1/2 mt-4 sm:hidden">
             <SelectValue placeholder="Select an option" />

@@ -61,7 +61,7 @@ export default function RootHeaderComponent({ currentUser, view, navLinks }: { c
                     </PopoverTrigger>
                     <PopoverContent className="grid w-44 grid-cols-1    " align="end">
                         <Link
-                            href={`/settings`}
+                            href={`settings`}
                             className="flex gap-2 items-center border-b pb-2 "
                         >
                             <Image
@@ -110,7 +110,7 @@ export default function RootHeaderComponent({ currentUser, view, navLinks }: { c
                                 <>
                                     <SheetClose asChild>
                                         <Link
-                                            href={`/settings`}
+                                            href={`settings`}
                                             className="flex items-center gap-2"
                                         >
                                             <div className="size-10 rounded-full relative block border">

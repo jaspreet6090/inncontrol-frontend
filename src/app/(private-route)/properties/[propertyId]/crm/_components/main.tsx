@@ -97,7 +97,7 @@ export default function CrmMain() {
             variant={activeTab === item.value ? "default" : "outline"}
             onClick={() => {
               setActiveTab(item.value as "announcements" | "customers");
-              router.push(`/crm?tab=${item.value}`);
+              router.push(`crm?tab=${item.value}`);
             }}
           >
             {item.label}
