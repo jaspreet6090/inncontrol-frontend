@@ -41,7 +41,7 @@ export default function Header({ fullView = true, varient }: { fullView?: boolea
   const { theme, setTheme } = useTheme();
   const currentUser = useGetCurrentUser();
   const { propertyId } = usePropertyIdStore();
-
+  const filteredNavLinks = propertyId ? navLinks.map((link) => ({ ...link, href: `/properties/${propertyId}${link.href}` })) : homeNavLinks;
 
 
   useEffect(() => {
@@ -125,7 +125,7 @@ export default function Header({ fullView = true, varient }: { fullView?: boolea
 
 
           {
-            varient !== 'public-property-route' && <RootHeaderComponent view={view} currentUser={currentUser.data as TUser} navLinks={propertyId ? navLinks : homeNavLinks} />}
+            varient !== 'public-property-route' && <RootHeaderComponent view={view} currentUser={currentUser.data as TUser} navLinks={filteredNavLinks} />}
 
 
         </div>
