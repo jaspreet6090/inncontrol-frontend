@@ -6,7 +6,7 @@ import Aside from "@/components/global/aside";
 import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 import Loader from "@/components/global/loader";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { FaWhatsapp } from "react-icons/fa6";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
@@ -19,17 +19,40 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
   const clearPropertyId = usePropertyIdStore((s) => s.clearPropertyId);
   const pathname = usePathname();
   const router = useRouter();
+  const [isLoading, setIsLoading] = useState(false);
+
   useEffect(() => {
-    //redirect to propert page
-    if (pathname === "/properties" && currentUser.data?.propertyIds?.length === 1) {
-      router.replace(`/properties/${currentUser.data.propertyIds[0]}`);
+    setIsLoading(true)
+    const propertyIds = currentUser.data?.propertyIds ?? [];
+    const hasSingleProperty = propertyIds.length === 1;
+    const propertyId = propertyIds[0];
+
+    // 🚀 Auto-enter property dashboard if only one property
+    if (
+      hasSingleProperty &&
+      (pathname === "/dashboard" || pathname === "/properties")
+    ) {
+      router.replace(`/properties/${propertyId}/dashboard`);
+      setIsLoading(false)
+      return; // ⛔ stop further effects
     }
 
-    // Clear propertyId when navigating to /dashboard or /properties
-    if (pathname === "/dashboard" || pathname === "/properties" || pathname === "/" || pathname === "/financial") {
+    // 🧹 Clear propertyId only on true top-level routes
+    const clearRoutes = ["/", "/dashboard", "/properties", "/financial"];
+
+    if (clearRoutes.includes(pathname)) {
       clearPropertyId();
+
     }
-  }, [clearPropertyId, pathname, router, currentUser.data?.propertyIds]);
+    setIsLoading(false)
+  }, [
+    pathname,
+    router,
+    clearPropertyId,
+    currentUser.data?.propertyIds?.length,
+  ]);
+
+
 
   return (
     <>
@@ -37,7 +60,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
       <div className="flex items-start ">
         {currentUser.data && <Aside />}
         <div className="flex-1">
-          {currentUser.isLoading ? (
+          {currentUser.isLoading || isLoading ? (
             <div className="flex h-[50vh]  justify-center items-center">
               <Loader />
             </div>

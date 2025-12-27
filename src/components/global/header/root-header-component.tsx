@@ -19,11 +19,13 @@ import {
 import Image from "next/image";
 import { LuChevronDown, LuMenu } from "react-icons/lu";
 import { cn } from "@/lib/utils";
+import { usePropertyIdStore } from "@/hooks/use-propertyId";
 
 
 export default function RootHeaderComponent({ currentUser, view, navLinks }: { currentUser: TUser, view: "small" | "large" | "none", navLinks: { label: string, href: string, icon: React.ReactNode }[] }) {
     const [popoverOpen, setPopoverOpen] = useState(false);
     const pathname = usePathname();
+    const propertyId = usePropertyIdStore((s) => s.propertyId);
     return (
         <>
 
@@ -60,24 +62,26 @@ export default function RootHeaderComponent({ currentUser, view, navLinks }: { c
                         </Button>
                     </PopoverTrigger>
                     <PopoverContent className="grid w-44 grid-cols-1    " align="end">
-                        <Link
-                            href={`settings`}
-                            className="flex gap-2 items-center border-b pb-2 "
-                        >
-                            <Image
-                                src={currentUser.profileImgUrl || "/avatar.png"}
-                                alt=""
-                                width={28}
-                                height={28}
-                                className="size-7 rounded-full object-cover object-center"
-                            />
-                            <p className="text-sm break-all w-[30ch]">
-                                {currentUser.name
-                                    ? currentUser.name
-                                    : currentUser.email}
-                            </p>
-                        </Link>
-                        <PopoverClose asChild className="mt-2">
+                        <PopoverClose asChild >
+                            <Link
+                                href={propertyId ? `/properties/${propertyId}/settings` : `/dashboard`}
+                                className="flex gap-2 items-center border-b pb-2 "
+                            >
+                                <Image
+                                    src={currentUser.profileImgUrl || "/avatar.png"}
+                                    alt=""
+                                    width={28}
+                                    height={28}
+                                    className="size-7 rounded-full object-cover object-center"
+                                />
+                                <p className="text-sm break-all w-[30ch]">
+                                    {currentUser.name
+                                        ? currentUser.name
+                                        : currentUser.email}
+                                </p>
+                            </Link>
+                        </PopoverClose>
+                        <PopoverClose asChild >
                             <Logout className="h-10" />
                         </PopoverClose>
                     </PopoverContent>
