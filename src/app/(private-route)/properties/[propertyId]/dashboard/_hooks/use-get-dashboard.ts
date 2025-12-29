@@ -18,7 +18,7 @@ interface Data {
 }
 export default function useGetDashboardMetrics(propertyId: string) {
   return useQuery({
-    queryKey: ["dashboard-metrics"],
+    queryKey: ["dashboard-metrics", propertyId],
     queryFn: async () => {
       const response = await request<ApiResponse<Data>>({
         url: `/dashboard`,

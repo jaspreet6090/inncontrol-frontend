@@ -16,15 +16,12 @@ interface Data {
     }[];
   }[];
 }
-export default function useGetDashboardMetrics(propertyId: string) {
+export default function useGetDashboardMetrics() {
   return useQuery({
     queryKey: ["dashboard-metrics"],
     queryFn: async () => {
       const response = await request<ApiResponse<Data>>({
         url: `/dashboard`,
-        params: {
-          propertyId,
-        },
       });
       console.log(response);
       return response.data;

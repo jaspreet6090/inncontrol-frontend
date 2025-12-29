@@ -34,11 +34,10 @@ export default function Main() {
   const currentUser = useGetCurrentUser();
   const symbol = useUserCurrencySymbol()
   const { data: dashbaoardMetrics, isLoading } = useGetDashboardMetrics(
-    ""
   );
 
   const properties = currentUser?.data?.propertyIds || [];
-
+  
   let flatIndex = 0;
 
   if ((isLoading)) return <Loader />;
