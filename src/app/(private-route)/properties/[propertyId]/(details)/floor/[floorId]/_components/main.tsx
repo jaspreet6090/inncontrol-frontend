@@ -21,7 +21,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { MdBed } from "react-icons/md";
-import useGetProperty from "@/app/(private-route)/properties/_hooks/use-get-property";
+
 import ReactSelect from "@/components/ui/react-select";
 import { toast } from "sonner";
 import {
@@ -34,6 +34,7 @@ import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
 import { cn } from "@/lib/utils";
 import DragDropReorder from "./reordering";
 import { usePropertyIdStore } from "@/hooks/use-propertyId";
+import useGetProperties from "@/app/(private-route)/properties/_hooks/use-get-properties";
 
 export default function Main({ floorId }: { floorId: string }) {
   const [rentType, setRentType] = React.useState<string>("All");
@@ -44,9 +45,9 @@ export default function Main({ floorId }: { floorId: string }) {
   const handleEditRoom = () => {
     setOpenPopoverRoomId(null);
   };
-const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "";
+  const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "";
 
-  const { data : propertiesData } = useGetProperty(propertyId);
+  const { data: propertiesData } = useGetProperties(propertyId);
   const { data, isLoading } = useGetFloor(floorId);
   const { data: rooms, isLoading: roomsLoading } = useGetRooms(floorId);
   const allPropertiesFloors = propertiesData?.floors || {};

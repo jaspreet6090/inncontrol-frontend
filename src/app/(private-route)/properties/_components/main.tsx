@@ -3,7 +3,7 @@ import { AddPropertySheet } from "./add-property-sheet";
 import { LucidePlusCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import useGetProperty from "../_hooks/use-get-property";
+import useGetProperties from "../../properties/_hooks/use-get-properties";
 import AnimationLoader from "@/components/global/animation-loader";
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
@@ -25,7 +25,7 @@ export default function Main() {
     string | null
   >(null);
   const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "6887a5daae7e8767753ce324";
-  const { data, isLoading } = useGetProperty(
+  const { data, isLoading } = useGetProperties(
     propertyId || ""
   )
   const currentUser = useGetCurrentUser();
@@ -53,7 +53,7 @@ export default function Main() {
                   href={
                     property?.maintenance?.isOngoing
                       ? "#"
-                      : `/properties/${property?._id}`
+                      : `/properties/${property?._id}/dashboard`
                   }
                   className={`${property?.maintenance?.isOngoing ? "opacity-50 pointer-events-none" : ""}`}
                 >

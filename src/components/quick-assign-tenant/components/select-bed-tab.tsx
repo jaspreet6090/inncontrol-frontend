@@ -2,11 +2,12 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import ReactSelect from "@/components/ui/react-select";
 import useQuickAssignStore from "../_hooks/use-quick-assign-store";
-import useGetProperty from "@/app/(private-route)/properties/_hooks/use-get-property";
+
 import { useState } from "react";
 import useGetRooms from "@/app/(private-route)/properties/[propertyId]/(details)/floor/[floorId]/room/[roomId]/_hooks/use-get-room";
 import useGetBeds from "@/app/(private-route)/properties/[propertyId]/(details)/floor/[floorId]/room/[roomId]/_hooks/use-get-bed";
 import { usePropertyIdStore } from "@/hooks/use-propertyId";
+import useGetProperties from "@/app/(private-route)/properties/_hooks/use-get-properties";
 type IFloor = {
     _id: string,
     floorName: string
@@ -33,7 +34,7 @@ export default function SelectBedTab() {
         setOpen
     } = useQuickAssignStore();
     const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "";
-    const { data, isLoading } = useGetProperty(propertyId);
+    const { data, isLoading } = useGetProperties(propertyId);
     const allPropertiesFloors = data?.floors || {};
     const floorData = allPropertiesFloors[propertyId as keyof typeof allPropertiesFloors] as TFloor[] || [];
     const roomData = useGetRooms(bedDetails.floorId ?? "");

@@ -15,23 +15,23 @@ import {
 import { propertyType } from "@/constants/config";
 import RequiredStar from "@/components/ui/required-star";
 import { Textarea } from "@/components/ui/textarea";
-
 import useEditProperty from "../../../_hooks/use-edit-property";
-import useGetProperty from "../../../_hooks/use-get-property";
 import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 import NoData from "@/components/global/no-data";
 import Loader from "@/components/global/loader";
 import { usePropertyIdStore } from "@/hooks/use-propertyId";
 import { AddPropertySheet } from "../../../_components/add-property-sheet";
 import { LucidePlusCircle } from "lucide-react";
+import useGetProperties from "../../../_hooks/use-get-properties";
 
 export default function PropertySettings() {
   const currentUser = useGetCurrentUser();
   const store = usePropertyStore();
   const editProperty = useEditProperty();
   const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "";
-  const { data, isLoading } = useGetProperty(currentUser.data?._id ?? "");
+  const { data, isLoading } = useGetProperties(currentUser.data?._id ?? "");
   const property = data?.properties.find((p) => p._id === propertyId);
+
   useEffect(() => {
     if (property) {
       usePropertyStore.getState().setProperty(property);

@@ -60,5 +60,5 @@ type TUser = {
   updatedAt?: string;
   propertyIds?: string[];
 
-  permissions: Record<string, WardanPermissionMap>;
+  propertyPermissions: Record<string, WardanPermissionMap>;
 };

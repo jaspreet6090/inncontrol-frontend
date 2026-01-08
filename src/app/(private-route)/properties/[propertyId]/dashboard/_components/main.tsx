@@ -3,7 +3,6 @@
 import AnimationLoader from "@/components/global/animation-loader";
 import { Button } from "@/components/ui/button";
 import { LucidePlusCircle } from "lucide-react";
-import Link from "next/link";
 import Image from "next/image";
 import { AddPropertySheet } from "@/app/(private-route)/properties/_components/add-property-sheet";
 import Loader from "@/components/global/loader";
@@ -14,6 +13,8 @@ import BarGraph from "./bar-graph";
 import formatCurrency from "@/helpers/currency-formatter";
 import useUserCurrencySymbol from "@/helpers/get-user-selected-currency";
 import { usePropertyIdStore } from "@/hooks/use-propertyId";
+import { AiAnalysisDrawer } from "./ai-analysis-drawer";
+import useGetProperty from "../_hooks/use-get-property";
 
 const gradientColors = [
   "linear-gradient(to bottom right, #ffffff, #FFE4E1)", // Misty Rose
@@ -30,17 +31,22 @@ const gradientColors = [
   "linear-gradient(to bottom right, #ffffff, #FDF5E6)"  // Old Lace
 ];
 
-
+const helpfulText = [
+  "A quick snapshot of total earnings, pending payments, and monthly collections",
+  "Overview of expenses, security deposits, and overall income performance",
+  "Current bed availability, occupancy status, and utilization rate"
+]
 export default function Main() {
   const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "";
   const symbol = useUserCurrencySymbol()
   const { data: dashbaoardMetrics, isLoading } = useGetDashboardMetrics(
     propertyId || ""
   );
-
+  const { data, isLoading: isLoadingProperty } = useGetProperty();
+  const property = data?.property;
   let flatIndex = 0;
 
-  if ((isLoading)) return <Loader />;
+  if ((isLoading || isLoadingProperty)) return <Loader />;
 
   return (
     <main className=" container pb-16 pt-8">
@@ -58,12 +64,12 @@ export default function Main() {
             />
 
             <div className="flex flex-col gap-2">
-              <h2>Property Name Here</h2>
-              <p className="text-muted-foreground">Property Address or Basic Details</p>
+              <h2>{property?.name}</h2>
+              <p className="text-muted-foreground">{property?.location}</p>
             </div>
           </div>
 
-          <div className="mt-4 mx-auto xl:mx-0">
+          {/* <div className="mt-4 mx-auto xl:mx-0">
             {propertyId ? (
               <div className="flex flex-wrap items-center gap-4 border px-4  py-2 w-fit rounded-lg">
                 <p className=" font-semibold">
@@ -91,7 +97,7 @@ export default function Main() {
                 </AddPropertySheet>
               </div>
             )}
-          </div>
+          </div> */}
         </div>
 
         <div className="max-h-64 hidden lg:block">
@@ -127,14 +133,23 @@ export default function Main() {
       ) : (
         <>
           <div className="bg-background shadow border rounded-lg mt-8  p-4 lg:p-8 ">
-            <h2>Dashboard</h2>
+            <div className="flex justify-between items-center gap-4 flex-wrap">
+              <h2>Dashboard</h2>
+              <AiAnalysisDrawer />
+            </div>
 
             <div className="mt-6 space-y-6">
               {dashbaoardMetrics?.metrics.map((category, outerIndex) => (
                 <section key={category.title}>
                   <h3 className="text-xl font-semibold flex items-center">
                     {category.title}
+
+
                   </h3>
+                  <p className="text-muted-foreground text-sm mt-2">
+                    {helpfulText[outerIndex]}
+                  </p>
+
                   <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4  gap-8">
                     {category.items.map((item, index) => {
                       flatIndex++;
