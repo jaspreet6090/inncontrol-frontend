@@ -6,16 +6,16 @@ import { toast } from "sonner";
 export default function UseGetAnalytics(setData: (data: string) => void) {
   return useMutation({
     mutationFn: async (data: string) => {
-      return await request<string>({
+      return await request<{ reply: string; success: boolean }>({
         method: "POST",
         url: "/ai",
         data: { prompt: data },
       });
     },
-    onMutate: () => toast.loading("Please wait...+", { id: "get-analytics" }),
+    onMutate: () => toast.loading("Please wait...", { id: "get-analytics" }),
     onSuccess: (data) => {
       toast.success("Analytics fetched successfully", { id: "get-analytics" });
-      setData(data);
+      setData(data.reply);
     },
     onError: (error) => toast.error(parseError(error), { id: "get-analytics" }),
   });
