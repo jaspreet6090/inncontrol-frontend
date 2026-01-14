@@ -74,15 +74,16 @@ export default function Header({ fullView = true, varient }: { fullView?: boolea
           fullView ? "container" : "px-4 sm:px-6 lg:px-8 "
         )}
       >
-        <Link href={currentUser.data ? "/dashboard" : "/"} className="shrink-0  ">
+        <Link href={currentUser.data ? "/dashboard" : "/"} className="shrink-0 flex items-end gap-1 ">
           <Image
-            src="/logo.png"
+            src="/logo-new.png"
             alt="logo"
             width={100}
             priority
             height={100}
-            className="w-32 h-8 dark:invert"
+            className="w-7 h-7 object-contain object-top"
           />
+          <h1 className="font-medium text-lg tracking-wide">Inncontrol</h1>
         </Link>
         {/* <PropertyBreadcrumb /> */}
         <div className="flex items-center gap-1 lg:gap-4">
