@@ -86,6 +86,7 @@ INSTRUCTIONS:
     /* ================= HANDLERS ================= */
 
     const handleOpenChange = (isOpen: boolean) => {
+        if (isPending) return;
         setOpen(isOpen);
 
         if (isOpen && !analytics && prompt) {
@@ -129,11 +130,11 @@ INSTRUCTIONS:
                         </div>
 
                         <div className="flex justify-end gap-2">
-                            <Button variant="outline" onClick={() => setOpen(false)}>
+                            <Button disabled={isLoading || isPending} variant="outline" onClick={() => setOpen(false)}>
                                 Close
                             </Button>
                             <Button
-
+                                disabled={isLoading || isPending}
                                 onClick={() => getAnalytics(prompt)}
                             >
                                 Re-Analyze
@@ -213,9 +214,9 @@ INSTRUCTIONS:
                     </div>
 
                     {/* ---------- FOOTER ---------- */}
-                    <DrawerFooter className="border-t">
+                    <DrawerFooter className="border-t pb-4">
                         <DrawerClose asChild>
-                            <Button variant="outline" className="ml-auto">
+                            <Button disabled={isLoading || isPending} variant="outline" className="ml-auto">
                                 Close
                             </Button>
                         </DrawerClose>

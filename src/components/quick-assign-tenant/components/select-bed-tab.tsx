@@ -80,7 +80,7 @@ export default function SelectBedTab() {
                     setSelectedRoom(null)
                     setSelectedBed(null)
                     setBedDetails({ floorId: "", roomId: "", bedId: "" })
-                }} variant="outline" size={"sm"}
+                }} variant="outline"
                     type="button" className="ml-auto">Clear</Button>
             </div>
             <div>

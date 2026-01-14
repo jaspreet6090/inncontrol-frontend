@@ -69,7 +69,7 @@ export default function AdvanceBookings() {
                                             if (deleteAdvanceUser.isPending) return
                                             deleteAdvanceUser.mutate(user._id)
                                         }}>
-                                            <Button size={"sm"} disabled={deleteAdvanceUser.isPending} variant="destructive" >Delete</Button>
+                                            <Button  disabled={deleteAdvanceUser.isPending} variant="destructive" >Delete</Button>
                                         </ConfirmationDialog>
                                         <QuickAssignTenantDialog propertyId={propertyId || ""} userDetails={
                                             {
@@ -80,7 +80,7 @@ export default function AdvanceBookings() {
 
                                             }
                                         }>
-                                            <Button size={"sm"} variant="outline">Assign Bed</Button>
+                                            <Button variant="outline">Assign Bed</Button>
                                         </QuickAssignTenantDialog>
 
                                     </div>

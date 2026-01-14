@@ -57,9 +57,9 @@ export default function BedsQR() {
                             <>
                                 <ReactTable data={bedsInfo?.beds} columns={bedsColumn(propertyId, bedsInfo.property.name)} />
                                 <div className="flex items-center gap-4 justify-center mt-6">
-                                    <Button size={"sm"} onClick={() => setPage(page - 1)} disabled={page === 1 || bedsInfo.pagination.totalPages === 1} >Previous</Button>
+                                    <Button  onClick={() => setPage(page - 1)} disabled={page === 1 || bedsInfo.pagination.totalPages === 1} >Previous</Button>
                                     <Badge className="text-sm" variant={"secondary"} >{`Page ${page} of ${bedsInfo.pagination.totalPages}`}</Badge>
-                                    <Button size={"sm"} onClick={() => setPage(page + 1)} disabled={page === bedsInfo.pagination.totalPages || bedsInfo.pagination.totalPages === 1}>Next</Button>
+                                    <Button onClick={() => setPage(page + 1)} disabled={page === bedsInfo.pagination.totalPages || bedsInfo.pagination.totalPages === 1}>Next</Button>
                                 </div>
                             </>) : (
                             <NoData

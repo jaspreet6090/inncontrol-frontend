@@ -55,7 +55,7 @@ export default function CrmMain() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3  gap-4">
+        <div className="flex items-center  gap-4">
           {[
             {
               label: "Announcements",
@@ -74,7 +74,7 @@ export default function CrmMain() {
               icon: <UserIcon className="w-4 h-4 lg:w-6 lg:h-6" />,
             },
           ].map((item, index) => (
-            <div key={index} className="border rounded-lg p-4">
+            <div key={index} className="border rounded-lg p-4 w-48 ">
               <div className="flex items-center gap-2 text-2xl lg:text-3xl">
                 {item.icon}
                 <span className=" font-bold">{item.value}</span>

@@ -41,7 +41,7 @@ export default function Main() {
   return (
     <main className=" container pb-16 pt-8 grid grid-cols-1">
       <div className="my-6">
-        <div className=" hidden sm:flex items-center gap-4">
+        <div className=" hidden sm:flex items-center gap-2">
           {
             tabsOptions.map((tab, index) => (
               <Button key={index} onClick={() => { setCurrentTab(tab); setTabInQuery(tab) }} variant={currentTab === tab ? "default" : "outline"} size={"lg"} className=" mr-2">

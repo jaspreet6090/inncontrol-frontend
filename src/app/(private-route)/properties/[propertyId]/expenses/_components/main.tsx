@@ -45,12 +45,12 @@ export default function Main() {
         {propertyId && (
           <div className="grid grid-cols-1 sm:grid-cols-3 xl:grid-cols-4  gap-8 mt-8">
             <div className="  border rounded-md shadow p-4 lg:p-6 flex flex-col gap-2">
-              <span>All Categories</span>
+              <span className="text-sm">All Categories</span>
               <p className="font-bold text-xl lg:text-3xl text-blue-600">
                 {symbol}  {formatCurrency(expenseMetrics?.totalExpense)}
               </p>
               <p className="font-medium sm:text-lg  text-accent-foreground">
-                {expenseMetrics.month} Total Expenses
+                {expenseMetrics.month}
               </p>
               <p
                 className={`flex items-center gap-1  text-xs ${expenseMetrics.trend === "up" ? "text-red-500" : "text-green-500"}`}
@@ -70,9 +70,9 @@ export default function Main() {
             {expenseMetrics.categories.map((cat, index) => (
               <div
                 key={index}
-                className="  border rounded-md shadow p-4 lg:p-6 flex flex-col gap-2"
+                className="h-fit  border rounded-md shadow p-4 lg:p-6 flex flex-col gap-2"
               >
-                <span>
+                <span className="text-sm">
                   {" "}
                   {cat.icon} {cat.categoryName}
                 </span>

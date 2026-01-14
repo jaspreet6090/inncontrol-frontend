@@ -16,6 +16,7 @@ import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import request from "@/helpers/request";
 import { useRouter } from "next/navigation";
+import { usePropertyIdStore } from "@/hooks/use-propertyId";
 
 export default function Notifications() {
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -44,7 +45,7 @@ export default function Notifications() {
       refetch();
     },
   });
-
+  const propertyId = usePropertyIdStore((state) => state.propertyId) ?? "";
   return (
     <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
       <SheetTrigger asChild className="cursor-pointer">
@@ -89,7 +90,7 @@ export default function Notifications() {
                         }
                         if (notification.tenantId) {
                           setSheetOpen(false);
-                          return router.push(`/guest/${notification.tenantId}`);
+                          return router.push(`/properties/${propertyId}/guest/${notification.tenantId}`);
                         }
                       }}
                       key={notification._id}

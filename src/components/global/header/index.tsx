@@ -83,7 +83,7 @@ export default function Header({ fullView = true, varient }: { fullView?: boolea
             height={100}
             className="w-7 h-7 object-contain object-top"
           />
-          <h1 className="font-medium text-lg tracking-wide">Inncontrol</h1>
+          <h1 className="font-medium text-lg tracking-wide">inncontrol</h1>
         </Link>
         {/* <PropertyBreadcrumb /> */}
         <div className="flex items-center gap-1 lg:gap-4">
