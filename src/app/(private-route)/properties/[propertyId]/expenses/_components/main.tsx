@@ -34,7 +34,10 @@ export default function Main() {
     <main className=" container pb-16 pt-8">
       <section className="section-style ">
         <div className="flex flex-wrap items-center justify-between">
-          <h2>Expenses</h2>
+         <div className="">
+           <h2>Expenses</h2>
+           <p className="text-muted-foreground text-sm" >Keep track of daily and monthly property expenses.</p>
+         </div>
           {propertyId && (
             <Badge className="text-sm">
               Total Categories -{" "}
