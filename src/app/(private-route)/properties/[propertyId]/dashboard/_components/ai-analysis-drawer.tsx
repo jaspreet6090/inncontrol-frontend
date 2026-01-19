@@ -22,6 +22,7 @@ import UseGetAnalytics from "../_hooks/use-get-analytics";
 import { usePropertyIdStore } from "@/hooks/use-propertyId";
 import useFetchConfig from "@/hooks/fetch-config";
 import { useGetCurrentUser } from "@/hooks/use-get-current-user";
+import LoaderInfinity from "@/components/ui/loader";
 
 const snapPoints = [0.8, 1];
 
@@ -145,7 +146,8 @@ INSTRUCTIONS:
                     {/* ---------- BODY ---------- */}
                     <div className="flex-1 min-h-0 px-4 pb-4">
                         {isLoading || propertyLoading || isPending ? (
-                            <div className="flex h-full items-center justify-center">
+                            <div className="flex flex-col gap-4 h-full items-center justify-center">
+                                <LoaderInfinity />
                                 <p className="text-muted-foreground animate-pulse">
                                     Analyzing your data…
                                 </p>
