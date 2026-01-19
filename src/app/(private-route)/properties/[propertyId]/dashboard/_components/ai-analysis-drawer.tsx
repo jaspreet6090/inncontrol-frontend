@@ -12,7 +12,7 @@ import {
     DrawerTrigger,
 } from "@/components/ui/drawer";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Sparkle } from "lucide-react";
+import { TbSparkles } from "react-icons/tb";
 import { useMemo, useState } from "react";
 import ReactMarkdown from "react-markdown";
 
@@ -110,7 +110,7 @@ INSTRUCTIONS:
         >
             <DrawerTrigger asChild>
                 <Button variant="outline" className="gap-2">
-                    <Sparkle className="h-4 w-4 animate-pulse" />
+                    <TbSparkles className="h-4 w-4 animate-pulse" />
                     Get AI Analytics
                 </Button>
             </DrawerTrigger>

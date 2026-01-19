@@ -35,7 +35,7 @@ export default function CrmMain() {
 
 
   return (
-    <main className="container pb-16 pt-8">
+    <main className="container pb-16 pt-8 grid grid-cols-1">
       <section className="section-style">
         <div className="flex justify-between items-center mb-8 flex-wrap gap-4">
           <h2>Customer Relationship Management</h2>

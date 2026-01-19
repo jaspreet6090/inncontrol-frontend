@@ -20,6 +20,7 @@ import Image from "next/image";
 import { LuChevronDown, LuMenu } from "react-icons/lu";
 import { cn } from "@/lib/utils";
 import { usePropertyIdStore } from "@/hooks/use-propertyId";
+import Logo from "../logo";
 
 
 export default function RootHeaderComponent({ currentUser, view, navLinks }: { currentUser: TUser, view: "small" | "large" | "none", navLinks: { label: string, href: string, icon: React.ReactNode }[] }) {
@@ -96,15 +97,8 @@ export default function RootHeaderComponent({ currentUser, view, navLinks }: { c
                         </Button>
                     </SheetTrigger>
                     <SheetContent className="grid w-full max-w-56 grid-rows-[auto_auto_1fr_auto] gap-0 p-2 data-[state=closed]:duration-200 data-[state=open]:duration-200 sm:max-w-56 transition-all duration-300 opacity-0 data-[state=open]:opacity-100 translate-y-2 data-[state=open]:translate-y-0 ">
-                        <SheetTitle className="mt-4">
-                            <Image
-                                src="/logo.png"
-                                alt="logo"
-                                width={100}
-                                priority
-                                height={100}
-                                className="w-32 h-8 dark:invert"
-                            />
+                        <SheetTitle className="mt-4 flex items-center gap-2">
+                            <Logo />
                         </SheetTitle>
                         <div
                             aria-label="Sidebar"

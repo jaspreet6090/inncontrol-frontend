@@ -1,7 +1,6 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { MdImportantDevices, MdDone } from "react-icons/md";
@@ -19,6 +18,7 @@ import Notifications from "../../notifications";
 import RootHeaderComponent from "./root-header-component";
 import { usePropertyIdStore } from "@/hooks/use-propertyId";
 import { homeNavLinks, navLinks } from "@/constants/config";
+import Logo from "../logo";
 
 const themes = [
   {
@@ -75,15 +75,8 @@ export default function Header({ fullView = true, varient }: { fullView?: boolea
         )}
       >
         <Link href={currentUser.data ? "/dashboard" : "/"} className="shrink-0 flex items-end gap-1 ">
-          <Image
-            src="/logo-new.png"
-            alt="logo"
-            width={100}
-            priority
-            height={100}
-            className="w-7 h-7 object-contain object-top"
-          />
-          <h1 className="font-medium text-lg tracking-wide">inncontrol</h1>
+
+          <Logo />
         </Link>
         {/* <PropertyBreadcrumb /> */}
         <div className="flex items-center gap-1 lg:gap-4">

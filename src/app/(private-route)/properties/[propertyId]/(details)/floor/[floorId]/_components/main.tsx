@@ -99,7 +99,7 @@ export default function Main({ floorId }: { floorId: string }) {
 
         <Divider />
 
-        <div className="text-lg py-1">
+        <div className="text-lg py-1 mb-4">
           <span>Total Rooms : </span>
           <span className="font-semibold">{data.totalRooms}</span>
         </div>
@@ -112,7 +112,7 @@ export default function Main({ floorId }: { floorId: string }) {
           >
             <Button
               disabled={data.totalRooms === 20}
-              className=" text-base [&>svg]:size-5!"
+              className="  [&>svg]:size-4!"
             >
               <PlusCircleIcon /> Add Room
             </Button>

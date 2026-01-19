@@ -17,6 +17,8 @@ import {
 import { BsThreeDotsVertical } from "react-icons/bs";
 import { useState } from "react";
 import EditFloorDialog from "./edit-room-dialog";
+import ReactSelect from "@/components/ui/react-select";
+import { toast } from "sonner";
 
 export default function Main({ propertyId }: { propertyId: string }) {
   const [openPopoverFloorId, setOpenPopoverFloorId] = useState<string | null>(
@@ -60,9 +62,34 @@ export default function Main({ propertyId }: { propertyId: string }) {
 
         <Divider />
 
-        <div className="text-lg py-1">
-          <span>Total Floors : </span>
-          <span className="font-semibold">{property.totalFloors}</span>
+        <div className="flex items-center mb-4">
+          <div className="text-lg py-1">
+            <span>Total Floors : </span>
+            <span className="font-semibold">{property.totalFloors}</span>
+          </div>
+          <div className="ml-auto">
+            <span className="text-muted-foreground text-xs">
+              Select Floor :
+            </span>
+            <ReactSelect
+              isClearable={false}
+              options={floors.map((floor) => ({
+                label: floor.floorName,
+                value: floor._id,
+              }))}
+              className="w-32"
+              onChange={(selected) => {
+                if (selected && "value" in selected) {
+                  toast.info(`Redirecting to ${selected.label}...`, {
+                    duration: 500,
+                  });
+                  router.push(
+                    `/properties/${propertyId}/floor/${selected.value}`
+                  );
+                }
+              }}
+            />
+          </div>
         </div>
 
         <div className="ml-auto">
