@@ -82,7 +82,7 @@ export default function Main() {
       {/* End - User Detail Banner  */}
 
       {/* Check for propeties if there are no properties show a create now with lottie animation else jo anallysis */}
-      {!properties ? (
+      {properties.length === 0 ? (
         <div className="bg-background shadow border rounded-lg mt-8  p-4 lg:p-8 ">
           <AnimationLoader className="h-96 " />
 
