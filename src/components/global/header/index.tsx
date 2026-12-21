@@ -12,7 +12,8 @@ import {
 } from "../../ui/popover";
 import { useTheme } from "next-themes";
 import { Button } from "../../ui/button";
-import { LuMoon, LuSun } from "react-icons/lu";
+import { LuBookOpen, LuMoon, LuSun } from "react-icons/lu";
+import { usePathname } from "next/navigation";
 import { useGetCurrentUser } from "@/hooks/use-get-current-user";
 import Notifications from "../../notifications";
 import RootHeaderComponent from "./root-header-component";
@@ -41,6 +42,7 @@ export default function Header({ fullView = true, varient }: { fullView?: boolea
   const { theme, setTheme } = useTheme();
   const currentUser = useGetCurrentUser();
   const { propertyId } = usePropertyIdStore();
+  const pathname = usePathname();
   const filteredNavLinks = propertyId ? navLinks.map((link) => ({ ...link, href: `/properties/${propertyId}${link.href}` })) : homeNavLinks;
 
 
@@ -80,6 +82,20 @@ export default function Header({ fullView = true, varient }: { fullView?: boolea
         </Link>
         {/* <PropertyBreadcrumb /> */}
         <div className="flex items-center gap-1 lg:gap-4">
+          {/* Owner Guide: why and how to use InnControl. Not shown on the tenant QR pages. */}
+          {varient !== "public-property-route" && (
+            <Button
+              asChild
+              variant={pathname === "/guide" ? "secondary" : "ghost"}
+              size={view === "small" ? "icon" : "sm"}
+            >
+              <Link href="/guide" aria-label="Owner Guide" title="Owner Guide">
+                <LuBookOpen className={view === "small" ? "size-6" : "size-4"} />
+                {view !== "small" && <span>Owner Guide</span>}
+              </Link>
+            </Button>
+          )}
+
           {isClient && (
             <Popover>
               <PopoverTrigger asChild>
