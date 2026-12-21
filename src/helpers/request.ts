@@ -2,7 +2,8 @@
 import axios, { AxiosRequestConfig, AxiosResponse, AxiosError } from "axios";
 
 const client = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_BASE,
+  // The API lives in this same Next.js app under /api (src/app/api). Override only to point elsewhere.
+  baseURL: process.env.NEXT_PUBLIC_API_BASE || "/api",
   withCredentials: true,
 });
 
